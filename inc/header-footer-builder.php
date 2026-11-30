@@ -40,6 +40,7 @@ function aurora_commerce_register_hf_post_type() {
 		'has_archive'         => false,
 		'rewrite'             => false,
 		'capability_type'     => 'page',
+		'map_meta_cap'        => true,
 		'supports'            => array( 'title', 'editor', 'revisions', 'elementor' ),
 	);
 
@@ -614,9 +615,11 @@ function aurora_commerce_hf_presets_notice() {
 	}
 
 	$presets = array(
-		'storefront-header' => __( 'Create Storefront Header', 'aurora-commerce' ),
-		'centered-header'   => __( 'Create Centered Minimal Header', 'aurora-commerce' ),
-		'ecommerce-footer'  => __( 'Create 4-Column Shop Footer', 'aurora-commerce' ),
+		'elementor-header-cta'    => __( 'Elementor Header (Logo | Menu | CTA)', 'aurora-commerce' ),
+		'elementor-footer-modern' => __( 'Elementor Footer (4-Column Modern)', 'aurora-commerce' ),
+		'storefront-header'       => __( 'Block Storefront Header', 'aurora-commerce' ),
+		'centered-header'         => __( 'Block Centered Header', 'aurora-commerce' ),
+		'ecommerce-footer'        => __( 'Block 4-Column Footer', 'aurora-commerce' ),
 	);
 	?>
 	<div class="notice notice-info" style="padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
@@ -648,6 +651,20 @@ function aurora_commerce_handle_hf_preset_creation() {
 	check_admin_referer( 'aurora_commerce_hf_preset_' . $preset );
 
 	$presets = array(
+		'elementor-header-cta'    => array(
+			'title'          => __( 'Elementor Header (Logo | Menu | CTA)', 'aurora-commerce' ),
+			'type'           => 'header',
+			'sticky'         => '1',
+			'elementor_data' => aurora_commerce_get_elementor_header_cta_preset(),
+			'content'        => '<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} --><div class="wp-block-group"><!-- wp:site-title /--><!-- wp:navigation /--><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">Get Started</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:group --></div><!-- /wp:group -->',
+		),
+		'elementor-footer-modern' => array(
+			'title'          => __( 'Elementor Footer (4-Column Modern)', 'aurora-commerce' ),
+			'type'           => 'footer',
+			'sticky'         => '0',
+			'elementor_data' => aurora_commerce_get_elementor_footer_modern_preset(),
+			'content'        => '<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">© ' . gmdate( 'Y' ) . ' ' . get_bloginfo( 'name' ) . '. All rights reserved.</p><!-- /wp:paragraph --></div><!-- /wp:group -->',
+		),
 		'storefront-header' => array(
 			'title'   => __( 'Storefront Header Preset', 'aurora-commerce' ),
 			'type'    => 'header',
@@ -691,10 +708,307 @@ function aurora_commerce_handle_hf_preset_creation() {
 	update_post_meta( $post_id, '_ac_hf_condition', 'entire_site' );
 	update_post_meta( $post_id, '_ac_hf_sticky', $data['sticky'] );
 
+	if ( ! empty( $data['elementor_data'] ) ) {
+		update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data['elementor_data'] ) ) );
+		update_post_meta( $post_id, '_elementor_edit_mode', 'builder' );
+		update_post_meta( $post_id, '_elementor_template_type', 'wp-post' );
+
+		if ( aurora_commerce_is_elementor_active() ) {
+			if ( class_exists( '\Elementor\Plugin' ) ) {
+				\Elementor\Plugin::$instance->files_manager->clear_cache();
+			}
+			wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=elementor' ) );
+			exit;
+		}
+	}
+
 	wp_safe_redirect( admin_url( 'post.php?post=' . $post_id . '&action=edit' ) );
 	exit;
 }
 add_action( 'admin_post_aurora_commerce_create_hf_preset', 'aurora_commerce_handle_hf_preset_creation' );
+
+/**
+ * Return Elementor Free Flexbox JSON for Header Preset (20% Logo | 60% Center Menu | 20% Right CTA).
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function aurora_commerce_get_elementor_header_cta_preset() {
+	return array(
+		array(
+			'id'       => 'ac_hdr_root',
+			'elType'   => 'container',
+			'settings' => array(
+				'content_width'       => 'boxed',
+				'flex_direction'      => 'row',
+				'flex_direction_mobile' => 'row',
+				'flex_align_items'    => 'center',
+				'flex_justify_content'=> 'space-between',
+				'flex_wrap'           => 'nowrap',
+				'background_background' => 'classic',
+				'background_color'    => '#ffffff',
+				'border_border'       => 'solid',
+				'border_width'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '1', 'left' => '0', 'isLinked' => false ),
+				'border_color'        => '#e2e8f0',
+				'padding'             => array( 'unit' => 'px', 'top' => '14', 'right' => '20', 'bottom' => '14', 'left' => '20', 'isLinked' => false ),
+			),
+			'elements' => array(
+				// Left: Logo (20% width)
+				array(
+					'id'       => 'ac_hdr_logo_col',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width'  => 'full',
+						'width'          => array( 'unit' => '%', 'size' => 20 ),
+						'width_tablet'   => array( 'unit' => '%', 'size' => 30 ),
+						'width_mobile'   => array( 'unit' => '%', 'size' => 45 ),
+						'flex_align_items' => 'flex-start',
+						'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+					),
+					'elements' => array(
+						array(
+							'id'         => 'ac_hdr_logo_w',
+							'elType'     => 'widget',
+							'widgetType' => 'aurora_site_logo',
+							'settings'   => array(
+								'show_title' => 'yes',
+								'max_width'  => array( 'unit' => 'px', 'size' => 150 ),
+							),
+						),
+					),
+				),
+				// Center: Menu (60% width — opens as Side Modal Drawer on mobile)
+				array(
+					'id'       => 'ac_hdr_menu_col',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width'  => 'full',
+						'width'          => array( 'unit' => '%', 'size' => 60 ),
+						'width_tablet'   => array( 'unit' => '%', 'size' => 40 ),
+						'width_mobile'   => array( 'unit' => '%', 'size' => 20 ),
+						'flex_align_items' => 'center',
+						'flex_justify_content' => 'center',
+						'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+					),
+					'elements' => array(
+						array(
+							'id'         => 'ac_hdr_menu_w',
+							'elType'     => 'widget',
+							'widgetType' => 'aurora_nav_menu',
+							'settings'   => array(
+								'alignment'       => 'center',
+								'drawer_position' => 'left',
+							),
+						),
+					),
+				),
+				// Right: CTA Button (20% width)
+				array(
+					'id'       => 'ac_hdr_cta_col',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width'  => 'full',
+						'width'          => array( 'unit' => '%', 'size' => 20 ),
+						'width_tablet'   => array( 'unit' => '%', 'size' => 30 ),
+						'width_mobile'   => array( 'unit' => '%', 'size' => 35 ),
+						'flex_align_items' => 'flex-end',
+						'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+					),
+					'elements' => array(
+						array(
+							'id'         => 'ac_hdr_cta_w',
+							'elType'     => 'widget',
+							'widgetType' => 'button',
+							'settings'   => array(
+								'text'             => __( 'Get Started', 'aurora-commerce' ),
+								'link'             => array( 'url' => '#contact' ),
+								'align'            => 'right',
+								'background_color' => '#1d4ed8',
+								'border_radius'    => array( 'unit' => 'px', 'top' => '8', 'right' => '8', 'bottom' => '8', 'left' => '8', 'isLinked' => true ),
+							),
+						),
+					),
+				),
+			),
+		),
+	);
+}
+
+/**
+ * Return Elementor Free Flexbox JSON for Modern 4-Column Responsive Footer Preset.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function aurora_commerce_get_elementor_footer_modern_preset() {
+	return array(
+		array(
+			'id'       => 'ac_ftr_root',
+			'elType'   => 'container',
+			'settings' => array(
+				'content_width'         => 'boxed',
+				'flex_direction'        => 'column',
+				'background_background' => 'classic',
+				'background_color'      => '#0f172a',
+				'padding'               => array( 'unit' => 'px', 'top' => '56', 'right' => '24', 'bottom' => '28', 'left' => '24', 'isLinked' => false ),
+			),
+			'elements' => array(
+				array(
+					'id'       => 'ac_ftr_cols',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width'  => 'full',
+						'flex_direction' => 'row',
+						'flex_wrap'      => 'wrap',
+						'flex_gap'       => array( 'column' => '32', 'row' => '32', 'unit' => 'px' ),
+						'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '36', 'left' => '0', 'isLinked' => false ),
+					),
+					'elements' => array(
+						// Col 1: Brand
+						array(
+							'id'       => 'ac_ftr_c1',
+							'elType'   => 'container',
+							'settings' => array(
+								'content_width' => 'full',
+								'width'         => array( 'unit' => '%', 'size' => 30 ),
+								'width_mobile'  => array( 'unit' => '%', 'size' => 100 ),
+							),
+							'elements' => array(
+								array(
+									'id'         => 'ac_ftr_logo',
+									'elType'     => 'widget',
+									'widgetType' => 'aurora_site_logo',
+									'settings'   => array( 'show_title' => 'yes', 'max_width' => array( 'unit' => 'px', 'size' => 150 ) ),
+								),
+								array(
+									'id'         => 'ac_ftr_about',
+									'elType'     => 'widget',
+									'widgetType' => 'text-editor',
+									'settings'   => array(
+										'editor'     => '<p>Modern, fast, and customizable website built with Aurora Commerce &amp; Elementor Free.</p>',
+										'text_color' => '#cbd5e1',
+									),
+								),
+							),
+						),
+						// Col 2: Quick Links
+						array(
+							'id'       => 'ac_ftr_c2',
+							'elType'   => 'container',
+							'settings' => array(
+								'content_width' => 'full',
+								'width'         => array( 'unit' => '%', 'size' => 20 ),
+								'width_mobile'  => array( 'unit' => '%', 'size' => 100 ),
+							),
+							'elements' => array(
+								array(
+									'id'         => 'ac_ftr_h2',
+									'elType'     => 'widget',
+									'widgetType' => 'heading',
+									'settings'   => array( 'title' => 'Quick Links', 'header_size' => 'h4', 'title_color' => '#ffffff' ),
+								),
+								array(
+									'id'         => 'ac_ftr_l2',
+									'elType'     => 'widget',
+									'widgetType' => 'text-editor',
+									'settings'   => array(
+										'editor'     => '<p><a href="/">Home</a><br><a href="/about">About Us</a><br><a href="/shop">Shop</a><br><a href="/contact">Contact</a></p>',
+										'text_color' => '#cbd5e1',
+									),
+								),
+							),
+						),
+						// Col 3: Support
+						array(
+							'id'       => 'ac_ftr_c3',
+							'elType'   => 'container',
+							'settings' => array(
+								'content_width' => 'full',
+								'width'         => array( 'unit' => '%', 'size' => 20 ),
+								'width_mobile'  => array( 'unit' => '%', 'size' => 100 ),
+							),
+							'elements' => array(
+								array(
+									'id'         => 'ac_ftr_h3',
+									'elType'     => 'widget',
+									'widgetType' => 'heading',
+									'settings'   => array( 'title' => 'Support', 'header_size' => 'h4', 'title_color' => '#ffffff' ),
+								),
+								array(
+									'id'         => 'ac_ftr_l3',
+									'elType'     => 'widget',
+									'widgetType' => 'text-editor',
+									'settings'   => array(
+										'editor'     => '<p><a href="/privacy-policy">Privacy Policy</a><br><a href="/terms">Terms &amp; Conditions</a><br><a href="/faq">FAQ</a></p>',
+										'text_color' => '#cbd5e1',
+									),
+								),
+							),
+						),
+						// Col 4: Contact & CTA
+						array(
+							'id'       => 'ac_ftr_c4',
+							'elType'   => 'container',
+							'settings' => array(
+								'content_width' => 'full',
+								'width'         => array( 'unit' => '%', 'size' => 22 ),
+								'width_mobile'  => array( 'unit' => '%', 'size' => 100 ),
+							),
+							'elements' => array(
+								array(
+									'id'         => 'ac_ftr_h4',
+									'elType'     => 'widget',
+									'widgetType' => 'heading',
+									'settings'   => array( 'title' => 'Contact Us', 'header_size' => 'h4', 'title_color' => '#ffffff' ),
+								),
+								array(
+									'id'         => 'ac_ftr_l4',
+									'elType'     => 'widget',
+									'widgetType' => 'text-editor',
+									'settings'   => array(
+										'editor'     => '<p>Email: hello@example.com<br>Phone: +1 234 567 8900</p>',
+										'text_color' => '#cbd5e1',
+									),
+								),
+								array(
+									'id'         => 'ac_ftr_cta',
+									'elType'     => 'widget',
+									'widgetType' => 'button',
+									'settings'   => array(
+										'text'             => __( 'Contact Now', 'aurora-commerce' ),
+										'link'             => array( 'url' => '/contact' ),
+										'background_color' => '#1d4ed8',
+									),
+								),
+							),
+						),
+					),
+				),
+				// Bottom Copyright Row
+				array(
+					'id'       => 'ac_ftr_bottom',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width' => 'full',
+						'border_border' => 'solid',
+						'border_width'  => array( 'unit' => 'px', 'top' => '1', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ),
+						'border_color'  => 'rgba(255,255,255,0.14)',
+						'padding'       => array( 'unit' => 'px', 'top' => '20', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ),
+					),
+					'elements' => array(
+						array(
+							'id'         => 'ac_ftr_copy',
+							'elType'     => 'widget',
+							'widgetType' => 'text-editor',
+							'settings'   => array(
+								'editor'     => '<p style="text-align:center;">© ' . gmdate( 'Y' ) . ' ' . esc_html( get_bloginfo( 'name' ) ) . '. All rights reserved.</p>',
+								'text_color' => '#94a3b8',
+							),
+						),
+					),
+				),
+			),
+		),
+	);
+}
 
 /**
  * Reusable Section Shortcode: [aurora_template id="123"]

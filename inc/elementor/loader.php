@@ -44,6 +44,7 @@ function aurora_commerce_elementor_register_widgets( $widgets_manager ) {
 		'nav-menu.php'     => '\Aurora_Commerce\Elementor\Widget_Nav_Menu',
 		'cart-trigger.php' => '\Aurora_Commerce\Elementor\Widget_Cart_Trigger',
 		'product-grid.php' => '\Aurora_Commerce\Elementor\Widget_Product_Grid',
+		'contact-form.php' => '\Aurora_Commerce\Elementor\Widget_Contact_Form',
 	);
 
 	foreach ( $widget_files as $file => $class_name ) {

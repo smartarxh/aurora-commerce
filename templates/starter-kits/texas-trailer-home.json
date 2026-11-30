@@ -1,0 +1,201 @@
+{
+  "title": "Texas Trailer LLC â€” Concept 2",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "tt_hero_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "36", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f4f4f5",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "64", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "tt_hero_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "tt_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "| COMMERCIAL TRAILER WHOLESALE", "header_size": "p", "title_color": "#b91c1c", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700" } },
+            { "id": "tt_h1", "elType": "widget", "widgetType": "heading", "settings": { "title": "BUILT FOR THE HAUL.<br>READY FOR BUSINESS.", "header_size": "h1", "title_color": "#111317", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 54 }, "typography_font_size_mobile": { "unit": "px", "size": 36 }, "typography_font_weight": "800", "typography_line_height": { "unit": "em", "size": 1.05 } } },
+            { "id": "tt_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Explore commercial semi-trailers for a wide range of hauling needs. From dry vans and reefers to flatbeds, dump trailers, and container chassis, find the category you're looking for at Texas Trailer LLC.</p>", "text_color": "#3f3f46" } },
+            {
+              "id": "tt_btns",
+              "elType": "container",
+              "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "12", "row": "12", "unit": "px" } },
+              "elements": [
+                { "id": "tt_b1", "elType": "widget", "widgetType": "button", "settings": { "text": "BROWSE TRAILER INVENTORY", "link": { "url": "#inventory" }, "background_color": "#b91c1c", "button_text_color": "#ffffff" } },
+                { "id": "tt_b2", "elType": "widget", "widgetType": "button", "settings": { "text": "GET A QUOTE", "link": { "url": "#quote" }, "background_color": "#ffffff", "button_text_color": "#111317", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#d4d4d8" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tt_hero_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "tt_hero_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tt_about_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "tt_ab_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "tt_ab_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "â€” THE COMPANY / TEXAS TRAILER LLC", "header_size": "p", "title_color": "#b91c1c", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 12 }, "typography_font_weight": "700" } },
+            { "id": "tt_ab_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Focused on Trailers.<br>Focused on Business.", "header_size": "h2", "title_color": "#111317", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 40 }, "typography_font_weight": "800" } },
+            { "id": "tt_ab_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Texas Trailer LLC specializes in wholesale sales of semi-truck trailers, offering buyers a range of commercial trailer categories for different transportation and hauling requirements.</p><p><strong>Wholesale Trailer Focus</strong> â€” A business centered on wholesale semi-trailer sales.<br><strong>Multiple Trailer Categories</strong> â€” Different trailer types for different commercial hauling needs.<br><strong>Inventory Inquiries</strong> â€” A direct way for buyers to ask about specific equipment.</p>", "text_color": "#3f3f46" } }
+          ]
+        },
+        {
+          "id": "tt_ab_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 46 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "tt_ab_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tt_inv_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "inventory",
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#111317",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" }
+      },
+      "elements": [
+        { "id": "tt_inv_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "OUR TRAILER INVENTORY", "header_size": "p", "title_color": "#ef4444", "align": "center" } },
+        { "id": "tt_inv_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Find the Trailer That Fits Your Operation.", "header_size": "h2", "title_color": "#ffffff", "align": "center", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 38 }, "typography_font_weight": "800" } },
+        {
+          "id": "tt_inv_grid",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "20", "row": "20", "unit": "px" } },
+          "elements": [
+            { "id": "tt_i1", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i1h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Dry Van Trailers", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i1p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Enclosed trailers for general freight transportation.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] },
+            { "id": "tt_i2", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i2h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Reefer Trailers", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i2p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Refrigerated trailers designed for temperature-controlled freight.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] },
+            { "id": "tt_i3", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i3h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Flatbed Trailers", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i3p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Open-deck trailers for transporting heavy equipment and cargo.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] },
+            { "id": "tt_i4", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i4h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Belly Dump Trailers", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i4p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Trailers designed for bottom-dump material unloading.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] },
+            { "id": "tt_i5", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i5h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Dump Trailers", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i5p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Trailers used for hauling and unloading bulk materials.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] },
+            { "id": "tt_i6", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1a1d24", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "tt_i6h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Container Chassis", "header_size": "h4", "title_color": "#ffffff" } }, { "id": "tt_i6p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Chassis designed for transporting shipping containers.<br><a href=\"#quote\">INQUIRE NOW â†’</a></p>", "text_color": "#a1a1aa" } } ] }
+          ]
+        },
+        {
+          "id": "tt_inv_btn",
+          "elType": "widget",
+          "widgetType": "button",
+          "settings": { "text": "GET A QUOTE â†’", "link": { "url": "#quote" }, "align": "center", "background_color": "#b91c1c", "button_text_color": "#ffffff" }
+        }
+      ]
+    },
+    {
+      "id": "tt_red_bar",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#b91c1c",
+        "padding": { "unit": "px", "top": "26", "right": "24", "bottom": "26", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        { "id": "tt_rb_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Looking for Something Specific? Ask us about the trailer you're interested in.", "header_size": "h4", "title_color": "#ffffff" } },
+        { "id": "tt_rb_btn", "elType": "widget", "widgetType": "button", "settings": { "text": "Get a Quote â†’", "link": { "url": "#quote" }, "background_color": "#ffffff", "button_text_color": "#b91c1c" } }
+      ]
+    },
+    {
+      "id": "tt_quote_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "quote",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f4f4f5",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "tt_q_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 44 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "14", "row": "14", "unit": "px" } },
+          "elements": [
+            { "id": "tt_q_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "START YOUR INQUIRY", "header_size": "p", "title_color": "#b91c1c" } },
+            { "id": "tt_q_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Let's Find the Right Trailer for You.", "header_size": "h2", "title_color": "#111317", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 40 }, "typography_font_weight": "800", "_css_classes": "ac-accent-left-bar" } },
+            { "id": "tt_q_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Tell us what type of trailer you're looking for. Contact Texas Trailer LLC to inquire about specific inventory and wholesale trailer options.</p>", "text_color": "#3f3f46" } }
+          ]
+        },
+        {
+          "id": "tt_q_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 50 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "background_background": "classic",
+            "background_color": "#ffffff",
+            "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+            "padding": { "unit": "px", "top": "28", "right": "28", "bottom": "28", "left": "28", "isLinked": false }
+          },
+          "elements": [
+            { "id": "tt_q_form", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[aurora_contact_form button=\"Request a Quote\"]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

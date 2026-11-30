@@ -30,7 +30,7 @@ function aurora_commerce_duplicator_row_action( $actions, $post ) {
 		return $actions;
 	}
 
-	$allowed_types = array( 'post', 'page', 'product', 'aurora_hf_template' );
+	$allowed_types = array( 'post', 'page', 'product', 'aurora_hf_template', 'aurora_form' );
 	if ( ! in_array( $post->post_type, $allowed_types, true ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 		return $actions;
 	}

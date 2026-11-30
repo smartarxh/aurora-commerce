@@ -108,7 +108,7 @@ function aurora_commerce_admin_assets( $hook ) {
 	if ( false !== strpos( $hook, 'aurora-commerce' ) ) {
 		$is_theme_page = true;
 	}
-	if ( $screen && 'aurora_hf_template' === $screen->post_type ) {
+	if ( $screen && in_array( $screen->post_type, array( 'aurora_hf_template', 'aurora_form' ), true ) ) {
 		$is_theme_page = true;
 	}
 

@@ -1,0 +1,668 @@
+{
+  "title": "On Top Builders â€” Concept 1 Home",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "otb_hero_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "min_height": { "unit": "px", "size": 620 },
+        "flex_direction": "column",
+        "flex_justify_content": "center",
+        "background_background": "classic",
+        "background_color": "#0c0f14",
+        "background_image": {
+          "url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80",
+          "id": ""
+        },
+        "background_position": "center right",
+        "background_size": "cover",
+        "padding": { "unit": "px", "top": "110", "right": "24", "bottom": "80", "left": "24", "isLinked": false },
+        "css_classes": "ac-hero-overlay"
+      },
+      "elements": [
+        {
+          "id": "otb_hero_col",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 58 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_hero_eyebrow",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "â€” RESIDENTIAL FRAMING SPECIALISTS",
+                "header_size": "p",
+                "title_color": "#e65c19",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "700",
+                "typography_letter_spacing": { "unit": "px", "size": 2 }
+              }
+            },
+            {
+              "id": "otb_hero_h1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "BUILT FROM<br>THE FRAME UP.",
+                "header_size": "h1",
+                "title_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 68 },
+                "typography_font_size_mobile": { "unit": "px", "size": 42 },
+                "typography_font_weight": "800",
+                "typography_line_height": { "unit": "em", "size": 1.02 }
+              }
+            },
+            {
+              "id": "otb_hero_desc",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Strong structures start with expert framing. ON TOP BUILDERS delivers professional residential framing for new homes, helping bring your next home build to life.</p>",
+                "text_color": "#cbd5e1"
+              }
+            },
+            {
+              "id": "otb_hero_btns",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "flex_direction": "row",
+                "flex_wrap": "wrap",
+                "flex_gap": { "column": "14", "row": "12", "unit": "px" },
+                "padding": { "unit": "px", "top": "10", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "otb_hero_cta1",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "CALL US",
+                    "link": { "url": "#contact" },
+                    "background_color": "#e65c19",
+                    "button_text_color": "#ffffff",
+                    "border_radius": { "unit": "px", "top": "4", "right": "4", "bottom": "4", "left": "4", "isLinked": true },
+                    "_css_classes": "ac-cut-btn"
+                  }
+                },
+                {
+                  "id": "otb_hero_cta2",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "EXPLORE OUR WORK â€º",
+                    "link": { "url": "#work" },
+                    "background_color": "rgba(255,255,255,0.06)",
+                    "button_text_color": "#ffffff",
+                    "border_border": "solid",
+                    "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                    "border_color": "rgba(255,255,255,0.4)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otb_trust_bar",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_justify_content": "space-between",
+        "background_background": "classic",
+        "background_color": "#12161d",
+        "border_border": "solid",
+        "border_width": { "unit": "px", "top": "1", "right": "0", "bottom": "1", "left": "0", "isLinked": false },
+        "border_color": "rgba(255,255,255,0.08)",
+        "padding": { "unit": "px", "top": "20", "right": "24", "bottom": "20", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "otb_tb_1",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": { "title": "â—† BUILT ON INTEGRITY", "header_size": "h6", "title_color": "#e2e8f0" }
+        },
+        {
+          "id": "otb_tb_2",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": { "title": "â—† QUALITY CRAFTSMANSHIP", "header_size": "h6", "title_color": "#e2e8f0" }
+        },
+        {
+          "id": "otb_tb_3",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": { "title": "â—† STRUCTURES THAT LAST", "header_size": "h6", "title_color": "#e2e8f0" }
+        },
+        {
+          "id": "otb_tb_4",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": { "title": "â—† SAFETY EVERY STEP", "header_size": "h6", "title_color": "#e2e8f0" }
+        }
+      ]
+    },
+    {
+      "id": "otb_about_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "otb_about_img_col",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "otb_about_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "_css_classes": "ac-angle-right"
+              }
+            }
+          ]
+        },
+        {
+          "id": "otb_about_txt_col",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_about_eyebrow",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "WHO WE ARE",
+                "header_size": "p",
+                "title_color": "#e65c19",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "700",
+                "typography_letter_spacing": { "unit": "px", "size": 2 }
+              }
+            },
+            {
+              "id": "otb_about_h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "THE FOUNDATION OF EVERY GREAT HOME STARTS HERE.",
+                "header_size": "h2",
+                "title_color": "#0f172a",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "800",
+                "typography_line_height": { "unit": "em", "size": 1.1 },
+                "_css_classes": "ac-accent-left-bar"
+              }
+            },
+            {
+              "id": "otb_about_p",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>At ON TOP BUILDERS, we focus on the structural framing that brings new homes to life. Our work is centered on building strong, dependable structures that help homeowners move one step closer to their dream home.</p>",
+                "text_color": "#334155"
+              }
+            },
+            {
+              "id": "otb_about_callout",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#11161f",
+                "padding": { "unit": "px", "top": "20", "right": "24", "bottom": "20", "left": "24", "isLinked": false },
+                "border_radius": { "unit": "px", "top": "6", "right": "6", "bottom": "6", "left": "6", "isLinked": true }
+              },
+              "elements": [
+                {
+                  "id": "otb_callout_h",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": {
+                    "title": "STRONG FRAMES.<br>SOLID HOMES.<br>BUILT WITH PURPOSE.",
+                    "header_size": "h4",
+                    "title_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_size": { "unit": "px", "size": 20 },
+                    "typography_font_weight": "800"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "otb_about_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "â€º GET IN TOUCH",
+                "link": { "url": "#contact" },
+                "background_color": "#e65c19",
+                "button_text_color": "#ffffff"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otb_services_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_color": "#0c0f14",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "36", "row": "36", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "otb_srv_hdr",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_justify_content": "space-between",
+            "flex_align_items": "flex-end",
+            "flex_gap": { "column": "24", "row": "20", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_srv_title_wrap",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 45 }, "width_mobile": { "unit": "%", "size": 100 } },
+              "elements": [
+                {
+                  "id": "otb_srv_eyebrow",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "WHAT WE DO", "header_size": "p", "title_color": "#e65c19", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700" }
+                },
+                {
+                  "id": "otb_srv_h2",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "The Structure Behind Your Next Home.", "header_size": "h2", "title_color": "#ffffff", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_weight": "800" }
+                }
+              ]
+            },
+            {
+              "id": "otb_srv_btn_wrap",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 45 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_align_items": "flex-end" },
+              "elements": [
+                {
+                  "id": "otb_srv_btn",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "DISCUSS YOUR PROJECT â†’",
+                    "link": { "url": "#contact" },
+                    "background_color": "transparent",
+                    "button_text_color": "#ffffff",
+                    "border_border": "solid",
+                    "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                    "border_color": "#e65c19"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "otb_srv_cards",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_gap": { "column": "24", "row": "24", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_card_1",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 31 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "background_background": "classic",
+                "background_color": "#141922",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                "border_color": "rgba(255,255,255,0.08)",
+                "padding": { "unit": "px", "top": "18", "right": "18", "bottom": "22", "left": "18", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "otb_c1_img",
+                  "elType": "widget",
+                  "widgetType": "image",
+                  "settings": {
+                    "image": { "url": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80", "id": "" },
+                    "_css_classes": "ac-cut-corner"
+                  }
+                },
+                {
+                  "id": "otb_c1_num",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "01 &nbsp;Wall Framing", "header_size": "h3", "title_color": "#ffffff" }
+                },
+                {
+                  "id": "otb_c1_p",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Professional timber wall framing that establishes the structural layout of new residential homes.</p>", "text_color": "#94a3b8" }
+                }
+              ]
+            },
+            {
+              "id": "otb_card_2",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 31 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "background_background": "classic",
+                "background_color": "#141922",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                "border_color": "rgba(255,255,255,0.08)",
+                "padding": { "unit": "px", "top": "18", "right": "18", "bottom": "22", "left": "18", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "otb_c2_img",
+                  "elType": "widget",
+                  "widgetType": "image",
+                  "settings": {
+                    "image": { "url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80", "id": "" },
+                    "_css_classes": "ac-cut-corner"
+                  }
+                },
+                {
+                  "id": "otb_c2_num",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "02 &nbsp;Roof Framing", "header_size": "h3", "title_color": "#ffffff" }
+                },
+                {
+                  "id": "otb_c2_p",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Structural roof framing that helps shape and support the roof of your new home with precision.</p>", "text_color": "#94a3b8" }
+                }
+              ]
+            },
+            {
+              "id": "otb_card_3",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 31 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "background_background": "classic",
+                "background_color": "#141922",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                "border_color": "rgba(255,255,255,0.08)",
+                "padding": { "unit": "px", "top": "18", "right": "18", "bottom": "22", "left": "18", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "otb_c3_img",
+                  "elType": "widget",
+                  "widgetType": "image",
+                  "settings": {
+                    "image": { "url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80", "id": "" },
+                    "_css_classes": "ac-cut-corner"
+                  }
+                },
+                {
+                  "id": "otb_c3_num",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "03 &nbsp;New Home Framing", "header_size": "h3", "title_color": "#ffffff" }
+                },
+                {
+                  "id": "otb_c3_p",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Residential framing work that brings the complete structural framework of a new home together.</p>", "text_color": "#94a3b8" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otb_portfolio_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "work",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "otb_port_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_port_eyebrow",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": { "title": "BUILT WITH PRECISION", "header_size": "p", "title_color": "#e65c19", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700" }
+            },
+            {
+              "id": "otb_port_h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": { "title": "See the Structure Taking Shape.", "header_size": "h2", "title_color": "#0f172a", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 38 }, "typography_font_weight": "800" }
+            },
+            {
+              "id": "otb_port_p",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": { "editor": "<p>Every new home begins with a strong structural framework. Explore the craftsmanship and construction process behind residential framing.</p>", "text_color": "#475569" }
+            },
+            {
+              "id": "otb_port_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": { "text": "Start Your Next Build â†’", "link": { "url": "#contact" }, "background_color": "#e65c19", "button_text_color": "#ffffff" }
+            },
+            {
+              "id": "otb_port_img1",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=1000&q=80", "id": "" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "otb_port_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "24", "row": "24", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_port_img2",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80", "id": "" }
+              }
+            },
+            {
+              "id": "otb_port_img3",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80", "id": "" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otb_contact_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "contact",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#0c0f14",
+        "background_image": {
+          "url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80",
+          "id": ""
+        },
+        "background_size": "cover",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "css_classes": "ac-hero-overlay"
+      },
+      "elements": [
+        {
+          "id": "otb_ct_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "otb_ct_eyebrow",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": { "title": "READY TO BUILD?", "header_size": "p", "title_color": "#e65c19", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 14 }, "typography_font_weight": "700" }
+            },
+            {
+              "id": "otb_ct_h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "LET'S GET YOUR NEXT HOME BUILD STARTED.",
+                "header_size": "h2",
+                "title_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 44 },
+                "typography_font_weight": "800",
+                "typography_line_height": { "unit": "em", "size": 1.08 }
+              }
+            },
+            {
+              "id": "otb_ct_p",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": { "editor": "<p>Planning a new home? Get in touch with ON TOP BUILDERS to discuss your residential framing project and take the next step toward bringing your plans to life.</p>", "text_color": "#cbd5e1" }
+            },
+            {
+              "id": "otb_ct_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "CALL US NOW",
+                "link": { "url": "tel:+1234567890" },
+                "background_color": "#e65c19",
+                "button_text_color": "#ffffff",
+                "_css_classes": "ac-cut-btn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "otb_ct_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "background_background": "classic",
+            "background_color": "#ffffff",
+            "border_radius": { "unit": "px", "top": "10", "right": "10", "bottom": "10", "left": "10", "isLinked": true },
+            "padding": { "unit": "px", "top": "30", "right": "28", "bottom": "30", "left": "28", "isLinked": false }
+          },
+          "elements": [
+            {
+              "id": "otb_ct_form",
+              "elType": "widget",
+              "widgetType": "shortcode",
+              "settings": {
+                "shortcode": "[aurora_contact_form button=\"SEND INQUIRY\"]"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

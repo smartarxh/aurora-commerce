@@ -133,6 +133,11 @@ function aurora_commerce_clean_elementor_elements( $elements, &$report = array()
 		if ( isset( $node['elType'] ) && 'widget' === $node['elType'] && ! empty( $node['widgetType'] ) ) {
 			$wtype = (string) $node['widgetType'];
 
+			// 0. Strip inline style="..." from heading titles to prevent ModSecurity 403 on Elementor Update.
+			if ( 'heading' === $wtype && ! empty( $node['settings']['title'] ) && is_string( $node['settings']['title'] ) ) {
+				$node['settings']['title'] = preg_replace( '/\s+style="[^"]*"/i', '', $node['settings']['title'] );
+			}
+
 			// 1. Replace Contact Form 7 shortcodes inside shortcode widgets.
 			if ( 'shortcode' === $wtype && ! empty( $node['settings']['shortcode'] ) && is_string( $node['settings']['shortcode'] ) ) {
 				if ( preg_match( '/\[contact-form-7[^\]]*\]/i', $node['settings']['shortcode'] ) ) {

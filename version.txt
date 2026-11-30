@@ -1,6 +1,73 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 1.3.0
-Release Date: 2026-11-30
+Current Version: 1.7.1
+Release Date: 2026-12-01
+
+====================================================================
+Version 1.7.1 — Elementor 403 Save Fix (ModSecurity-Safe Kits & CPT Caps)
+====================================================================
+Fixes:
+- Added 'map_meta_cap' => true to aurora_hf_template and aurora_form CPTs so Elementor capability checks never return 403 when updating custom Header/Footer templates.
+- Removed inline style="..." attributes from bundled starter kit JSONs (on-top-builders-home.json, indi-star-destinations-home.json, texas-trailer-home.json) and auto-stripped inline style attributes in aurora_commerce_clean_elementor_elements() so hosting ModSecurity firewalls do not block Elementor Update with HTTP 403.
+
+====================================================================
+Version 1.7.0 — 3 New Elementor Free Starter Kits (PDF-to-Elementor Pack)
+====================================================================
+New Bundled Starter Templates (templates/starter-kits/):
+- ashleys-angels-home.json ("Ashley's Angels Home Service — Concept 1"):
+  * Soft lavender/purple home care landing page: Split Hero, About + 3 Care Pillars, 6-Card Services Grid, and Purple Contact CTA Banner with built-in [aurora_contact_form].
+- indi-star-destinations-home.json ("Indi Star Destinations — Concept 2"):
+  * Vibrant tropical coral & teal travel agency landing page: Split Hero, 4 Color-Blocked Escape Cards (01-04), Mint Why-Us Section, 3 Colorful Testimonial Cards, and Coral Trip Planner Banner with [aurora_contact_form].
+- texas-trailer-home.json ("Texas Trailer LLC — Concept 2"):
+  * Bold crimson & charcoal industrial wholesale landing page: Commercial Hero, About Company, Dark 6-Card Trailer Inventory Grid, Full-Width Red CTA Bar, and Split Quote Inquiry Form with [aurora_contact_form].
+
+====================================================================
+Version 1.6.0 — Agency CSS Utilities & On Top Builders Starter Kit
+====================================================================
+New Features:
+- Agency PDF-to-Elementor CSS Utility Classes (assets/css/main.css):
+  * .ac-accent (2-color headline accent span)
+  * .ac-hero-overlay (left-to-right dark gradient overlay for full-bleed hero & CTA banners)
+  * .ac-cut-corner & .ac-cut-btn (chamfered/angled top-right corners for service cards & CTA buttons)
+  * .ac-angle-right (diagonal slant clip for split About images, auto-resets on mobile)
+  * .ac-accent-left-bar (vertical brand accent bar for section headings)
+  * .ac-caption-badge (frosted dark caption badge for portfolio grids)
+- Bundled Elementor Free Starter Kit:
+  * Added templates/starter-kits/on-top-builders-home.json ("On Top Builders — Concept 1 Home"):
+    - Full-bleed Hero + 4-column Trust Strip
+    - Split "Who We Are" with angled image & dark callout box
+    - Dark "What We Do" 3-column Numbered Service Cards (01 / 02 / 03)
+    - Asymmetric Portfolio Gallery
+    - Split Lead-Gen Contact Banner with built-in [aurora_contact_form] card
+
+====================================================================
+Version 1.5.0 — Elementor Header (Logo|Menu|CTA), Side Modal Menu & Footer Presets
+====================================================================
+New Features:
+- Responsive Slide-in Side Modal Mobile Menu Drawer (inc/elementor/widgets/nav-menu.php, assets/css/main.css, assets/js/navigation.js):
+  * Upgraded "Aurora Nav Menu" Elementor Free widget with desktop alignment (Left/Center/Right) and a sleek mobile Slide-in Side Modal Drawer (Left or Right slide, dark overlay, close button, Escape key, and body scroll lock).
+- 1-Click Elementor-Editable Pre-made Header & Footer Presets (Aurora Theme -> Header & Footer):
+  * "Elementor Header (Logo | Menu | CTA)": 3-column Flexbox layout — 20% Left Logo (Aurora Site Logo) | 60% Center Menu (Aurora Nav Menu with mobile side modal drawer) | 20% Right CTA Button. Opens directly in Elementor Free Editor!
+  * "Elementor Footer (4-Column Modern)": Responsive 4-column dark footer with Brand/Logo, Quick Links, Support, Contact/CTA, and Copyright bar. Opens directly in Elementor Free Editor!
+
+====================================================================
+Version 1.4.0 — Built-in Contact Form Manager (CF7-Style + Mail Settings)
+====================================================================
+New Features:
+- Dedicated Forms Manager (Aurora Theme -> Forms, aurora_form CPT):
+  * Create, edit, and duplicate unlimited custom forms (replaces Contact Form 7).
+  * Visual Form Fields Builder: add/remove fields with Label, Field Key, Type (Text, Email, Phone, Number, Dropdown Select, Textarea), Placeholder/Options, and Required toggle.
+  * CF7-Style Mail & Messages Settings per form:
+    - To (supports comma-separated recipient emails)
+    - From Name & From Email (with automatic Reply-To sender email)
+    - Email Subject & Message Body with dynamic placeholders ({all_fields}, {site_title}, {name}, {email}, etc.)
+    - Optional Auto-Reply email to sender (Subject & Message)
+    - Custom Submit Button Text, Success Message, and Error Message
+  * Shortcode column & copy box: [aurora_form id="123"] (plus backward-compatible [aurora_contact_form]).
+  * Built-in Ajax submit, nonce verification, and honeypot anti-spam.
+- Elementor Free Widget:
+  * Added "Aurora Contact Form" widget (inc/elementor/widgets/contact-form.php) to pick any created form inside Elementor.
+- Packaging Fix:
+  * Packaged aurora-commerce.zip with POSIX forward-slash paths for 100% Linux & Windows WordPress compatibility.
 
 ====================================================================
 Version 1.3.0 — Starter Templates Library, Auto-Cleaner & Contact Form

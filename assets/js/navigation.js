@@ -41,4 +41,71 @@
 			});
 		});
 	}
+
+	// Responsive Side Modal Navigation Drawer (Elementor Nav Menu Widget).
+	let activeNavDrawer = null;
+	let lastNavTrigger = null;
+
+	function closeNavDrawer() {
+		if (!activeNavDrawer) {
+			return;
+		}
+		const id = activeNavDrawer.id;
+		const overlay = document.querySelector('[data-ac-drawer-overlay="' + id + '"]');
+		activeNavDrawer.classList.remove('is-open');
+		activeNavDrawer.setAttribute('aria-hidden', 'true');
+		if (overlay) {
+			overlay.classList.remove('is-open');
+			overlay.setAttribute('aria-hidden', 'true');
+		}
+		document.body.classList.remove('ac-nav-drawer-open');
+		if (lastNavTrigger) {
+			lastNavTrigger.setAttribute('aria-expanded', 'false');
+			lastNavTrigger.focus();
+		}
+		activeNavDrawer = null;
+	}
+
+	function openNavDrawer(id, trigger) {
+		const drawer = document.getElementById(id);
+		const overlay = document.querySelector('[data-ac-drawer-overlay="' + id + '"]');
+		if (!drawer) {
+			return;
+		}
+		activeNavDrawer = drawer;
+		lastNavTrigger = trigger;
+		drawer.classList.add('is-open');
+		drawer.setAttribute('aria-hidden', 'false');
+		if (overlay) {
+			overlay.classList.add('is-open');
+			overlay.setAttribute('aria-hidden', 'false');
+		}
+		document.body.classList.add('ac-nav-drawer-open');
+		if (trigger) {
+			trigger.setAttribute('aria-expanded', 'true');
+		}
+		const closeBtn = drawer.querySelector('.ac-nav-drawer-close');
+		if (closeBtn) {
+			closeBtn.focus();
+		}
+	}
+
+	document.addEventListener('click', function (event) {
+		const openBtn = event.target.closest('[data-ac-drawer-open]');
+		if (openBtn) {
+			event.preventDefault();
+			openNavDrawer(openBtn.getAttribute('data-ac-drawer-open'), openBtn);
+			return;
+		}
+		if (event.target.closest('[data-ac-drawer-close]') || event.target.closest('[data-ac-drawer-overlay]')) {
+			event.preventDefault();
+			closeNavDrawer();
+		}
+	});
+
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && activeNavDrawer) {
+			closeNavDrawer();
+		}
+	});
 })();

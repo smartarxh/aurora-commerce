@@ -53,5 +53,35 @@
 
 			frame.open();
 		});
+
+		// Form Builder: Add / Remove field rows.
+		$(document).on('click', '#ac-add-field-row', function () {
+			const $tbody = $('#ac-form-fields-rows');
+			const idx = Date.now();
+			const rowHtml =
+				'<tr class="ac-form-field-row">' +
+					'<td><input type="text" name="ac_fields[' + idx + '][label]" value="" class="widefat" placeholder="Field Label" required></td>' +
+					'<td><input type="text" name="ac_fields[' + idx + '][name]" value="" class="widefat code" placeholder="field_key" required></td>' +
+					'<td><select name="ac_fields[' + idx + '][type]" class="widefat">' +
+						'<option value="text">Text</option>' +
+						'<option value="email">Email</option>' +
+						'<option value="tel">Phone</option>' +
+						'<option value="number">Number</option>' +
+						'<option value="select">Dropdown (Select)</option>' +
+						'<option value="textarea">Textarea (Message)</option>' +
+					'</select></td>' +
+					'<td><input type="text" name="ac_fields[' + idx + '][placeholder]" value="" class="widefat" placeholder="Placeholder or Option 1, Option 2"></td>' +
+					'<td style="text-align:center;"><input type="checkbox" name="ac_fields[' + idx + '][required]" value="1"></td>' +
+					'<td><button type="button" class="button ac-remove-field-row">Remove</button></td>' +
+				'</tr>';
+			$tbody.append(rowHtml);
+		});
+
+		$(document).on('click', '.ac-remove-field-row', function () {
+			const $tbody = $('#ac-form-fields-rows');
+			if ($tbody.find('.ac-form-field-row').length > 1) {
+				$(this).closest('tr').remove();
+			}
+		});
 	});
 })(jQuery);

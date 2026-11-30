@@ -1,0 +1,199 @@
+{
+  "title": "Indi Star Destinations â€” Concept 2",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "isd_hero_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "36", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#fffdf8",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "isd_hero_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 46 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "isd_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "â˜€ ESCAPE THE ORDINARY", "header_size": "p", "title_color": "#119da4", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700" } },
+            { "id": "isd_h1", "elType": "widget", "widgetType": "heading", "settings": { "title": "THE WORLD IS YOURS.<br>GO EXPLORE.", "header_size": "h1", "title_color": "#0d2b3e", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 56 }, "typography_font_size_mobile": { "unit": "px", "size": 38 }, "typography_font_weight": "800", "typography_line_height": { "unit": "em", "size": 1.05 } } },
+            { "id": "isd_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>From sun-soaked Caribbean beaches to unforgettable island adventures, discover travel experiences that bring your dream getaway to life.</p>", "text_color": "#475569" } },
+            {
+              "id": "isd_btns",
+              "elType": "container",
+              "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "12", "row": "12", "unit": "px" } },
+              "elements": [
+                { "id": "isd_b1", "elType": "widget", "widgetType": "button", "settings": { "text": "Start Your Journey", "link": { "url": "#plan" }, "background_color": "#ef6848", "button_text_color": "#ffffff", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true } } },
+                { "id": "isd_b2", "elType": "widget", "widgetType": "button", "settings": { "text": "Explore Destinations", "link": { "url": "#escapes" }, "background_color": "#ffffff", "button_text_color": "#119da4", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#119da4", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true } } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "isd_hero_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 50 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "isd_hero_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "28", "right": "28", "bottom": "28", "left": "28", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isd_escapes_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "escapes",
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" }
+      },
+      "elements": [
+        { "id": "isd_esc_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "â€” PICK YOUR PARADISE â€”", "header_size": "p", "title_color": "#ef6848", "align": "center" } },
+        { "id": "isd_esc_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "What Kind of Escape Are You Craving?", "header_size": "h2", "title_color": "#0d2b3e", "align": "center", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 38 }, "typography_font_weight": "800" } },
+        {
+          "id": "isd_esc_grid",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "20", "row": "20", "unit": "px" } },
+          "elements": [
+            { "id": "isd_c1", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#0b7fab", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "28", "right": "26", "bottom": "28", "left": "26", "isLinked": false } }, "elements": [ { "id": "isd_c1h", "elType": "widget", "widgetType": "heading", "settings": { "title": "01 â€” JAMAICA GETAWAYS", "header_size": "h3", "title_color": "#ffffff" } }, { "id": "isd_c1p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Experience Jamaica's beautiful beaches, vibrant culture, and unforgettable island atmosphere.</p>", "text_color": "#e0f2fe" } } ] },
+            { "id": "isd_c2", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ef6848", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "28", "right": "26", "bottom": "28", "left": "26", "isLinked": false } }, "elements": [ { "id": "isd_c2h", "elType": "widget", "widgetType": "heading", "settings": { "title": "02 â€” ALL-INCLUSIVE RESORTS", "header_size": "h3", "title_color": "#ffffff" } }, { "id": "isd_c2p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Discover relaxing resort stays where you can enjoy more and worry less.</p>", "text_color": "#ffedd5" } } ] },
+            { "id": "isd_c3", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#1491a6", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "28", "right": "26", "bottom": "28", "left": "26", "isLinked": false } }, "elements": [ { "id": "isd_c3h", "elType": "widget", "widgetType": "heading", "settings": { "title": "03 â€” CRUISE ADVENTURES", "header_size": "h3", "title_color": "#ffffff" } }, { "id": "isd_c3p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>See more of the Caribbean while enjoying incredible experiences at sea.</p>", "text_color": "#cffafe" } } ] },
+            { "id": "isd_c4", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#13222e", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "28", "right": "26", "bottom": "28", "left": "26", "isLinked": false } }, "elements": [ { "id": "isd_c4h", "elType": "widget", "widgetType": "heading", "settings": { "title": "04 â€” GROUP TRAVEL", "header_size": "h3", "title_color": "#ffffff" } }, { "id": "isd_c4p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Bring friends, family, and loved ones together for unforgettable adventures.</p>", "text_color": "#cbd5e1" } } ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isd_why_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "36", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#88d4cc",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "isd_why_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 52 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "isd_why_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "TRAVEL SHOULD FEEL THIS GOOD", "header_size": "p", "title_color": "#0d2b3e" } },
+            { "id": "isd_why_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Less Stress. More Sunshine. Better Memories.", "header_size": "h2", "title_color": "#0d2b3e", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 40 }, "typography_font_weight": "800" } },
+            { "id": "isd_why_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Planning a getaway should be exciting, not overwhelming. Indi Star Destinations helps you explore options, discover the right experiences, and organize a vacation that feels right for you.</p>", "text_color": "#134e4a" } },
+            { "id": "isd_why_steps", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p><strong>01 Made Around You:</strong> Personalized vacation planning based on your preferences.<br><strong>02 Find Your Perfect Stay:</strong> Guidance exploring destinations and resorts.<br><strong>03 Travel With Confidence:</strong> Personalized assistance throughout your journey.</p>", "text_color": "#0d2b3e" } }
+          ]
+        },
+        {
+          "id": "isd_why_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 44 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "isd_why_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "24", "right": "24", "bottom": "24", "left": "24", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isd_rev_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_color": "#fffdf8",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "24", "row": "24", "unit": "px" }
+      },
+      "elements": [
+        { "id": "isd_rev_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Ready to Make Some Memories?", "header_size": "h2", "title_color": "#0d2b3e", "align": "center", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_weight": "800" } },
+        {
+          "id": "isd_rev_grid",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "20", "row": "20", "unit": "px" } },
+          "elements": [
+            { "id": "isd_r1", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f27c63", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } }, "elements": [ { "id": "isd_r1p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>â˜…â˜…â˜…â˜…â˜…<br>\"An unforgettable Caribbean getaway â€” every resort detail and excursion was handled effortlessly!\"<br><strong>â€” Sarah M., Jamaica Trip</strong></p>", "text_color": "#ffffff" } } ] },
+            { "id": "isd_r2", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f6cb52", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } }, "elements": [ { "id": "isd_r2p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>â˜…â˜…â˜…â˜…â˜…<br>\"Best family cruise we have ever taken. Zero stress from booking to boarding!\"<br><strong>â€” Marcus T., Cruise Adventure</strong></p>", "text_color": "#0d2b3e" } } ] },
+            { "id": "isd_r3", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#74d4c8", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } }, "elements": [ { "id": "isd_r3p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>â˜…â˜…â˜…â˜…â˜…<br>\"Our group trip of 14 friends went off without a hitch. Already planning next year!\"<br><strong>â€” Elena R., Group Travel</strong></p>", "text_color": "#0d2b3e" } } ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isd_cta_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "plan",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "36", "row": "28", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ef6848",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "isd_cta_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            { "id": "isd_cta_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Let's turn your travel dreams into UNFORGETTABLE MEMORIES", "header_size": "h2", "title_color": "#ffffff", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 38 }, "typography_font_weight": "800" } },
+            { "id": "isd_cta_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>We plan. You pack. Memories last forever. Tell us where you'd love to go next!</p>", "text_color": "#fff7ed" } }
+          ]
+        },
+        {
+          "id": "isd_cta_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "background_background": "classic",
+            "background_color": "#ffffff",
+            "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true },
+            "padding": { "unit": "px", "top": "26", "right": "26", "bottom": "26", "left": "26", "isLinked": false }
+          },
+          "elements": [
+            { "id": "isd_cta_form", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[aurora_contact_form button=\"Let's Plan Your Trip\"]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

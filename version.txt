@@ -1,6 +1,12 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 1.7.1
+Current Version: 1.7.2
 Release Date: 2026-12-01
+
+====================================================================
+Version 1.7.2 — Clean Blank Canvas for Header & Footer Editor
+====================================================================
+Fixes:
+- Added single-aurora_hf_template.php so editing or previewing Headers, Footers, and Reusable Sections in Elementor or Block Editor displays ONLY the template content on a clean full-width canvas — with no post title, date/author meta, sidebar widgets, comments, or duplicate header/footer.
 
 ====================================================================
 Version 1.7.1 — Elementor 403 Save Fix (ModSecurity-Safe Kits & CPT Caps)

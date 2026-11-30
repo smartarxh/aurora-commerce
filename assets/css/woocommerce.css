@@ -1,0 +1,171 @@
+/* Aurora Commerce — Optional WooCommerce Enhancements */
+
+.ac-wc-enhanced ul.products {
+	display: grid !important;
+	grid-template-columns: repeat(var(--ac-wc-columns, 4), minmax(0, 1fr));
+	gap: var(--ac-wc-gap, 24px);
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+.ac-wc-enhanced ul.products::before,
+.ac-wc-enhanced ul.products::after {
+	display: none !important;
+}
+
+@media (max-width: 1024px) {
+	.ac-wc-enhanced ul.products {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 768px) {
+	.ac-wc-enhanced ul.products {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 480px) {
+	.ac-wc-enhanced ul.products {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ac-wc-enhanced ul.products li.product {
+	width: 100% !important;
+	margin: 0 !important;
+	float: none !important;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border-radius: var(--ac-radius, 8px);
+	padding: 14px;
+	background: var(--ac-color-bg, #ffffff);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ac-wc-card-elevated ul.products li.product {
+	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+	border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.ac-wc-card-elevated ul.products li.product:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+}
+
+.ac-wc-card-bordered ul.products li.product {
+	border: 1px solid var(--ac-color-border, #e2e8f0);
+}
+
+.ac-wc-card-minimal ul.products li.product {
+	padding: 0;
+	border: 0;
+}
+
+/* Product Image Ratios */
+.ac-wc-enhanced ul.products li.product img {
+	width: 100%;
+	display: block;
+	border-radius: calc(var(--ac-radius, 8px) - 2px);
+	object-fit: cover;
+	margin-bottom: 12px;
+}
+
+.ac-wc-ratio-1-1 ul.products li.product img { aspect-ratio: 1 / 1; }
+.ac-wc-ratio-4-5 ul.products li.product img { aspect-ratio: 4 / 5; }
+.ac-wc-ratio-16-9 ul.products li.product img { aspect-ratio: 16 / 9; }
+
+/* Add to Cart Button Styles */
+.ac-wc-enhanced ul.products li.product .button {
+	margin-top: 10px;
+	border-radius: var(--ac-radius, 8px);
+	font-weight: 600;
+	text-align: center;
+}
+
+.ac-wc-atc-solid ul.products li.product .button,
+.ac-wc-atc-full ul.products li.product .button {
+	background-color: var(--ac-color-primary, #1d4ed8);
+	color: #ffffff;
+	border: 1px solid var(--ac-color-primary, #1d4ed8);
+}
+
+.ac-wc-atc-outline ul.products li.product .button {
+	background-color: transparent;
+	color: var(--ac-color-primary, #1d4ed8);
+	border: 1px solid var(--ac-color-primary, #1d4ed8);
+}
+
+.ac-wc-atc-full ul.products li.product .button {
+	width: 100%;
+	display: block;
+}
+
+/* Single Product Wide Gallery */
+@media (min-width: 961px) {
+	.ac-wc-product-wide-gallery div.product div.images {
+		width: 58% !important;
+	}
+	.ac-wc-product-wide-gallery div.product div.summary {
+		width: 38% !important;
+	}
+}
+
+/* WooCommerce Conversion Boosters */
+.ac-buy-now-btn {
+	background-color: var(--ac-color-secondary, #0f172a) !important;
+	color: #ffffff !important;
+	border-radius: var(--ac-radius, 8px) !important;
+	margin-inline-start: 8px;
+}
+
+.ac-sale-countdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	margin: 8px 0 14px;
+	border-radius: var(--ac-radius, 8px);
+	background: #fef3c7;
+	color: #92400e;
+	font-size: 0.9rem;
+	border: 1px solid #fde68a;
+}
+
+.ac-trust-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	list-style: none;
+	margin: 16px 0 0;
+	padding: 12px 14px;
+	border-radius: var(--ac-radius, 8px);
+	background: var(--ac-color-surface, #f8fafc);
+	border: 1px solid var(--ac-color-border, #e2e8f0);
+	font-size: 0.85rem;
+}
+
+.ac-trust-badge-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ac-trust-check {
+	color: #16a34a;
+	font-weight: 700;
+}
+
+/* Distraction-Free Checkout */
+.ac-distraction-free-checkout .ac-site-header .ac-header-nav-wrap,
+.ac-distraction-free-checkout .ac-site-footer .ac-footer-widgets,
+.ac-distraction-free-checkout .ac-site-footer .ac-footer-meta {
+	display: none !important;
+}
+
+.ac-distraction-free-checkout .ac-site-header .ac-header-inner,
+.ac-distraction-free-checkout .ac-site-footer .ac-footer-bottom {
+	justify-content: center;
+}

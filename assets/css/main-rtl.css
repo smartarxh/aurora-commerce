@@ -1,0 +1,4 @@
+/* RTL Overrides for Aurora Commerce */
+body.rtl .ac-nav-menu .sub-menu {
+	inset-inline-start: 0;
+}

@@ -1,0 +1,92 @@
+Aurora Commerce - Version History & Feature List
+Current Version: 1.3.0
+Release Date: 2026-11-30
+
+====================================================================
+Version 1.3.0 — Starter Templates Library, Auto-Cleaner & Contact Form
+====================================================================
+New Features:
+- Built-in Starter Templates Library & 1-Click Importer (inc/starter-templates.php):
+  * Auto-discovers any Elementor .json files placed in aurora-commerce/templates/starter-kits/ (and child theme starter-kits/).
+  * Allows 1-click "Create New Page" or "Apply to Existing Page" from Aurora Theme -> Starter Templates.
+  * Direct "Upload & Auto-Clean Elementor .json Template" uploader right inside WordPress Admin.
+- Automatic Elementor JSON Cleaner (aurora_commerce_clean_elementor_elements):
+  * Automatically replaces [contact-form-7 ...] shortcodes with built-in [aurora_contact_form].
+  * Automatically maps common Ultimate Addons / HFE / Elementor Pro widgets (headings, buttons, infobox, nav menu, logo, cart, products, forms) to native Elementor Free or Aurora Commerce widgets.
+  * Gracefully removes unsupported third-party plugin widgets so imports complete without errors.
+- Lightweight Built-in Contact Form Shortcode (inc/contact-form.php):
+  * [aurora_contact_form] with Ajax submit, WordPress nonce, honeypot anti-spam, and wp_mail() delivery (replaces Contact Form 7 for simple forms).
+- Bundled Starter Kit:
+  * Added templates/starter-kits/jima-design-home.json (Jima Design Home).
+
+====================================================================
+Version 1.2.0 — Plugin-Free Power Pack & Modular Tools
+====================================================================
+New Features (All Toggleable under Aurora Theme -> Theme Settings):
+- Reusable Section Shortcodes (inc/header-footer-builder.php):
+  * Added "Reusable Section (Shortcode)" layout type in Header & Footer Builder.
+  * Added Shortcode column displaying [aurora_template id="123"] in admin list table.
+  * Embeds any Elementor Free or Block Editor template anywhere with recursion protection.
+- Custom 404 Page Selector (404.php & Modules & Tools tab):
+  * Select any published Elementor or Block Editor page to replace the default 404 template.
+- 1-Click Page / Post / Layout Duplicator (inc/modules.php):
+  * Adds a secure "Duplicate" row action to Pages, Posts, WooCommerce Products, and Header/Footer layouts.
+  * Preserves taxonomies and all post meta including Elementor JSON data (_elementor_data).
+- WooCommerce Conversion Boosters (inc/woocommerce.php — optional, gated on WooCommerce):
+  * "Buy Now" Direct Checkout button next to Add to Cart (skips Side Cart and redirects straight to Checkout).
+  * Distraction-Free Checkout toggle (hides header menu and footer widgets on Checkout).
+  * Native Sale Countdown Timer (automatically reads scheduled WooCommerce product sale end date).
+  * Product Trust Badges below Add to Cart (pipe-separated configurable items).
+- Custom Font Upload (WOFF2) (inc/setup.php, inc/dynamic-css.php, inc/theme-settings.php):
+  * Enables safe .woff2 uploads for administrators only.
+  * Upload WOFF2 font in Colors & Typography and select "Custom Uploaded Font (WOFF2)" for Global/Heading/Body fonts with local @font-face output.
+- Custom WordPress Login Page Branding (inc/modules.php):
+  * Automatically brands /wp-login.php with your theme logo, primary color, and site home link.
+- Lightweight Cookie Consent Banner (inc/modules.php):
+  * Optional bottom consent bar with customizable text, accept button, optional privacy policy link, and localStorage persistence (0 KB loaded when disabled).
+
+====================================================================
+Version 1.1.0 — Elementor Power & Builder Enhancements
+====================================================================
+New Features:
+- Automatic Full-Width Canvas for Elementor Pages:
+  * Auto-detects Elementor-built pages (_elementor_edit_mode = builder) and removes container max-width/padding and default page title for edge-to-edge layouts.
+  * Added dedicated page template: "Aurora Full Width (No Title)" (templates/template-full-width.php).
+- Per-Page Layout Controls (Aurora Header & Footer Override Metabox):
+  * Added "Transparent Header" per-page override (Use Theme Setting / Enable / Disable).
+  * Added "Hide default page title" per-page checkbox.
+- Sticky Header Anchor Offset:
+  * Added scroll-padding-top on body.ac-has-sticky-header so anchor links (#section) do not land behind sticky headers.
+- Elementor Global Design Token Sync:
+  * Added "Sync Colors & Fonts with Elementor" setting under Performance / Advanced (enabled by default).
+  * Maps Aurora theme colors and fonts to Elementor CSS variables (--e-global-color-*, --e-global-typography-*).
+- Built-in Elementor Free Widgets (inc/elementor/loader.php):
+  * Aurora Site Logo (inc/elementor/widgets/site-logo.php)
+  * Aurora Nav Menu (inc/elementor/widgets/nav-menu.php)
+  * Aurora Cart Trigger (inc/elementor/widgets/cart-trigger.php) — opens Ajax Side Cart with live item count
+  * Aurora Product Grid (inc/elementor/widgets/product-grid.php) — conditional WooCommerce product grid
+- Universal Side Cart Trigger:
+  * Any Elementor button, icon, or link with class .ac-open-side-cart or href="#open-cart" now opens the Ajax Side Cart drawer and updates .ac-cart-trigger-count.
+- One-Click Header & Footer Starter Presets:
+  * Added Quick Start Presets bar in Aurora Theme -> Header & Footer:
+    - Storefront Header Preset
+    - Centered Minimal Header Preset
+    - 4-Column Shop Footer Preset
+
+====================================================================
+Version 1.0.0 — Initial Release
+====================================================================
+Core Features:
+- Modular, lightweight WordPress theme (PHP, Vanilla JS, CSS, theme.json v3, RTL support, accessibility-ready).
+- Built-in Header & Footer Builder (aurora_hf_template CPT) with:
+  * Enable/disable layouts, default header/footer selection, display conditions (Entire Site, Front Page, Blog/Archives, Single Posts, Pages, WooCommerce Shop/Product, Specific IDs), and per-page overrides.
+  * Native Block Editor support + optional Elementor Free compatibility + safe fallback.
+- Central Theme Settings Panel (Aurora Theme -> Theme Settings) with 9 tabs:
+  * General, Header, Footer, Colors & Typography, Layout, WooCommerce, Side Cart, Floating Cart, Performance / Advanced (JSON Import/Export & Reset).
+- Optional WooCommerce Integration:
+  * Zero WooCommerce assets loaded when disabled or uninstalled.
+  * Shop grid columns, image ratios, card styles, add-to-cart button styles, spacing, sidebar visibility, single product layout, and related products toggle.
+- Ajax Side Cart Drawer:
+  * Left/Right positioning, customizable colors/overlay/speed/radius, quantity +/- & removal, simple & variable products, stock validation, empty-cart state, focus trap, Escape key, and body scroll lock.
+- Sticky Floating Cart Indicator:
+  * Fixed configurable desktop/mobile positioning, custom icon/badge styling, and automatic hiding when cart is empty.

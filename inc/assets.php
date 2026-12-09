@@ -36,10 +36,14 @@ function aurora_commerce_enqueue_assets() {
 		'aurora-commerce-navigation',
 		'auroraCommerceNav',
 		array(
-			'breakpoint'   => (int) aurora_commerce_get_option( 'header_mobile_breakpoint', 960 ),
-			'smoothScroll' => (bool) aurora_commerce_get_option( 'smooth_scroll', true ),
-			'openLabel'    => esc_html__( 'Open menu', 'aurora-commerce' ),
-			'closeLabel'   => esc_html__( 'Close menu', 'aurora-commerce' ),
+			'breakpoint'    => (int) aurora_commerce_get_option( 'header_mobile_breakpoint', 960 ),
+			'smoothScroll'  => (bool) aurora_commerce_get_option( 'smooth_scroll', true ),
+			'scrollSpeed'   => max( 200, min( 1800, absint( aurora_commerce_get_option( 'smooth_scroll_speed', 750 ) ) ) ),
+			'scrollOffset'  => absint( aurora_commerce_get_option( 'smooth_scroll_offset', 84 ) ),
+			'scrollReveal'  => (bool) aurora_commerce_get_option( 'scroll_reveal_enabled', true ),
+			'revealStyle'   => sanitize_key( (string) aurora_commerce_get_option( 'scroll_reveal_style', 'fade-up' ) ),
+			'openLabel'     => esc_html__( 'Open menu', 'aurora-commerce' ),
+			'closeLabel'    => esc_html__( 'Close menu', 'aurora-commerce' ),
 		)
 	);
 

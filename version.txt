@@ -1,6 +1,52 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 1.7.2
-Release Date: 2026-12-01
+Current Version: 1.9.1
+Release Date: 2026-12-10
+
+====================================================================
+Version 1.9.1 — Silky Smooth Anchor Scroll & Scroll Reveal Animations
+====================================================================
+New Features (Aurora Theme -> Theme Settings -> Performance / Advanced):
+- Silky Smooth Anchor Scrolling (#contact, #services, #work, etc.):
+  * Custom cubic ease-in-out glide animation (requestAnimationFrame) instead of abrupt browser jumps.
+  * Configurable Smooth Scroll Speed (ms, default 750ms) and Sticky Header Scroll Offset (px, default 84px).
+  * Automatically closes the mobile side drawer before gliding smoothly to the target section.
+- Lightweight Scroll Reveal Animations (IntersectionObserver):
+  * Toggleable on/off with 4 selectable styles (Fade Up, Fade In, Slide from Left, Soft Zoom In).
+  * Keeps above-the-fold hero visible immediately for fast LCP, supports Elementor CSS classes (.ac-reveal, .ac-reveal-up, .ac-reveal-left, .ac-reveal-right, .ac-reveal-zoom), and respects prefers-reduced-motion.
+
+====================================================================
+Version 1.9.0 — Aurora Nav Menu Full Elementor Styling & Mobile Drawer Logo
+====================================================================
+Upgrades to Aurora Nav Menu Widget (inc/elementor/widgets/nav-menu.php):
+- Mobile Side Drawer Logo Control (Content -> Mobile Drawer Logo):
+  * Displays your Site Logo automatically at the top of the mobile side drawer instead of plain text, or choose a dedicated Custom Logo Image, Site Title, or Hide Brand, with Max Width & Max Height sliders.
+- Full Desktop Menu Style Controls (Style -> Desktop Menu):
+  * Typography, Space Between Items, Text Color, Hover/Active Color, Item Background & Hover Background, Item Padding, Border Radius, and Dropdown Sub-Menu Background & Text Color.
+- Mobile Toggle Button Style Controls (Style -> Mobile Toggle Button):
+  * Icon Color, Background Color, Border Color, Icon Size, and Border Radius.
+- Full Mobile Side Drawer Style Controls (Style -> Mobile Side Drawer):
+  * Drawer Width, Drawer Background, Top Bar Background, Backdrop Overlay Color, Close Button Icon & Background Color, dedicated Mobile Typography, Mobile Link Color, Hover/Active Color, Mobile Link Background, Divider Color, and Link Padding.
+
+====================================================================
+Version 1.8.1 — Theme Screenshot & Ashley's Angels Concept 2 Starter Kit
+====================================================================
+New Additions:
+- Added original 1200x900 WordPress theme thumbnail (screenshot.png).
+- Added templates/starter-kits/ashleys-angels-concept-2.json ("Ashley's Angels Home Service — Concept 2"):
+  * Editorial lavender/plum palette (#4f3466, #f4effa, #6a4c8a).
+  * Split Editorial Hero + floating badge, 3-Column Philosophy + 3 Care Pillars, Split 01-05 Numbered Services List, Local Community & Areas We Serve section, and Deep Plum Contact Banner with [aurora_contact_form].
+
+====================================================================
+Version 1.8.0 — Floating Cart Direct Checkout, Desktop/Mobile Positions & Colors
+====================================================================
+New Features & Fixes:
+- Cart Icon Click Action (Aurora Theme -> Theme Settings -> Floating Cart & Elementor Cart Trigger):
+  * Choose what happens when clicking the cart icon: "Go Directly to Checkout Page" (default), "Open Side Cart Drawer", or "Go to Cart Page".
+- Independent Desktop & Mobile Floating Cart Positions:
+  * Separate Desktop Position (Top Right, Top Left, Middle Right, Middle Left, Bottom Right, Bottom Left) with dedicated Desktop Vertical Offset (px) and Desktop Horizontal Offset (px).
+  * Separate Mobile Position (Top Right, Top Left, Middle Right, Middle Left, Bottom Right, Bottom Left) with dedicated Mobile Vertical Offset (px) and Mobile Horizontal Offset (px).
+- Enhanced Cart Icon Color Controls:
+  * Dedicated color pickers for Cart Icon Color, Button Background Color, Button Hover Background Color, Badge Background Color, and Badge Text Color (protected against Elementor button style overrides).
 
 ====================================================================
 Version 1.7.2 — Clean Blank Canvas for Header & Footer Editor

@@ -50,6 +50,20 @@ class Widget_Cart_Trigger extends Widget_Base {
 		);
 
 		$this->add_control(
+			'click_action',
+			array(
+				'label'   => esc_html__( 'Click Action', 'aurora-commerce' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'checkout',
+				'options' => array(
+					'checkout' => esc_html__( 'Go Directly to Checkout', 'aurora-commerce' ),
+					'drawer'   => esc_html__( 'Open Side Cart Drawer', 'aurora-commerce' ),
+					'cart'     => esc_html__( 'Go to Cart Page', 'aurora-commerce' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'icon_color',
 			array(
 				'label'     => esc_html__( 'Text & Icon Color', 'aurora-commerce' ),
@@ -60,18 +74,38 @@ class Widget_Cart_Trigger extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'aurora-commerce' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .ac-el-cart-trigger' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->end_controls_section();
 	}
 
 	protected function render() {
-		$settings = $this->get_settings_for_display();
-		$count    = ( aurora_commerce_is_woocommerce_active() && function_exists( 'WC' ) && WC()->cart )
+		$settings     = $this->get_settings_for_display();
+		$click_action = isset( $settings['click_action'] ) ? sanitize_key( (string) $settings['click_action'] ) : 'checkout';
+		$target_url   = '';
+		if ( 'checkout' === $click_action && function_exists( 'wc_get_checkout_url' ) ) {
+			$target_url = wc_get_checkout_url();
+		} elseif ( 'cart' === $click_action && function_exists( 'wc_get_cart_url' ) ) {
+			$target_url = wc_get_cart_url();
+		}
+		$count = ( aurora_commerce_is_woocommerce_active() && function_exists( 'WC' ) && WC()->cart )
 			? (int) WC()->cart->get_cart_contents_count()
 			: 0;
 		?>
 		<button
 			type="button"
 			class="ac-el-cart-trigger ac-open-side-cart"
+			data-click-action="<?php echo esc_attr( $click_action ); ?>"
+			data-target-url="<?php echo esc_url( $target_url ); ?>"
 			aria-label="<?php esc_attr_e( 'Open shopping cart', 'aurora-commerce' ); ?>"
 			aria-controls="ac-side-cart-drawer"
 		>

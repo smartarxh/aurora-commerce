@@ -1,0 +1,398 @@
+{
+  "title": "Ashley's Angels Home Service — Concept 2",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "aa2_hero_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "aa2_hero_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "aa2_hero_eye",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "EVERYDAY CARE. A MORE COMFORTABLE LIFE.",
+                "header_size": "p",
+                "title_color": "#7c5a99",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 12 },
+                "typography_font_weight": "700",
+                "typography_letter_spacing": { "unit": "px", "size": 1.5 }
+              }
+            },
+            {
+              "id": "aa2_hero_h1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "A Little Help Can Make Home Feel Like Home.",
+                "header_size": "h1",
+                "title_color": "#2d1e42",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 52 },
+                "typography_font_size_mobile": { "unit": "px", "size": 36 },
+                "typography_font_weight": "700",
+                "typography_line_height": { "unit": "em", "size": 1.1 }
+              }
+            },
+            {
+              "id": "aa2_hero_p",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Helping individuals maintain their independence through companionship, everyday assistance, errands and practical support right where they feel most comfortable.</p>",
+                "text_color": "#4b5563"
+              }
+            },
+            {
+              "id": "aa2_hero_btns",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "flex_direction": "row",
+                "flex_wrap": "wrap",
+                "flex_gap": { "column": "12", "row": "12", "unit": "px" }
+              },
+              "elements": [
+                {
+                  "id": "aa2_btn1",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Contact Us →",
+                    "link": { "url": "#contact" },
+                    "background_color": "#4f3466",
+                    "button_text_color": "#ffffff",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+                  }
+                },
+                {
+                  "id": "aa2_btn2",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Discover Our Services →",
+                    "link": { "url": "#services" },
+                    "background_color": "#ffffff",
+                    "button_text_color": "#4f3466",
+                    "border_border": "solid",
+                    "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                    "border_color": "#cbb8dc",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aa2_hero_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 50 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "14", "row": "14", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "aa2_hero_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "24", "right": "24", "bottom": "24", "left": "24", "isLinked": true }
+              }
+            },
+            {
+              "id": "aa2_hero_badge",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#f4effa",
+                "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true },
+                "padding": { "unit": "px", "top": "14", "right": "20", "bottom": "14", "left": "20", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "aa2_hero_badge_t",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "Support That Fits Everyday Life.", "header_size": "h5", "title_color": "#4f3466", "align": "center" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aa2_phil_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_color": "#f4effa",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "36", "row": "36", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "aa2_phil_top",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_align_items": "center",
+            "flex_gap": { "column": "28", "row": "24", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "aa2_phil_c1",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 30 }, "width_mobile": { "unit": "%", "size": 100 } },
+              "elements": [
+                { "id": "aa2_phil_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "OUR PHILOSOPHY", "header_size": "p", "title_color": "#7c5a99", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 12 }, "typography_font_weight": "700" } },
+                { "id": "aa2_phil_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Independence Doesn't Mean Doing Everything Alone.", "header_size": "h2", "title_color": "#2d1e42", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 34 }, "typography_line_height": { "unit": "em", "size": 1.15 } } }
+              ]
+            },
+            {
+              "id": "aa2_phil_c2",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 30 }, "width_mobile": { "unit": "%", "size": 100 } },
+              "elements": [
+                { "id": "aa2_phil_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Sometimes, staying independent simply means having someone there to lend a hand. We help fill the everyday gaps that can make living at home challenging, offering practical assistance and friendly companionship along the way.</p><p>From organizing daily tasks to helping with errands and enjoying meaningful conversations, we're here to make everyday life feel a little lighter.</p><p><a href=\"#contact\">Get to Know Us →</a></p>", "text_color": "#4b5563" } }
+              ]
+            },
+            {
+              "id": "aa2_phil_c3",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 34 }, "width_mobile": { "unit": "%", "size": 100 } },
+              "elements": [
+                {
+                  "id": "aa2_phil_img",
+                  "elType": "widget",
+                  "widgetType": "image",
+                  "settings": {
+                    "image": { "url": "https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=900&q=80", "id": "" },
+                    "image_border_radius": { "unit": "px", "top": "18", "right": "18", "bottom": "18", "left": "18", "isLinked": true }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aa2_phil_pillars",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_gap": { "column": "20", "row": "20", "unit": "px" }
+          },
+          "elements": [
+            { "id": "aa2_pl1", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "12", "right": "12", "bottom": "12", "left": "12", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "aa2_pl1h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Independence", "header_size": "h4", "title_color": "#2d1e42" } }, { "id": "aa2_pl1p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Supporting comfortable living at home.</p>", "text_color": "#4b5563" } } ] },
+            { "id": "aa2_pl2", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "12", "right": "12", "bottom": "12", "left": "12", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "aa2_pl2h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Connection", "header_size": "h4", "title_color": "#2d1e42" } }, { "id": "aa2_pl2p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Making room for meaningful companionship.</p>", "text_color": "#4b5563" } } ] },
+            { "id": "aa2_pl3", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 31 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "12", "right": "12", "bottom": "12", "left": "12", "isLinked": true }, "padding": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": false } }, "elements": [ { "id": "aa2_pl3h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Practical Help", "header_size": "h4", "title_color": "#2d1e42" } }, { "id": "aa2_pl3p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Making everyday responsibilities easier.</p>", "text_color": "#4b5563" } } ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aa2_srv_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "services",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "aa2_srv_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 50 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "14", "row": "14", "unit": "px" } },
+          "elements": [
+            { "id": "aa2_srv_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "SUPPORT FOR EVERYDAY LIVING", "header_size": "p", "title_color": "#7c5a99", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 12 }, "typography_font_weight": "700" } },
+            { "id": "aa2_srv_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "The Little Things That Make a Big Difference.", "header_size": "h2", "title_color": "#2d1e42", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 36 } } },
+            { "id": "aa2_srv_intro", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Our services are designed around everyday needs, helping individuals enjoy a more manageable and comfortable routine without giving up the independence of home.</p>", "text_color": "#4b5563" } },
+            { "id": "aa2_srv_list", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p><strong>01 — Companionship</strong><br>Friendly conversation, social interaction and someone to share everyday moments with.</p><p><strong>02 — Shopping &amp; Errands</strong><br>Assistance with grocery shopping, everyday purchases and essential errands.</p><p><strong>03 — Light Housekeeping</strong><br>Help keeping the home tidy, organized and comfortable.</p><p><strong>04 — Clerical Assistance</strong><br>Support with paperwork, organization and simple administrative tasks.</p><p><strong>05 — Everyday Home Assistance</strong><br>Practical help with daily routines and household responsibilities.</p>", "text_color": "#2d1e42" } },
+            {
+              "id": "aa2_srv_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": { "text": "Let's Talk About Your Needs.", "link": { "url": "#contact" }, "background_color": "#6a4c8a", "button_text_color": "#ffffff", "border_radius": { "unit": "px", "top": "99", "right": "99", "bottom": "99", "left": "99", "isLinked": true } }
+            }
+          ]
+        },
+        {
+          "id": "aa2_srv_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 46 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "14", "row": "14", "unit": "px" } },
+          "elements": [
+            {
+              "id": "aa2_srv_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1000&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": true }
+              }
+            },
+            {
+              "id": "aa2_srv_cap",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#f4effa",
+                "border_radius": { "unit": "px", "top": "12", "right": "12", "bottom": "12", "left": "12", "isLinked": true },
+                "padding": { "unit": "px", "top": "14", "right": "18", "bottom": "14", "left": "18", "isLinked": false }
+              },
+              "elements": [
+                { "id": "aa2_srv_cap_t", "elType": "widget", "widgetType": "heading", "settings": { "title": "Helping Make Everyday Easier.", "header_size": "h5", "title_color": "#4f3466", "align": "center" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aa2_comm_sec",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#faf8fc",
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "aa2_comm_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 46 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "aa2_comm_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80", "id": "" },
+                "image_border_radius": { "unit": "px", "top": "20", "right": "20", "bottom": "20", "left": "20", "isLinked": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "aa2_comm_right",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "aa2_comm_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "ROOTED IN COMMUNITY", "header_size": "p", "title_color": "#7c5a99", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 12 }, "typography_font_weight": "700" } },
+            { "id": "aa2_comm_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "A Helping Hand, Closer to Home.", "header_size": "h2", "title_color": "#2d1e42", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 36 } } },
+            { "id": "aa2_comm_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>We believe reliable everyday assistance should feel personal and accessible. Ashley's Angels Home Service is focused on helping individuals and families find the support they need within their local community.</p>", "text_color": "#4b5563" } },
+            {
+              "id": "aa2_areas_box",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#ffffff",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true },
+                "border_color": "#e5dcf0",
+                "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true },
+                "padding": { "unit": "px", "top": "20", "right": "22", "bottom": "20", "left": "22", "isLinked": false }
+              },
+              "elements": [
+                { "id": "aa2_areas_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Areas We Serve", "header_size": "h4", "title_color": "#2d1e42" } },
+                { "id": "aa2_areas_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>We proudly provide everyday assistance and companionship within our service communities.<br><strong>YOUR CITIES &amp; NEIGHBORHOODS HERE</strong></p>", "text_color": "#4b5563" } }
+              ]
+            },
+            { "id": "aa2_comm_btn", "elType": "widget", "widgetType": "button", "settings": { "text": "Contact Us →", "link": { "url": "#contact" }, "background_color": "#8b6ea8", "button_text_color": "#ffffff", "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aa2_cta_sec",
+      "elType": "container",
+      "settings": {
+        "_element_id": "contact",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "40", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#6a4c8a",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "aa2_cta_left",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_gap": { "column": "16", "row": "16", "unit": "px" } },
+          "elements": [
+            { "id": "aa2_cta_eye", "elType": "widget", "widgetType": "heading", "settings": { "title": "LET'S MAKE LIFE A LITTLE EASIER", "header_size": "p", "title_color": "#e9d8fd", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 12 }, "typography_font_weight": "700" } },
+            { "id": "aa2_cta_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "You Don't Have to Do It All on Your Own.", "header_size": "h2", "title_color": "#ffffff", "typography_typography": "custom", "typography_font_size": { "unit": "px", "size": 40 } } },
+            { "id": "aa2_cta_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Whether it's help with shopping, everyday errands, light housekeeping or simply having someone to spend time with, we're here to make home life more comfortable. We're just a conversation away.</p>", "text_color": "#f3e8ff" } }
+          ]
+        },
+        {
+          "id": "aa2_cta_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "background_background": "classic",
+            "background_color": "#ffffff",
+            "border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true },
+            "padding": { "unit": "px", "top": "28", "right": "28", "bottom": "28", "left": "28", "isLinked": false }
+          },
+          "elements": [
+            { "id": "aa2_cta_form", "elType": "widget", "widgetType": "shortcode", "settings": { "shortcode": "[aurora_contact_form button=\"Contact Us\"]" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

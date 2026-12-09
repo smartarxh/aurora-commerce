@@ -184,12 +184,20 @@ function aurora_commerce_get_floating_cart_html() {
 		return '';
 	}
 
-	$count       = (int) WC()->cart->get_cart_contents_count();
-	$desktop_pos = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_desktop_pos', 'top-right' ) );
-	$mobile_pos  = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_mobile_pos', 'top-right' ) );
-	$shadow      = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_shadow', 'medium' ) );
-	$hover       = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_hover', 'lift' ) );
-	$is_empty    = ( $count <= 0 );
+	$count        = (int) WC()->cart->get_cart_contents_count();
+	$click_action = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_click_action', 'checkout' ) );
+	$desktop_pos  = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_desktop_pos', 'top-right' ) );
+	$mobile_pos   = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_mobile_pos', 'bottom-right' ) );
+	$shadow       = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_shadow', 'medium' ) );
+	$hover        = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_hover', 'lift' ) );
+	$is_empty     = ( $count <= 0 );
+
+	$target_url = '';
+	if ( 'checkout' === $click_action && function_exists( 'wc_get_checkout_url' ) ) {
+		$target_url = wc_get_checkout_url();
+	} elseif ( 'cart' === $click_action && function_exists( 'wc_get_cart_url' ) ) {
+		$target_url = wc_get_cart_url();
+	}
 
 	$classes = array(
 		'ac-floating-cart',
@@ -202,13 +210,19 @@ function aurora_commerce_get_floating_cart_html() {
 		$classes[] = 'is-empty';
 	}
 
+	$aria_label = ( 'checkout' === $click_action )
+		? sprintf( __( 'Proceed to checkout (%d items)', 'aurora-commerce' ), $count )
+		: sprintf( __( 'Open shopping cart (%d items)', 'aurora-commerce' ), $count );
+
 	ob_start();
 	?>
 	<button
 		type="button"
 		id="ac-floating-cart"
 		class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
-		aria-label="<?php echo esc_attr( sprintf( __( 'Open shopping cart (%d items)', 'aurora-commerce' ), $count ) ); ?>"
+		data-click-action="<?php echo esc_attr( $click_action ); ?>"
+		data-target-url="<?php echo esc_url( $target_url ); ?>"
+		aria-label="<?php echo esc_attr( $aria_label ); ?>"
 		aria-controls="ac-side-cart-drawer"
 		aria-expanded="false"
 		<?php echo $is_empty ? 'hidden aria-hidden="true"' : ''; ?>

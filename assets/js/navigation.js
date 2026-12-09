@@ -108,4 +108,105 @@
 			closeNavDrawer();
 		}
 	});
+
+	// Silky Smooth Anchor Scroll (#contact, #services, etc.) with cubic ease-in-out.
+	const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function smoothScrollToY(targetY, duration) {
+		const startY = window.pageYOffset || document.documentElement.scrollTop || 0;
+		const distance = targetY - startY;
+		if (prefersReducedMotion || duration <= 0 || Math.abs(distance) < 2) {
+			window.scrollTo(0, targetY);
+			return;
+		}
+		let startTime = null;
+		function easeInOutCubic(t) {
+			return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+		}
+		function step(timestamp) {
+			if (!startTime) {
+				startTime = timestamp;
+			}
+			const elapsed = timestamp - startTime;
+			const progress = Math.min(elapsed / duration, 1);
+			window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+			if (progress < 1) {
+				window.requestAnimationFrame(step);
+			}
+		}
+		window.requestAnimationFrame(step);
+	}
+
+	if (config.smoothScroll !== false) {
+		document.addEventListener('click', function (event) {
+			const link = event.target.closest('a[href*="#"]');
+			if (!link) {
+				return;
+			}
+			const href = link.getAttribute('href') || '';
+			if (href === '#' || href === '#open-cart' || link.classList.contains('ac-open-side-cart')) {
+				return;
+			}
+			// Only handle same-page anchors.
+			let url;
+			try {
+				url = new URL(link.href, window.location.href);
+			} catch (e) {
+				return;
+			}
+			if (url.pathname.replace(/\/$/, '') !== window.location.pathname.replace(/\/$/, '') || !url.hash) {
+				return;
+			}
+			const targetId = decodeURIComponent(url.hash.slice(1));
+			if (!targetId) {
+				return;
+			}
+			const targetEl = document.getElementById(targetId);
+			if (!targetEl) {
+				return;
+			}
+
+			event.preventDefault();
+			if (activeNavDrawer) {
+				closeNavDrawer();
+			}
+			const offset = typeof config.scrollOffset === 'number' ? config.scrollOffset : 84;
+			const rect = targetEl.getBoundingClientRect();
+			const targetY = Math.max(0, rect.top + (window.pageYOffset || document.documentElement.scrollTop) - offset);
+			const duration = typeof config.scrollSpeed === 'number' ? config.scrollSpeed : 750;
+			smoothScrollToY(targetY, duration);
+
+			if (window.history && window.history.pushState) {
+				window.history.pushState(null, '', '#' + targetId);
+			}
+		});
+	}
+
+	// Lightweight Scroll Reveal Animations (IntersectionObserver).
+	if (config.scrollReveal !== false && !prefersReducedMotion && 'IntersectionObserver' in window) {
+		const revealTargets = document.querySelectorAll('.ac-reveal, .ac-reveal-up, .ac-reveal-left, .ac-reveal-right, .ac-reveal-zoom, .elementor-element.e-con.e-parent');
+		if (revealTargets.length) {
+			const defaultStyle = config.revealStyle || 'fade-up';
+			const observer = new IntersectionObserver(function (entries, obs) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('ac-is-visible');
+						obs.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+			revealTargets.forEach(function (el, index) {
+				// Keep first above-the-fold hero section visible immediately (no LCP delay).
+				if (index === 0 && el.classList.contains('e-parent')) {
+					return;
+				}
+				if (!el.classList.contains('ac-reveal-up') && !el.classList.contains('ac-reveal-left') && !el.classList.contains('ac-reveal-right') && !el.classList.contains('ac-reveal-zoom')) {
+					el.classList.add('ac-anim-' + defaultStyle);
+				}
+				el.classList.add('ac-reveal-ready');
+				observer.observe(el);
+			});
+		}
+	}
 })();

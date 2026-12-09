@@ -743,8 +743,29 @@ body.ac-nav-drawer-open {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 12px;
 	padding: 16px 20px;
 	border-bottom: 1px solid var(--ac-color-border, #e2e8f0);
+}
+
+.ac-nav-drawer-brand {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.ac-nav-drawer-logo,
+.ac-nav-drawer-logo a {
+	display: inline-flex;
+	align-items: center;
+}
+
+.ac-nav-drawer-logo img {
+	max-width: 130px;
+	max-height: 42px;
+	width: auto;
+	height: auto;
+	display: block;
 }
 
 .ac-nav-drawer-title {
@@ -859,4 +880,45 @@ body.ac-nav-drawer-open {
 	padding: 10px 14px;
 	display: inline-block;
 	color: #ffffff;
+}
+
+/* =========================================================================
+ * Smooth Scroll Reveal Animations (Zero-Bloat, Accessibility-Safe)
+ * ========================================================================= */
+.ac-reveal-ready {
+	opacity: 0;
+	transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: opacity, transform;
+}
+
+.ac-reveal-ready.ac-anim-fade-up,
+.ac-reveal-ready.ac-reveal-up {
+	transform: translateY(28px);
+}
+
+.ac-reveal-ready.ac-anim-slide-left,
+.ac-reveal-ready.ac-reveal-left {
+	transform: translateX(-28px);
+}
+
+.ac-reveal-ready.ac-reveal-right {
+	transform: translateX(28px);
+}
+
+.ac-reveal-ready.ac-anim-zoom-in,
+.ac-reveal-ready.ac-reveal-zoom {
+	transform: scale(0.95);
+}
+
+.ac-reveal-ready.ac-is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ac-reveal-ready {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
 }

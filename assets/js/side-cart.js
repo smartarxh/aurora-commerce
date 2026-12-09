@@ -112,8 +112,29 @@
 
 	// Delegate clicks for floating cart, universal .ac-open-side-cart / #open-cart triggers, close button, quantity +/-, and remove item.
 	document.addEventListener('click', function (event) {
-		const openTrigger = event.target.closest('#ac-floating-cart, .ac-open-side-cart, a[href="#open-cart"]');
+		const floatingBtn = event.target.closest('#ac-floating-cart');
+		if (floatingBtn) {
+			const action = floatingBtn.getAttribute('data-click-action') || 'drawer';
+			const targetUrl = floatingBtn.getAttribute('data-target-url') || '';
+			if ((action === 'checkout' || action === 'cart') && targetUrl) {
+				event.preventDefault();
+				window.location.href = targetUrl;
+				return;
+			}
+			event.preventDefault();
+			openDrawer(floatingBtn);
+			return;
+		}
+
+		const openTrigger = event.target.closest('.ac-open-side-cart, a[href="#open-cart"]');
 		if (openTrigger) {
+			const action = openTrigger.getAttribute('data-click-action') || 'drawer';
+			const targetUrl = openTrigger.getAttribute('data-target-url') || '';
+			if ((action === 'checkout' || action === 'cart') && targetUrl) {
+				event.preventDefault();
+				window.location.href = targetUrl;
+				return;
+			}
 			event.preventDefault();
 			openDrawer(openTrigger);
 			return;

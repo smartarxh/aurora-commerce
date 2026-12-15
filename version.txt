@@ -1,6 +1,75 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 1.9.1
-Release Date: 2026-12-10
+Current Version: 2.1.3
+Release Date: 2026-12-15
+
+====================================================================
+Version 2.1.3 — Native Wishlist System & Auto /wishlist/ Page (Zero 404)
+====================================================================
+New Features (inc/wishlist.php, assets/css/wishlist.css, assets/js/wishlist.js, inc/assets.php, inc/elementor/widgets/cart-trigger.php):
+- Added Native Wishlist System (zero external plugins required):
+  * Auto-creates a published "Wishlist" (/wishlist/) page with [aurora_wishlist] shortcode plus a built-in template_redirect virtual fallback route so /wishlist/ NEVER returns a 404 error even without flushing permalinks.
+  * Added floating heart toggle on WooCommerce shop product cards and "Save to Wishlist" button on single product pages.
+  * Synced storage via localStorage + ac_wishlist_ids cookie (plus logged-in user meta) with live header heart badge count updates and instant cache-safe rendering.
+  * Modern responsive Wishlist card grid with 1-click "Add to Cart", "Add All to Cart", individual remove, "Clear Wishlist", and a clean Empty State card.
+  * 100% styled from Theme Settings -> Colors & Typography (?page=aurora-commerce-settings&tab=typography CSS variables: primary, secondary, accent, heading, body, bg, link, typography & radius).
+
+====================================================================
+Version 2.1.2 — Header Icons Bar (Cart + User/Wishlist) & Single Product Colors
+====================================================================
+Upgrades & New Features (inc/elementor/widgets/cart-trigger.php, inc/helpers.php, inc/theme-settings.php, inc/dynamic-css.php, assets/css/main.css, assets/css/woocommerce.css):
+- Upgraded Elementor "Aurora Cart & Header Icons" Widget:
+  * Removed forced label text next to the cart icon; now renders a clean ecommerce icon with the live count badge overlaid at the top-right.
+  * Added optional Account/User and Heart/Wishlist icon toggles (checked/enabled only when needed).
+  * Unified Style Tab controls applied consistently across all active icons: Shape (Icon Only, Circle, Rounded Square, Square), Icon Size, Container Size, Custom Border Radius, Icon Spacing, Normal & Hover colors (Icon, Background, Border), plus Badge background, text color, size, and top/right offsets.
+- New "Single Product" Theme Settings Color Tab (Aurora Theme -> Theme Settings -> Single Product):
+  * Full color control over Single Product Page Title/Heading, Price, Old Strikethrough Price, Description Text, Add to Cart Button (Bg/Text/Hover), Buy Now Button (Bg/Text), Variant Labels, Variant Dropdowns & Pill Swatches (Bg/Text/Border/Active Bg & Text), Quantity Stepper, Sale Badge, and Active Tabs/Gallery Highlight.
+
+====================================================================
+Version 2.1.1 — Floating Cart Modal Click & Direct Checkout Fix
+====================================================================
+Fixes & Improvements (inc/helpers.php, inc/theme-settings.php, inc/side-cart.php, inc/assets.php, assets/js/side-cart.js, assets/css/side-cart.css, inc/elementor/widgets/cart-trigger.php):
+- Fixed #ac-floating-cart click behavior so clicking it reliably opens the Side Cart Modal/Drawer with a prominent, direct Proceed to Checkout button linking straight to WooCommerce Checkout/Payment (plus one-time migration from the old 'checkout' default in existing installs).
+- Switched side-cart.js click handling to capture-phase delegation with safe SVG/child Element targeting, wc-cart-fragments enqueueing, WooCommerce jQuery fragment sync (removed_from_cart, wc_fragments_refreshed, wc_fragments_loaded), and a read-only Ajax cart refresh endpoint (aurora_commerce_cart_refresh) so cached pages show live cart counts and items.
+- Raised drawer & overlay z-index stacking (999999 / 999995), enforced pointer-events: none on icon children, strengthened Checkout CTA styling, and fixed middle-left / middle-right hover jump transform conflicts.
+
+====================================================================
+Version 2.1.0 — Futuristic Typing Text & Content Accordion Widgets
+====================================================================
+New Elementor Free Widgets (inc/elementor/):
+- Aurora Futuristic Typing Text (inc/elementor/widgets/typing-text.php):
+  * Prefix text, rotating typed phrases (Repeater), optional suffix, HTML tag selector (H1-H4, p, div), alignment, typing/delete/pause speed controls, loop toggle, custom cursor character, and Futuristic Neon Glow effect.
+  * Full Style Tab controls: Prefix/Suffix typography & color, Typed Text typography, color, highlight background, neon glow color, and cursor color.
+- Aurora Content Accordion (inc/elementor/widgets/content-accordion.php):
+  * Title + Rich WYSIWYG Content items, Default Open toggle, Allow Multiple Open toggle, Plus/Minus or Chevron icon style, and optional Google FAQ Schema (JSON-LD) output.
+  * Full Style Tab controls: Item spacing, border radius, item background, active border, border & box shadow, Title typography/colors/active colors/padding, Icon normal & active color, and Content typography/color/background/padding.
+
+====================================================================
+Version 2.0.0 — Aurora Masonry Gallery & Text Marquee Elementor Widgets
+====================================================================
+New Elementor Free Widgets (inc/elementor/):
+- Aurora Masonry Gallery (inc/elementor/widgets/masonry-gallery.php):
+  * Responsive Masonry columns (1-6), WordPress Media Gallery picker, Image Resolution selector.
+  * Caption Display modes (None, Below Image, Hover Overlay) and Click Actions (Built-in Lightweight Lightbox with Prev/Next & Keyboard arrows, Media File, None).
+  * Full Style Tab controls: Gap/Spacing, Border Radius, Hover Effects (Zoom, Lift, Brighten), Border, Box Shadow, Caption Typography, Text Color, Background, and Padding.
+- Aurora Text Marquee (inc/elementor/widgets/text-marquee.php):
+  * Pure CSS infinite scrolling Text Marquee (0 JS overhead) inspired by Unlimited Elements Text Marquee.
+  * Repeater Text Items with optional Links and Outline/Hollow Text toggle, customizable Separator symbol, Direction (Left/Right), Speed (seconds), Pause on Hover, and Ribbon Tilt Angle (-10deg to +10deg).
+  * Full Style Tab controls: Strip Background, Padding, Top/Bottom Border, Item Gap, Typography, Text Color, Hover Color, Outline Stroke Color & Width, and Separator Color & Size.
+
+====================================================================
+Version 1.9.2 — Cart Icon Click Fix & Modern Single Product Redesign
+====================================================================
+Fixes:
+- Fixed Cart Icon click bug (both Fixed Floating Cart & Elementor Cart Trigger widget):
+  * Moved side-cart footer markup priority from 30 to 5 so #ac-side-cart-drawer renders BEFORE footer scripts run at priority 20.
+  * Updated assets/js/side-cart.js to use dynamic DOM lookups and document-level event delegation (no early-return blocking clicks).
+  * Elementor Aurora Cart Trigger widget now renders a native <a> link when Click Action is set to Checkout or Cart for 100% reliability even without JS.
+New Design Upgrade:
+- Modern Single Product Page Redesign (assets/css/woocommerce.css & assets/js/single-product.js):
+  * Clean 2-column responsive product layout with rounded gallery, active thumbnail highlight, and pill Sale badge.
+  * Automatic Interactive Variant Pill Swatches (converts WooCommerce variation dropdowns into clickable modern pills synced 100% with native WooCommerce variations, plus styled fallback selects).
+  * Sleek - / + Quantity Stepper paired with full-height Add to Cart and Buy Now buttons.
+  * Modern horizontal underline Product Tabs (Description, Additional Information, Reviews).
 
 ====================================================================
 Version 1.9.1 — Silky Smooth Anchor Scroll & Scroll Reveal Animations

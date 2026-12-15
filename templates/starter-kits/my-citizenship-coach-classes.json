@@ -1,0 +1,761 @@
+{
+  "title": "My Citizenship Coach — Citizenship Classes",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "mccc_s1_hero",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccc_s1_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "mccc_s1_label",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "CITIZENSHIP CLASSES",
+                "header_size": "p",
+                "title_color": "#a91614",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "700",
+                "typography_letter_spacing": { "unit": "px", "size": 2 }
+              }
+            },
+            {
+              "id": "mccc_s1_h1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Prepare for Your U.S. Citizenship Journey with Confidence",
+                "header_size": "h1",
+                "title_color": "#001959",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 48 },
+                "typography_font_size_tablet": { "unit": "px", "size": 38 },
+                "typography_font_size_mobile": { "unit": "px", "size": 32 },
+                "typography_font_weight": "800",
+                "typography_line_height": { "unit": "em", "size": 1.12 }
+              }
+            },
+            {
+              "id": "mccc_s1_desc",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Build your understanding of U.S. history, government, and civics through engaging educational classes designed to help you prepare for the citizenship test.</p>",
+                "text_color": "#334155",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 17 },
+                "typography_line_height": { "unit": "em", "size": 1.65 }
+              }
+            },
+            {
+              "id": "mccc_s1_btns",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "flex_direction": "row",
+                "flex_wrap": "wrap",
+                "flex_gap": { "column": "14", "row": "12", "unit": "px" },
+                "padding": { "unit": "px", "top": "8", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "mccc_s1_btn1",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Explore Our Classes",
+                    "link": { "url": "#classes" },
+                    "background_color": "#a91614",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                    "text_padding": { "unit": "px", "top": "14", "right": "24", "bottom": "14", "left": "24", "isLinked": false }
+                  }
+                },
+                {
+                  "id": "mccc_s1_btn2",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Get Started",
+                    "link": { "url": "#contact-cta" },
+                    "background_color": "#001959",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                    "text_padding": { "unit": "px", "top": "14", "right": "24", "bottom": "14", "left": "24", "isLinked": false }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mccc_s1_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccc_s1_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1100&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "18", "right": "18", "bottom": "18", "left": "18", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s2_intro",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccc_s2_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccc_s2_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccc_s2_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccc_s2_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "INTRODUCTION", "header_size": "p", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s2_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Find the Right Learning Experience for You", "header_size": "h2", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccc_s2_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Everyone has a different learning style. My Citizenship Coach offers flexible learning options to help you study, understand important concepts, and prepare at your own pace.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 17 }, "typography_line_height": { "unit": "em", "size": 1.65 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s3_live",
+      "elType": "container",
+      "settings": {
+        "_element_id": "classes",
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccc_s3_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccc_s3_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "LIVE ONLINE CLASSES", "header_size": "p", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s3_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Learn with Live Online Instruction", "header_size": "h2", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccc_s3_desc", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Join instructor-led online classes with Teacher Leticia Rios and learn through guided explanations and interactive lessons.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            { "id": "mccc_s3_list", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<ul><li>Live instructor-led sessions.</li><li>Guided explanations of important topics.</li><li>Opportunity to ask questions during sessions.</li><li>Structured learning experience.</li></ul>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            {
+              "id": "mccc_s3_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Learn About Live Classes",
+                "link": { "url": "#comparison" },
+                "background_color": "#a91614",
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "24", "bottom": "14", "left": "24", "isLinked": false }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccc_s3_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccc_s3_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s4_self",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccc_s4_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccc_s4_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccc_s4_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccc_s4_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "SELF-PACED VIDEO CLASSES", "header_size": "p", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s4_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Learn Anytime, at Your Own Pace", "header_size": "h2", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccc_s4_desc", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Prefer a flexible learning schedule? Self-paced video lessons allow you to study independently and review educational topics at a comfortable pace.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            { "id": "mccc_s4_list", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<ul><li>Flexible learning schedule.</li><li>Independent study.</li><li>Review lessons when needed.</li><li>Learn from the comfort of home.</li></ul>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            {
+              "id": "mccc_s4_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Explore Self-Paced Learning",
+                "link": { "url": "#comparison" },
+                "background_color": "#001959",
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "24", "bottom": "14", "left": "24", "isLinked": false }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s5_topics",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#f1f5f9",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "32", "row": "32", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccc_s5_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "10", "row": "10", "unit": "px" } },
+          "elements": [
+            { "id": "mccc_s5_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "WHAT YOU WILL LEARN", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s5_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Explore the Essential Citizenship Topics", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccc_s5_desc", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Develop an understanding of the important subjects covered in U.S. citizenship preparation.</p>", "align": "center", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } }
+          ]
+        },
+        {
+          "id": "mccc_s5_grid",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "20", "row": "20", "unit": "px" } },
+          "elements": [
+            {
+              "id": "mccc_t1",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 23 }, "width_tablet": { "unit": "%", "size": 47 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } },
+              "elements": [
+                { "id": "mccc_t1_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "U.S. Government", "header_size": "h4", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } },
+                { "id": "mccc_t1_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Understand the three branches of government and how the American government works.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } }
+              ]
+            },
+            {
+              "id": "mccc_t2",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 23 }, "width_tablet": { "unit": "%", "size": 47 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } },
+              "elements": [
+                { "id": "mccc_t2_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "U.S. History", "header_size": "h4", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } },
+                { "id": "mccc_t2_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Discover important historical events, people, and milestones.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } }
+              ]
+            },
+            {
+              "id": "mccc_t3",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 23 }, "width_tablet": { "unit": "%", "size": 47 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } },
+              "elements": [
+                { "id": "mccc_t3_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "The Constitution", "header_size": "h4", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } },
+                { "id": "mccc_t3_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Explore the foundations of American democracy and government.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } }
+              ]
+            },
+            {
+              "id": "mccc_t4",
+              "elType": "container",
+              "settings": { "content_width": "full", "width": { "unit": "%", "size": 23 }, "width_tablet": { "unit": "%", "size": 47 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#ffffff", "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true }, "padding": { "unit": "px", "top": "24", "right": "22", "bottom": "24", "left": "22", "isLinked": false } },
+              "elements": [
+                { "id": "mccc_t4_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Civics & Citizenship", "header_size": "h4", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } },
+                { "id": "mccc_t4_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Learn about civic responsibilities, rights, and participation.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s6_why",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccc_s6_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 44 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccc_s6_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "18", "right": "18", "bottom": "18", "left": "18", "isLinked": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccc_s6_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 50 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccc_s6_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "WHY LEARN WITH MY CITIZENSHIP COACH?", "header_size": "p", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s6_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "More Than Memorizing Answers", "header_size": "h2", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccc_s6_desc", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Learning becomes easier when you understand the meaning behind the information. Teacher Leticia Rios uses her educational background and Structured Literacy approach to help make complex subjects easier to understand.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            {
+              "id": "mccc_s6_cards",
+              "elType": "container",
+              "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "14", "row": "14", "unit": "px" } },
+              "elements": [
+                { "id": "mccc_w1", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f8fafc", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#e2e8f0", "border_radius": { "unit": "px", "top": "10", "right": "10", "bottom": "10", "left": "10", "isLinked": true }, "padding": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true } }, "elements": [ { "id": "mccc_w1_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Clear and Structured Lessons", "header_size": "h5", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } } ] },
+                { "id": "mccc_w2", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f8fafc", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#e2e8f0", "border_radius": { "unit": "px", "top": "10", "right": "10", "bottom": "10", "left": "10", "isLinked": true }, "padding": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true } }, "elements": [ { "id": "mccc_w2_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Understanding Over Memorization", "header_size": "h5", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } } ] },
+                { "id": "mccc_w3", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f8fafc", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#e2e8f0", "border_radius": { "unit": "px", "top": "10", "right": "10", "bottom": "10", "left": "10", "isLinked": true }, "padding": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true } }, "elements": [ { "id": "mccc_w3_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Supportive Learning Approach", "header_size": "h5", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } } ] },
+                { "id": "mccc_w4", "elType": "container", "settings": { "content_width": "full", "width": { "unit": "%", "size": 48 }, "width_mobile": { "unit": "%", "size": 100 }, "background_background": "classic", "background_color": "#f8fafc", "border_border": "solid", "border_width": { "unit": "px", "top": "1", "right": "1", "bottom": "1", "left": "1", "isLinked": true }, "border_color": "#e2e8f0", "border_radius": { "unit": "px", "top": "10", "right": "10", "bottom": "10", "left": "10", "isLinked": true }, "padding": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true } }, "elements": [ { "id": "mccc_w4_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Flexible Learning Options", "header_size": "h5", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_weight": "700" } } ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s7_comp",
+      "elType": "container",
+      "settings": {
+        "_element_id": "comparison",
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "36", "row": "36", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccc_s7_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "10", "row": "10", "unit": "px" } },
+          "elements": [
+            { "id": "mccc_s7_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "WHICH CLASS IS RIGHT FOR YOU?", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s7_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Choose the Learning Style That Works for You", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } }
+          ]
+        },
+        {
+          "id": "mccc_s7_grid",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_gap": { "column": "28", "row": "28", "unit": "px" } },
+          "elements": [
+            {
+              "id": "mccc_cmp1",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 48 },
+                "width_tablet": { "unit": "%", "size": 100 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "background_background": "classic",
+                "background_color": "#ffffff",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "4", "right": "1", "bottom": "1", "left": "1", "isLinked": false },
+                "border_color": "#a91614",
+                "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true },
+                "padding": { "unit": "px", "top": "30", "right": "28", "bottom": "30", "left": "28", "isLinked": false },
+                "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+              },
+              "elements": [
+                { "id": "mccc_cmp1_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Live Online Classes", "header_size": "h3", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 24 }, "typography_font_weight": "800" } },
+                { "id": "mccc_cmp1_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p><strong>Learning Format:</strong> Live instructor-led online sessions.<br><br><strong>Instructor Interaction:</strong> Real-time guidance with Teacher Leticia Rios and opportunity to ask questions during class.<br><br><strong>Study Flexibility:</strong> Structured, guided session format.<br><br><strong>Learning Experience:</strong> Interactive, structured lessons with live explanations.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+                {
+                  "id": "mccc_cmp1_btn",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Choose Live Online Classes",
+                    "link": { "url": "#contact-cta" },
+                    "background_color": "#a91614",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mccc_cmp2",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 48 },
+                "width_tablet": { "unit": "%", "size": 100 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "background_background": "classic",
+                "background_color": "#ffffff",
+                "border_border": "solid",
+                "border_width": { "unit": "px", "top": "4", "right": "1", "bottom": "1", "left": "1", "isLinked": false },
+                "border_color": "#001959",
+                "border_radius": { "unit": "px", "top": "14", "right": "14", "bottom": "14", "left": "14", "isLinked": true },
+                "padding": { "unit": "px", "top": "30", "right": "28", "bottom": "30", "left": "28", "isLinked": false },
+                "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+              },
+              "elements": [
+                { "id": "mccc_cmp2_h", "elType": "widget", "widgetType": "heading", "settings": { "title": "Self-Paced Video Classes", "header_size": "h3", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 24 }, "typography_font_weight": "800" } },
+                { "id": "mccc_cmp2_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p><strong>Learning Format:</strong> On-demand video lessons studied independently.<br><br><strong>Instructor Interaction:</strong> Recorded guided lessons you can follow from home.<br><br><strong>Study Flexibility:</strong> Study anytime on your own schedule and revisit topics when needed.<br><br><strong>Learning Experience:</strong> Independent, comfortable pace tailored to your availability.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+                {
+                  "id": "mccc_cmp2_btn",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Choose Self-Paced Learning",
+                    "link": { "url": "#contact-cta" },
+                    "background_color": "#001959",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s8_faq",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "32", "row": "32", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccc_s8_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "10", "row": "10", "unit": "px" } },
+          "elements": [
+            { "id": "mccc_s8_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "FAQ", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccc_s8_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Frequently Asked Questions", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } }
+          ]
+        },
+        {
+          "id": "mccc_s8_acc_wrap",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 80 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "mccc_s8_acc",
+              "elType": "widget",
+              "widgetType": "accordion",
+              "settings": {
+                "tabs": [
+                  {
+                    "tab_title": "What are the My Citizenship Coach classes?",
+                    "tab_content": "<p>My Citizenship Coach classes are educational preparation classes designed to help learners build understanding of U.S. history, government, the Constitution, and civics for the U.S. citizenship test. [Review: add any specific program overview details.]</p>"
+                  },
+                  {
+                    "tab_title": "Are classes available online?",
+                    "tab_content": "<p>Yes, both live instructor-led classes and self-paced video lessons are offered online so you can learn from home. [Review: confirm device or platform requirements.]</p>"
+                  },
+                  {
+                    "tab_title": "What is the difference between live and self-paced classes?",
+                    "tab_content": "<p>Live online classes provide real-time instruction with opportunities to ask questions during sessions, while self-paced video classes let you study independently on your own schedule. [Review: confirm live session schedules and video access policies.]</p>"
+                  },
+                  {
+                    "tab_title": "What subjects will I study?",
+                    "tab_content": "<p>Classes cover U.S. Government, U.S. History, The Constitution, and Civics &amp; Citizenship. [Review: confirm if English reading/writing or interview preparation modules are included.]</p>"
+                  },
+                  {
+                    "tab_title": "Who teaches the classes?",
+                    "tab_content": "<p>Classes are taught by Teacher Leticia Rios, who brings her background in education and a Structured Literacy approach to help make complex topics clear and understandable.</p>"
+                  },
+                  {
+                    "tab_title": "How can I get started?",
+                    "tab_content": "<p>Review the live online and self-paced learning options above and reach out or select your preferred class option to begin. [Review: add enrollment steps, registration link, or contact policy.]</p>"
+                  }
+                ],
+                "title_color": "#001959",
+                "tab_active_color": "#a91614",
+                "content_color": "#334155",
+                "border_color": "#e2e8f0",
+                "title_typography_typography": "custom",
+                "title_typography_font_family": "Inter",
+                "title_typography_font_weight": "600",
+                "content_typography_typography": "custom",
+                "content_typography_font_family": "Inter"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccc_s9_cta",
+      "elType": "container",
+      "settings": {
+        "_element_id": "contact-cta",
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#001959",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "20", "row": "20", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccc_s9_h2",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Start Building Your Citizenship Knowledge Today",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#ffffff",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": { "unit": "px", "size": 38 },
+            "typography_font_size_mobile": { "unit": "px", "size": 28 },
+            "typography_font_weight": "800"
+          }
+        },
+        {
+          "id": "mccc_s9_desc",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Explore our learning options and find an educational experience that fits your needs and schedule.</p>",
+            "align": "center",
+            "text_color": "#e2e8f0",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": { "unit": "px", "size": 17 }
+          }
+        },
+        {
+          "id": "mccc_s9_btns",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_justify_content": "center",
+            "flex_gap": { "column": "14", "row": "12", "unit": "px" },
+            "padding": { "unit": "px", "top": "8", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+          },
+          "elements": [
+            {
+              "id": "mccc_s9_btn1",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Explore Classes",
+                "link": { "url": "#classes" },
+                "background_color": "#a91614",
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "26", "bottom": "14", "left": "26", "isLinked": false }
+              }
+            },
+            {
+              "id": "mccc_s9_btn2",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Contact Us",
+                "link": { "url": "/contact" },
+                "background_color": "#ffffff",
+                "button_text_color": "#001959",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "26", "bottom": "14", "left": "26", "isLinked": false }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

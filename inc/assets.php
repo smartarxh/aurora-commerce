@@ -59,10 +59,24 @@ function aurora_commerce_enqueue_assets() {
 			array( 'aurora-commerce-main' ),
 			AURORA_COMMERCE_VERSION
 		);
+
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			wp_enqueue_script(
+				'aurora-commerce-single-product',
+				AURORA_COMMERCE_URI . '/assets/js/single-product.js',
+				array(),
+				AURORA_COMMERCE_VERSION,
+				true
+			);
+		}
 	}
 
 	// Load Side Cart & Floating Cart assets only when enabled on the current page.
 	if ( aurora_commerce_is_side_cart_enabled() ) {
+		if ( wp_script_is( 'wc-cart-fragments', 'registered' ) ) {
+			wp_enqueue_script( 'wc-cart-fragments' );
+		}
+
 		wp_enqueue_style(
 			'aurora-commerce-side-cart',
 			AURORA_COMMERCE_URI . '/assets/css/side-cart.css',
@@ -78,12 +92,17 @@ function aurora_commerce_enqueue_assets() {
 			true
 		);
 
+		$checkout_url = ( function_exists( 'wc_get_checkout_url' ) && wc_get_checkout_url() ) ? wc_get_checkout_url() : home_url( '/checkout/' );
+		$cart_url     = ( function_exists( 'wc_get_cart_url' ) && wc_get_cart_url() ) ? wc_get_cart_url() : home_url( '/cart/' );
+
 		wp_localize_script(
 			'aurora-commerce-side-cart',
 			'auroraCommerceCart',
 			array(
 				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 				'nonce'        => wp_create_nonce( 'aurora_commerce_cart_nonce' ),
+				'checkoutUrl'  => esc_url_raw( $checkout_url ),
+				'cartUrl'      => esc_url_raw( $cart_url ),
 				'autoOpen'     => (bool) aurora_commerce_get_option( 'side_cart_auto_open', true ),
 				'closeOverlay' => (bool) aurora_commerce_get_option( 'side_cart_close_overlay', true ),
 				'i18n'         => array(
@@ -92,6 +111,48 @@ function aurora_commerce_enqueue_assets() {
 					'removed'     => esc_html__( 'Item removed from cart.', 'aurora-commerce' ),
 					'error'       => esc_html__( 'Unable to update cart. Please try again.', 'aurora-commerce' ),
 					'outOfStock'  => esc_html__( 'This product is out of stock or unavailable.', 'aurora-commerce' ),
+				),
+			)
+		);
+	}
+
+	// Load Native Wishlist styles and script on WooCommerce sites and the Wishlist page.
+	if ( aurora_commerce_is_wc_enhancements_enabled() || ( function_exists( 'aurora_commerce_is_wishlist_request' ) && aurora_commerce_is_wishlist_request() ) ) {
+		wp_enqueue_style(
+			'aurora-commerce-wishlist',
+			AURORA_COMMERCE_URI . '/assets/css/wishlist.css',
+			array( 'aurora-commerce-main' ),
+			AURORA_COMMERCE_VERSION
+		);
+
+		wp_enqueue_script(
+			'aurora-commerce-wishlist',
+			AURORA_COMMERCE_URI . '/assets/js/wishlist.js',
+			array(),
+			AURORA_COMMERCE_VERSION,
+			true
+		);
+
+		$wishlist_url = function_exists( 'aurora_commerce_get_wishlist_url' ) ? aurora_commerce_get_wishlist_url() : home_url( '/wishlist/' );
+		$wishlist_ids = function_exists( 'aurora_commerce_get_wishlist_ids' ) ? aurora_commerce_get_wishlist_ids() : array();
+
+		wp_localize_script(
+			'aurora-commerce-wishlist',
+			'auroraCommerceWishlist',
+			array(
+				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+				'nonce'       => wp_create_nonce( 'aurora_commerce_wishlist_nonce' ),
+				'cartNonce'   => wp_create_nonce( 'aurora_commerce_cart_nonce' ),
+				'wishlistUrl' => esc_url_raw( $wishlist_url ),
+				'isLoggedIn'  => is_user_logged_in(),
+				'items'       => array_values( array_map( 'absint', $wishlist_ids ) ),
+				'i18n'        => array(
+					'added'        => esc_html__( 'Saved to your wishlist.', 'aurora-commerce' ),
+					'removed'      => esc_html__( 'Removed from your wishlist.', 'aurora-commerce' ),
+					'viewWishlist' => esc_html__( 'View Wishlist', 'aurora-commerce' ),
+					'saveLabel'    => esc_html__( 'Save to Wishlist', 'aurora-commerce' ),
+					'savedLabel'   => esc_html__( 'Saved in Wishlist', 'aurora-commerce' ),
+					'addedToCart'  => esc_html__( 'Added to Cart!', 'aurora-commerce' ),
 				),
 			)
 		);

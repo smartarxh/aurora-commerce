@@ -2,12 +2,24 @@
 	'use strict';
 
 	const config = window.auroraCommerceCart || {};
-	const drawer = document.getElementById('ac-side-cart-drawer');
-	const overlay = document.getElementById('ac-side-cart-overlay');
 	let lastFocusedElement = null;
 
-	if (!drawer || !overlay) {
-		return;
+	function getDrawer() {
+		return document.getElementById('ac-side-cart-drawer');
+	}
+
+	function getOverlay() {
+		return document.getElementById('ac-side-cart-overlay');
+	}
+
+	function getTargetElement(target) {
+		if (target instanceof Element) {
+			return target;
+		}
+		if (target && target.parentElement) {
+			return target.parentElement;
+		}
+		return null;
 	}
 
 	function applyFragments(fragments) {
@@ -16,16 +28,39 @@
 		}
 		Object.keys(fragments).forEach(function (selector) {
 			const html = fragments[selector];
-			const existing = document.querySelector(selector);
-			if (existing && typeof html === 'string') {
-				existing.outerHTML = html;
+			if (typeof html !== 'string') {
+				return;
+			}
+			const matches = document.querySelectorAll(selector);
+			if (matches.length) {
+				matches.forEach(function (existing) {
+					existing.outerHTML = html;
+				});
+				return;
+			}
+
+			if (selector === 'div.ac-side-cart-inner') {
+				const drawer = getDrawer();
+				if (drawer) {
+					drawer.innerHTML = html;
+				}
+			} else if (selector === 'button#ac-floating-cart' && html.trim()) {
+				const temp = document.createElement('div');
+				temp.innerHTML = html.trim();
+				if (temp.firstElementChild) {
+					document.body.appendChild(temp.firstElementChild);
+				}
 			}
 		});
 	}
 
 	function showNotice(message) {
+		const drawer = getDrawer();
+		if (!drawer || !message) {
+			return;
+		}
 		const notice = drawer.querySelector('.ac-side-cart-notice');
-		if (!notice || !message) {
+		if (!notice) {
 			return;
 		}
 		notice.textContent = message;
@@ -33,13 +68,65 @@
 	}
 
 	function setLoading(isLoading) {
+		const drawer = getDrawer();
+		if (!drawer) {
+			return;
+		}
 		const inner = drawer.querySelector('.ac-side-cart-inner');
 		if (inner) {
 			inner.classList.toggle('is-loading', isLoading);
 		}
 	}
 
+	function refreshCart(silent) {
+		if (!config.ajaxUrl) {
+			return Promise.resolve(null);
+		}
+		const formData = new FormData();
+		formData.append('action', 'aurora_commerce_cart_refresh');
+
+		if (!silent) {
+			setLoading(true);
+		}
+
+		return fetch(config.ajaxUrl, {
+			method: 'POST',
+			credentials: 'same-origin',
+			body: formData,
+		})
+			.then(function (res) {
+				return res.json();
+			})
+			.then(function (json) {
+				if (!silent) {
+					setLoading(false);
+				}
+				if (json && json.success && json.data && json.data.fragments) {
+					applyFragments(json.data.fragments);
+					return json.data;
+				}
+				return null;
+			})
+			.catch(function (err) {
+				if (!silent) {
+					setLoading(false);
+					throw err;
+				}
+				return null;
+			});
+	}
+
 	function openDrawer(triggerEl) {
+		const drawer = getDrawer();
+		const overlay = getOverlay();
+		if (!drawer || !overlay) {
+			const fallbackUrl = (triggerEl && triggerEl.getAttribute('data-checkout-url')) || config.checkoutUrl || '';
+			if (fallbackUrl) {
+				window.location.href = fallbackUrl;
+			}
+			return;
+		}
+
 		lastFocusedElement = triggerEl || document.activeElement;
 		drawer.classList.add('is-open');
 		overlay.classList.add('is-open');
@@ -58,9 +145,16 @@
 		} else {
 			drawer.focus();
 		}
+
+		refreshCart(true);
 	}
 
 	function closeDrawer() {
+		const drawer = getDrawer();
+		const overlay = getOverlay();
+		if (!drawer || !overlay) {
+			return;
+		}
 		drawer.classList.remove('is-open');
 		overlay.classList.remove('is-open');
 		drawer.setAttribute('aria-hidden', 'true');
@@ -78,6 +172,9 @@
 	}
 
 	function postAjax(action, data) {
+		if (!config.ajaxUrl) {
+			return Promise.reject(new Error('Ajax URL missing.'));
+		}
 		const formData = new FormData();
 		formData.append('action', action);
 		formData.append('nonce', config.nonce || '');
@@ -110,73 +207,96 @@
 			});
 	}
 
-	// Delegate clicks for floating cart, universal .ac-open-side-cart / #open-cart triggers, close button, quantity +/-, and remove item.
-	document.addEventListener('click', function (event) {
-		const floatingBtn = event.target.closest('#ac-floating-cart');
+	// Capture-phase delegation so Elementor widgets/containers or other scripts cannot swallow #ac-floating-cart clicks.
+	function handleCartClick(event) {
+		const targetEl = getTargetElement(event.target);
+		if (!targetEl) {
+			return;
+		}
+
+		const floatingBtn = targetEl.closest('#ac-floating-cart');
 		if (floatingBtn) {
+			event.preventDefault();
+			event.stopPropagation();
 			const action = floatingBtn.getAttribute('data-click-action') || 'drawer';
 			const targetUrl = floatingBtn.getAttribute('data-target-url') || '';
 			if ((action === 'checkout' || action === 'cart') && targetUrl) {
-				event.preventDefault();
 				window.location.href = targetUrl;
 				return;
 			}
-			event.preventDefault();
 			openDrawer(floatingBtn);
 			return;
 		}
 
-		const openTrigger = event.target.closest('.ac-open-side-cart, a[href="#open-cart"]');
+		const openTrigger = targetEl.closest('.ac-open-side-cart, a[href="#open-cart"]');
 		if (openTrigger) {
+			event.preventDefault();
+			event.stopPropagation();
 			const action = openTrigger.getAttribute('data-click-action') || 'drawer';
 			const targetUrl = openTrigger.getAttribute('data-target-url') || '';
 			if ((action === 'checkout' || action === 'cart') && targetUrl) {
-				event.preventDefault();
 				window.location.href = targetUrl;
 				return;
 			}
-			event.preventDefault();
 			openDrawer(openTrigger);
 			return;
 		}
 
-		if (event.target.closest('.ac-side-cart-close')) {
+		if (targetEl.closest('.ac-side-cart-close')) {
 			event.preventDefault();
+			event.stopPropagation();
 			closeDrawer();
 			return;
 		}
 
-		const minusBtn = event.target.closest('.ac-qty-minus');
+		const minusBtn = targetEl.closest('.ac-qty-minus');
 		if (minusBtn) {
 			event.preventDefault();
+			event.stopPropagation();
+			const drawer = getDrawer();
 			const key = minusBtn.getAttribute('data-cart-item-key');
-			const input = drawer.querySelector('.ac-qty-input[data-cart-item-key="' + key + '"]');
+			const input = drawer ? drawer.querySelector('.ac-qty-input[data-cart-item-key="' + key + '"]') : null;
 			const nextQty = Math.max(0, (parseInt(input ? input.value : '1', 10) || 1) - 1);
 			postAjax('aurora_commerce_cart_update_qty', { cart_item_key: key, quantity: nextQty });
 			return;
 		}
 
-		const plusBtn = event.target.closest('.ac-qty-plus');
+		const plusBtn = targetEl.closest('.ac-qty-plus');
 		if (plusBtn) {
 			event.preventDefault();
+			event.stopPropagation();
+			const drawer = getDrawer();
 			const key = plusBtn.getAttribute('data-cart-item-key');
-			const input = drawer.querySelector('.ac-qty-input[data-cart-item-key="' + key + '"]');
+			const input = drawer ? drawer.querySelector('.ac-qty-input[data-cart-item-key="' + key + '"]') : null;
 			const nextQty = (parseInt(input ? input.value : '1', 10) || 1) + 1;
 			postAjax('aurora_commerce_cart_update_qty', { cart_item_key: key, quantity: nextQty });
 			return;
 		}
 
-		const removeBtn = event.target.closest('.ac-side-cart-remove');
+		const removeBtn = targetEl.closest('.ac-side-cart-remove');
 		if (removeBtn) {
 			event.preventDefault();
+			event.stopPropagation();
 			const key = removeBtn.getAttribute('data-cart-item-key');
 			postAjax('aurora_commerce_cart_remove_item', { cart_item_key: key });
+			return;
 		}
-	});
 
-	// Direct quantity input change.
-	drawer.addEventListener('change', function (event) {
-		const input = event.target.closest('.ac-qty-input');
+		if (targetEl.closest('#ac-side-cart-overlay')) {
+			if (config.closeOverlay !== false) {
+				event.preventDefault();
+				event.stopPropagation();
+				closeDrawer();
+			}
+		}
+	}
+
+	document.addEventListener('click', handleCartClick, true);
+
+	// Direct quantity input change (delegated on document so it works even after fragment replacement).
+	document.addEventListener('change', function (event) {
+		const targetEl = getTargetElement(event.target);
+		const input = targetEl ? targetEl.closest('#ac-side-cart-drawer .ac-qty-input') : null;
 		if (!input) {
 			return;
 		}
@@ -185,16 +305,10 @@
 		postAjax('aurora_commerce_cart_update_qty', { cart_item_key: key, quantity: nextQty });
 	});
 
-	// Overlay click close.
-	overlay.addEventListener('click', function () {
-		if (config.closeOverlay !== false) {
-			closeDrawer();
-		}
-	});
-
 	// Escape key & focus trap.
 	document.addEventListener('keydown', function (event) {
-		if (!drawer.classList.contains('is-open')) {
+		const drawer = getDrawer();
+		if (!drawer || !drawer.classList.contains('is-open')) {
 			return;
 		}
 		if (event.key === 'Escape') {
@@ -220,7 +334,8 @@
 
 	// Single product Ajax Add-to-Cart (simple & variable products).
 	document.addEventListener('submit', function (event) {
-		const form = event.target.closest('form.cart');
+		const targetEl = getTargetElement(event.target);
+		const form = targetEl ? targetEl.closest('form.cart') : null;
 		if (!form || form.classList.contains('grouped_form')) {
 			return;
 		}
@@ -260,7 +375,7 @@
 			});
 	});
 
-	// Listen for WooCommerce archive Ajax added_to_cart event (jQuery custom event if jQuery is present).
+	// Listen for WooCommerce archive Ajax & fragment events (jQuery custom events if jQuery is present).
 	if (window.jQuery) {
 		window.jQuery(document.body).on('added_to_cart', function (_event, fragments) {
 			if (fragments) {
@@ -270,5 +385,23 @@
 				openDrawer();
 			}
 		});
+
+		window.jQuery(document.body).on('removed_from_cart wc_fragments_refreshed wc_fragments_loaded', function (_event, fragments) {
+			if (fragments) {
+				applyFragments(fragments);
+			}
+		});
 	}
+
+	// Sync cart state on page load so cached HTML reveals #ac-floating-cart with live count & items.
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', function () {
+			refreshCart(true);
+		});
+	} else {
+		refreshCart(true);
+	}
+
+	window.auroraCommerceOpenCart = openDrawer;
+	window.auroraCommerceCloseCart = closeDrawer;
 })();

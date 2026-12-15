@@ -1,0 +1,571 @@
+{
+  "title": "My Citizenship Coach — FAQ",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "mccf_s1_hero",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccf_s1_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "mccf_s1_label",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "FAQ",
+                "header_size": "p",
+                "title_color": "#a91614",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "700",
+                "typography_letter_spacing": { "unit": "px", "size": 2 }
+              }
+            },
+            {
+              "id": "mccf_s1_h1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Frequently Asked Questions",
+                "header_size": "h1",
+                "title_color": "#001959",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 50 },
+                "typography_font_size_tablet": { "unit": "px", "size": 40 },
+                "typography_font_size_mobile": { "unit": "px", "size": 34 },
+                "typography_font_weight": "800",
+                "typography_line_height": { "unit": "em", "size": 1.1 }
+              }
+            },
+            {
+              "id": "mccf_s1_desc",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Have questions about preparing for your U.S. citizenship journey? Find helpful answers about our classes, learning options, educational resources, and getting started.</p>",
+                "text_color": "#334155",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": { "unit": "px", "size": 17 },
+                "typography_line_height": { "unit": "em", "size": 1.65 }
+              }
+            },
+            {
+              "id": "mccf_s1_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Explore Citizenship Classes",
+                "link": { "url": "/citizenship-classes" },
+                "background_color": "#a91614",
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "26", "bottom": "14", "left": "26", "isLinked": false }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccf_s1_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccf_s1_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "18", "right": "18", "bottom": "18", "left": "18", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s2_intro",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "68", "right": "24", "bottom": "68", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "14", "row": "14", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccf_s2_inner",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 74 }, "width_mobile": { "unit": "%", "size": 100 }, "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "12", "row": "12", "unit": "px" } },
+          "elements": [
+            { "id": "mccf_s2_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "INTRODUCTION", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s2_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "We're Here to Help You Get Started", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 34 }, "typography_font_size_mobile": { "unit": "px", "size": 26 }, "typography_font_weight": "800" } },
+            { "id": "mccf_s2_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>We understand that starting your citizenship preparation journey can bring many questions. We've gathered answers to help you understand how My Citizenship Coach works and what learning options are available.</p>", "align": "center", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 17 }, "typography_line_height": { "unit": "em", "size": 1.65 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s3_general",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccf_s3_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "8", "row": "8", "unit": "px" } },
+          "elements": [
+            { "id": "mccf_s3_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "CATEGORY 01", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s3_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "General Questions", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 34 }, "typography_font_size_mobile": { "unit": "px", "size": 26 }, "typography_font_weight": "800" } }
+          ]
+        },
+        {
+          "id": "mccf_s3_wrap",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 82 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "mccf_s3_acc",
+              "elType": "widget",
+              "widgetType": "accordion",
+              "settings": {
+                "tabs": [
+                  {
+                    "tab_title": "What is My Citizenship Coach?",
+                    "tab_content": "<p>My Citizenship Coach is an educational platform offering classes and study resources designed to help learners understand U.S. history, government, the Constitution, and civics while preparing for the U.S. citizenship test. My Citizenship Coach provides educational instruction only and does not provide immigration legal advice or legal services.</p>"
+                  },
+                  {
+                    "tab_title": "Who can benefit from My Citizenship Coach?",
+                    "tab_content": "<p>Adults preparing for their U.S. citizenship test who want clear, structured explanations and flexible study options—whether through live online classes or self-paced video learning—can benefit from My Citizenship Coach. [CLIENT TO CONFIRM: any specific learner prerequisites or recommended English level.]</p>"
+                  },
+                  {
+                    "tab_title": "Do I need previous knowledge of U.S. history or government?",
+                    "tab_content": "<p>No previous background in U.S. history or government is required. Lessons are designed to break complex ideas into clear, structured steps so you can build understanding from the ground up.</p>"
+                  },
+                  {
+                    "tab_title": "What subjects are covered in citizenship preparation?",
+                    "tab_content": "<p>Instruction focuses on core citizenship preparation subjects including U.S. Government, U.S. History, The Constitution, and Civics &amp; Citizenship. [CLIENT TO CONFIRM: whether English reading, writing, or interview practice is included.]</p>"
+                  },
+                  {
+                    "tab_title": "How do I get started?",
+                    "tab_content": "<p>You can begin by exploring our Live Online Classes and Self-Paced Video Learning options to decide which format best fits your needs and schedule. [CLIENT TO CONFIRM: exact enrollment steps, registration link, and onboarding process.]</p>"
+                  }
+                ],
+                "title_color": "#001959",
+                "tab_active_color": "#a91614",
+                "content_color": "#334155",
+                "border_color": "#e2e8f0",
+                "title_typography_typography": "custom",
+                "title_typography_font_family": "Inter",
+                "title_typography_font_weight": "600",
+                "content_typography_typography": "custom",
+                "content_typography_font_family": "Inter"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s4_classes",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#f8fafc",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccf_s4_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "8", "row": "8", "unit": "px" } },
+          "elements": [
+            { "id": "mccf_s4_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "CITIZENSHIP CLASSES", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s4_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Questions About Our Classes", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 34 }, "typography_font_size_mobile": { "unit": "px", "size": 26 }, "typography_font_weight": "800" } }
+          ]
+        },
+        {
+          "id": "mccf_s4_wrap",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 82 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "mccf_s4_acc",
+              "elType": "widget",
+              "widgetType": "accordion",
+              "settings": {
+                "tabs": [
+                  {
+                    "tab_title": "What types of citizenship classes are available?",
+                    "tab_content": "<p>My Citizenship Coach offers two main learning formats: Live Online Classes and Self-Paced Video Classes. [CLIENT TO CONFIRM: any additional class tiers, one-on-one coaching, or group options.]</p>"
+                  },
+                  {
+                    "tab_title": "What are live online classes?",
+                    "tab_content": "<p>Live online classes are instructor-led sessions conducted online where you receive guided explanations of key topics and have the opportunity to ask questions in real time. [CLIENT TO CONFIRM: current class days, times, and live session platform.]</p>"
+                  },
+                  {
+                    "tab_title": "What are self-paced video classes?",
+                    "tab_content": "<p>Self-paced video classes are pre-recorded educational lessons that allow you to study independently from home and review topics according to your own schedule. [CLIENT TO CONFIRM: access period and video library details.]</p>"
+                  },
+                  {
+                    "tab_title": "What is the difference between live and self-paced learning?",
+                    "tab_content": "<p>Live online classes follow a guided, interactive session format with real-time instruction, while self-paced video classes give you full flexibility to learn independently whenever it fits your schedule. [CLIENT TO CONFIRM: whether live class students also receive recorded lesson access.]</p>"
+                  },
+                  {
+                    "tab_title": "Can I choose the learning style that works best for me?",
+                    "tab_content": "<p>Yes, you can select the option that best fits your preferred learning style and daily availability. [CLIENT TO CONFIRM: policy for switching between or combining live and self-paced options.]</p>"
+                  },
+                  {
+                    "tab_title": "Who teaches the citizenship classes?",
+                    "tab_content": "<p>Classes are taught by Teacher Leticia Rios, who applies her background in education and Structured Literacy to make complex history, government, and civics topics easier to understand.</p>"
+                  }
+                ],
+                "title_color": "#001959",
+                "tab_active_color": "#a91614",
+                "content_color": "#334155",
+                "border_color": "#e2e8f0",
+                "title_typography_typography": "custom",
+                "title_typography_font_family": "Inter",
+                "title_typography_font_weight": "600",
+                "content_typography_typography": "custom",
+                "content_typography_font_family": "Inter"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s5_resources",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "76", "right": "24", "bottom": "76", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "28", "row": "28", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccf_s5_hdr",
+          "elType": "container",
+          "settings": { "content_width": "full", "flex_direction": "column", "flex_align_items": "center", "flex_gap": { "column": "8", "row": "8", "unit": "px" } },
+          "elements": [
+            { "id": "mccf_s5_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "LEARNING & STUDY RESOURCES", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s5_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Questions About Learning Resources", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 34 }, "typography_font_size_mobile": { "unit": "px", "size": 26 }, "typography_font_weight": "800" } }
+          ]
+        },
+        {
+          "id": "mccf_s5_wrap",
+          "elType": "container",
+          "settings": { "content_width": "full", "width": { "unit": "%", "size": 82 }, "width_mobile": { "unit": "%", "size": 100 } },
+          "elements": [
+            {
+              "id": "mccf_s5_acc",
+              "elType": "widget",
+              "widgetType": "accordion",
+              "settings": {
+                "tabs": [
+                  {
+                    "tab_title": "What topics will I learn?",
+                    "tab_content": "<p>You will explore U.S. Government, U.S. History, The Constitution, and Civics &amp; Citizenship—helping you build a meaningful foundation of knowledge for your preparation.</p>"
+                  },
+                  {
+                    "tab_title": "What is covered in U.S. government lessons?",
+                    "tab_content": "<p>U.S. government lessons explain the structure of American government, its three branches, and how they work together. [CLIENT TO CONFIRM: specific lesson syllabus or unit breakdown.]</p>"
+                  },
+                  {
+                    "tab_title": "Will I learn about American history and the Constitution?",
+                    "tab_content": "<p>Yes, both American history—covering key events, people, and milestones—and the Constitution, including the foundations of American democracy, are core parts of the learning topics.</p>"
+                  },
+                  {
+                    "tab_title": "How can learning resources help with my preparation?",
+                    "tab_content": "<p>Learning resources help you review important topics, connect related concepts, and reinforce what you study in classes so you can prepare with greater confidence. [CLIENT TO CONFIRM: available resource formats and access details.]</p>"
+                  },
+                  {
+                    "tab_title": "Can I study at my own pace?",
+                    "tab_content": "<p>Yes, self-paced video learning and study resources are designed so you can spend extra time reviewing the subjects you want to understand more thoroughly. [CLIENT TO CONFIRM: any access duration limits or policies.]</p>"
+                  }
+                ],
+                "title_color": "#001959",
+                "tab_active_color": "#a91614",
+                "content_color": "#334155",
+                "border_color": "#e2e8f0",
+                "title_typography_typography": "custom",
+                "title_typography_font_family": "Inter",
+                "title_typography_font_weight": "600",
+                "content_typography_typography": "custom",
+                "content_typography_font_family": "Inter"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s6_approach",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "44", "row": "32", "unit": "px" },
+        "background_background": "classic",
+        "background_color": "#f1f5f9",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccf_s6_left",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "mccf_s6_img",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "18", "right": "18", "bottom": "18", "left": "18", "isLinked": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "mccf_s6_right",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccf_s6_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "INSTRUCTOR & TEACHING APPROACH", "header_size": "p", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s6_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Learn with Understanding, Not Just Memorization", "header_size": "h2", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 36 }, "typography_font_size_mobile": { "unit": "px", "size": 28 }, "typography_font_weight": "800" } },
+            { "id": "mccf_s6_desc", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>Teacher Leticia Rios uses her educational background and Structured Literacy approach to help students understand important citizenship topics through clear explanations and structured learning.</p>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            { "id": "mccf_s6_pts", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<ul><li>Clear and structured explanations.</li><li>Understanding important concepts.</li><li>Connecting historical events and civic knowledge.</li></ul>", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            {
+              "id": "mccf_s6_btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Meet Your Instructor",
+                "link": { "url": "/about" },
+                "background_color": "#a91614",
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_weight": "600",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "text_padding": { "unit": "px", "top": "14", "right": "24", "bottom": "14", "left": "24", "isLinked": false }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s7_still",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "mccf_s7_card",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 84 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_direction": "column",
+            "flex_align_items": "center",
+            "background_background": "classic",
+            "background_color": "#f8fafc",
+            "border_border": "solid",
+            "border_width": { "unit": "px", "top": "4", "right": "1", "bottom": "1", "left": "1", "isLinked": false },
+            "border_color": "#a91614",
+            "border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true },
+            "padding": { "unit": "px", "top": "48", "right": "32", "bottom": "48", "left": "32", "isLinked": false },
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" }
+          },
+          "elements": [
+            { "id": "mccf_s7_sub", "elType": "widget", "widgetType": "heading", "settings": { "title": "STILL HAVE QUESTIONS?", "header_size": "p", "align": "center", "title_color": "#a91614", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 13 }, "typography_font_weight": "700", "typography_letter_spacing": { "unit": "px", "size": 2 } } },
+            { "id": "mccf_s7_h2", "elType": "widget", "widgetType": "heading", "settings": { "title": "Didn't Find the Answer You Were Looking For?", "header_size": "h2", "align": "center", "title_color": "#001959", "typography_typography": "custom", "typography_font_family": "Inter", "typography_font_size": { "unit": "px", "size": 32 }, "typography_font_size_mobile": { "unit": "px", "size": 24 }, "typography_font_weight": "800" } },
+            { "id": "mccf_s7_p", "elType": "widget", "widgetType": "text-editor", "settings": { "editor": "<p>We're happy to help you learn more about My Citizenship Coach and the educational opportunities available.</p>", "align": "center", "text_color": "#334155", "typography_typography": "custom", "typography_font_family": "Inter" } },
+            {
+              "id": "mccf_s7_btns",
+              "elType": "container",
+              "settings": { "content_width": "full", "flex_direction": "row", "flex_wrap": "wrap", "flex_justify_content": "center", "flex_gap": { "column": "14", "row": "12", "unit": "px" } },
+              "elements": [
+                {
+                  "id": "mccf_s7_b1",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Contact Us",
+                    "link": { "url": "/contact" },
+                    "background_color": "#a91614",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                    "text_padding": { "unit": "px", "top": "14", "right": "26", "bottom": "14", "left": "26", "isLinked": false }
+                  }
+                },
+                {
+                  "id": "mccf_s7_b2",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Explore Classes",
+                    "link": { "url": "/citizenship-classes" },
+                    "background_color": "#001959",
+                    "button_text_color": "#ffffff",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_weight": "600",
+                    "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                    "text_padding": { "unit": "px", "top": "14", "right": "26", "bottom": "14", "left": "26", "isLinked": false }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mccf_s8_cta",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "background_background": "classic",
+        "background_color": "#001959",
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "flex_gap": { "column": "20", "row": "20", "unit": "px" }
+      },
+      "elements": [
+        {
+          "id": "mccf_s8_h2",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Ready to Begin Your Citizenship Learning Journey?",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#ffffff",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": { "unit": "px", "size": 38 },
+            "typography_font_size_mobile": { "unit": "px", "size": 28 },
+            "typography_font_weight": "800"
+          }
+        },
+        {
+          "id": "mccf_s8_desc",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Explore flexible learning options and take the next step toward building your U.S. citizenship knowledge.</p>",
+            "align": "center",
+            "text_color": "#e2e8f0",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": { "unit": "px", "size": 17 }
+          }
+        },
+        {
+          "id": "mccf_s8_btn",
+          "elType": "widget",
+          "widgetType": "button",
+          "settings": {
+            "text": "Explore Citizenship Classes",
+            "link": { "url": "/citizenship-classes" },
+            "align": "center",
+            "background_color": "#a91614",
+            "button_text_color": "#ffffff",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_weight": "600",
+            "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+            "text_padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -209,4 +209,187 @@
 			});
 		}
 	}
+
+	// Lightweight Built-in Lightbox for Aurora Masonry Gallery Widget.
+	let lbModal = null;
+	let lbItems = [];
+	let lbIndex = 0;
+
+	function ensureLightbox() {
+		if (lbModal) {
+			return lbModal;
+		}
+		lbModal = document.createElement('div');
+		lbModal.className = 'ac-lightbox-modal';
+		lbModal.setAttribute('role', 'dialog');
+		lbModal.setAttribute('aria-modal', 'true');
+		lbModal.setAttribute('hidden', 'hidden');
+		lbModal.innerHTML =
+			'<button type="button" class="ac-lightbox-close" aria-label="Close lightbox">&times;</button>' +
+			'<button type="button" class="ac-lightbox-prev" aria-label="Previous image">&#8249;</button>' +
+			'<div class="ac-lightbox-content"><img src="" alt=""><div class="ac-lightbox-caption"></div></div>' +
+			'<button type="button" class="ac-lightbox-next" aria-label="Next image">&#8250;</button>';
+		document.body.appendChild(lbModal);
+
+		lbModal.querySelector('.ac-lightbox-close').addEventListener('click', closeLightbox);
+		lbModal.querySelector('.ac-lightbox-prev').addEventListener('click', function () { showLightbox(lbIndex - 1); });
+		lbModal.querySelector('.ac-lightbox-next').addEventListener('click', function () { showLightbox(lbIndex + 1); });
+		lbModal.addEventListener('click', function (e) {
+			if (e.target === lbModal) {
+				closeLightbox();
+			}
+		});
+		return lbModal;
+	}
+
+	function showLightbox(idx) {
+		if (!lbItems.length) {
+			return;
+		}
+		lbIndex = (idx + lbItems.length) % lbItems.length;
+		const modal = ensureLightbox();
+		const item = lbItems[lbIndex];
+		const img = modal.querySelector('img');
+		const cap = modal.querySelector('.ac-lightbox-caption');
+		img.src = item.href;
+		img.alt = item.caption || '';
+		cap.textContent = item.caption || '';
+		modal.removeAttribute('hidden');
+		document.body.style.overflow = 'hidden';
+	}
+
+	function closeLightbox() {
+		if (lbModal) {
+			lbModal.setAttribute('hidden', 'hidden');
+			document.body.style.overflow = '';
+		}
+	}
+
+	document.addEventListener('click', function (event) {
+		const trigger = event.target.closest('.ac-lightbox-trigger[data-ac-lightbox]');
+		if (!trigger) {
+			return;
+		}
+		event.preventDefault();
+		const gid = trigger.getAttribute('data-ac-lightbox');
+		const triggers = Array.prototype.slice.call(document.querySelectorAll('.ac-lightbox-trigger[data-ac-lightbox="' + gid + '"]'));
+		lbItems = triggers.map(function (el) {
+			return { href: el.href, caption: el.getAttribute('data-ac-caption') || '' };
+		});
+		showLightbox(triggers.indexOf(trigger));
+	});
+
+	document.addEventListener('keydown', function (event) {
+		if (!lbModal || lbModal.hasAttribute('hidden')) {
+			return;
+		}
+		if (event.key === 'Escape') {
+			closeLightbox();
+		} else if (event.key === 'ArrowLeft') {
+			showLightbox(lbIndex - 1);
+		} else if (event.key === 'ArrowRight') {
+			showLightbox(lbIndex + 1);
+		}
+	});
+
+	// Aurora Futuristic Typing Text Effect (Vanilla JS).
+	if (!prefersReducedMotion) {
+		document.querySelectorAll('[data-ac-typing="1"]').forEach(function (el) {
+			const target = el.querySelector('.ac-typing-dynamic');
+			if (!target) {
+				return;
+			}
+			let phrases = [];
+			try {
+				phrases = JSON.parse(el.getAttribute('data-phrases') || '[]');
+			} catch (e) {
+				phrases = [];
+			}
+			if (!phrases.length) {
+				return;
+			}
+			const typeSpeed = parseInt(el.getAttribute('data-type-speed') || '75', 10);
+			const deleteSpeed = parseInt(el.getAttribute('data-delete-speed') || '45', 10);
+			const pauseDelay = parseInt(el.getAttribute('data-pause') || '1600', 10);
+			const shouldLoop = el.getAttribute('data-loop') !== '0';
+
+			let pIdx = 0;
+			let cIdx = phrases[0].length;
+			let deleting = true;
+
+			function tick() {
+				const current = String(phrases[pIdx] || '');
+				if (deleting) {
+					cIdx--;
+					target.textContent = current.slice(0, Math.max(0, cIdx));
+					if (cIdx <= 0) {
+						deleting = false;
+						pIdx = (pIdx + 1) % phrases.length;
+						window.setTimeout(tick, 320);
+						return;
+					}
+					window.setTimeout(tick, deleteSpeed);
+				} else {
+					cIdx++;
+					target.textContent = current.slice(0, cIdx);
+					if (cIdx >= current.length) {
+						if (!shouldLoop && pIdx === phrases.length - 1) {
+							return;
+						}
+						deleting = true;
+						window.setTimeout(tick, pauseDelay);
+						return;
+					}
+					window.setTimeout(tick, typeSpeed);
+				}
+			}
+
+			window.setTimeout(tick, pauseDelay);
+		});
+	}
+
+	// Aurora Content Accordion Widget (Accessible Click Delegation).
+	document.addEventListener('click', function (event) {
+		const trigger = event.target.closest('.ac-acc-trigger');
+		if (!trigger) {
+			return;
+		}
+		const item = trigger.closest('.ac-acc-item');
+		const wrapper = trigger.closest('[data-ac-accordion="1"]');
+		if (!item || !wrapper) {
+			return;
+		}
+		const panelId = trigger.getAttribute('aria-controls');
+		const panel = panelId ? document.getElementById(panelId) : item.querySelector('.ac-acc-panel');
+		const isOpen = item.classList.contains('is-open');
+		const allowMultiple = wrapper.getAttribute('data-allow-multiple') === '1';
+
+		if (!allowMultiple && !isOpen) {
+			wrapper.querySelectorAll('.ac-acc-item.is-open').forEach(function (other) {
+				other.classList.remove('is-open');
+				const oBtn = other.querySelector('.ac-acc-trigger');
+				const oPanel = other.querySelector('.ac-acc-panel');
+				if (oBtn) {
+					oBtn.setAttribute('aria-expanded', 'false');
+				}
+				if (oPanel) {
+					oPanel.setAttribute('hidden', 'hidden');
+				}
+			});
+		}
+
+		if (isOpen) {
+			item.classList.remove('is-open');
+			trigger.setAttribute('aria-expanded', 'false');
+			if (panel) {
+				panel.setAttribute('hidden', 'hidden');
+			}
+		} else {
+			item.classList.add('is-open');
+			trigger.setAttribute('aria-expanded', 'true');
+			if (panel) {
+				panel.removeAttribute('hidden');
+			}
+		}
+	});
 })();

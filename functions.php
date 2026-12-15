@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AURORA_COMMERCE_VERSION', '1.9.1' );
+define( 'AURORA_COMMERCE_VERSION', '2.1.3' );
 define( 'AURORA_COMMERCE_DIR', get_template_directory() );
 define( 'AURORA_COMMERCE_URI', get_template_directory_uri() );
 
@@ -21,6 +21,7 @@ require_once AURORA_COMMERCE_DIR . '/inc/dynamic-css.php';
 require_once AURORA_COMMERCE_DIR . '/inc/header-footer-builder.php';
 require_once AURORA_COMMERCE_DIR . '/inc/woocommerce.php';
 require_once AURORA_COMMERCE_DIR . '/inc/side-cart.php';
+require_once AURORA_COMMERCE_DIR . '/inc/wishlist.php';
 require_once AURORA_COMMERCE_DIR . '/inc/modules.php';
 require_once AURORA_COMMERCE_DIR . '/inc/contact-form.php';
 require_once AURORA_COMMERCE_DIR . '/inc/starter-templates.php';

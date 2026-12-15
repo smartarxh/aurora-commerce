@@ -196,6 +196,29 @@ function aurora_commerce_get_settings_schema() {
 				'wc_trust_badges_text'    => array( 'label' => __( 'Trust Badges Items (separated by |)', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Example: Cash on Delivery | Fast Shipping | Easy 7-Day Returns', 'aurora-commerce' ) ),
 			),
 		),
+		'single_product' => array(
+			'label'  => esc_html__( 'Single Product', 'aurora-commerce' ),
+			'fields' => array(
+				'sp_heading_color'         => array( 'label' => __( 'Product Title & Heading Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_price_color'           => array( 'label' => __( 'Price Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_sale_price_old_color'  => array( 'label' => __( 'Old / Strikethrough Price Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_body_color'            => array( 'label' => __( 'Description & Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_btn_bg_color'          => array( 'label' => __( 'Add to Cart Button Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_btn_text_color'        => array( 'label' => __( 'Add to Cart Button Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_btn_hover_bg_color'    => array( 'label' => __( 'Add to Cart Button Hover Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_buy_now_bg_color'      => array( 'label' => __( 'Buy Now Button Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_buy_now_text_color'    => array( 'label' => __( 'Buy Now Button Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_variant_label_color'   => array( 'label' => __( 'Variant Label Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_dropdown_bg_color'     => array( 'label' => __( 'Variant Dropdown & Pill Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_dropdown_text_color'   => array( 'label' => __( 'Variant Dropdown & Pill Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_dropdown_border_color' => array( 'label' => __( 'Variant Dropdown, Pill & Quantity Border', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_variant_active_bg'     => array( 'label' => __( 'Active / Selected Variant Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_variant_active_text'   => array( 'label' => __( 'Active / Selected Variant Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_sale_badge_bg'         => array( 'label' => __( 'Sale Badge Background', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_sale_badge_text'       => array( 'label' => __( 'Sale Badge Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'sp_tab_active_color'      => array( 'label' => __( 'Active Tab & Gallery Highlight Color', 'aurora-commerce' ), 'type' => 'color' ),
+			),
+		),
 		'side_cart' => array(
 			'label'  => esc_html__( 'Side Cart', 'aurora-commerce' ),
 			'fields' => array(
@@ -224,7 +247,7 @@ function aurora_commerce_get_settings_schema() {
 			'label'  => esc_html__( 'Floating Cart', 'aurora-commerce' ),
 			'fields' => array(
 				'floating_cart_enabled'          => array( 'label' => __( 'Enable Floating Cart Indicator', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Automatically hides when cart is empty.', 'aurora-commerce' ) ),
-				'floating_cart_click_action'     => array( 'label' => __( 'Cart Icon Click Action', 'aurora-commerce' ), 'type' => 'select', 'options' => array( 'checkout' => __( 'Go Directly to Checkout Page', 'aurora-commerce' ), 'drawer' => __( 'Open Side Cart Drawer', 'aurora-commerce' ), 'cart' => __( 'Go to Cart Page', 'aurora-commerce' ) ), 'desc' => __( 'Choose what happens when a visitor clicks the floating cart icon.', 'aurora-commerce' ) ),
+				'floating_cart_click_action'     => array( 'label' => __( 'Cart Icon Click Action', 'aurora-commerce' ), 'type' => 'select', 'options' => array( 'drawer' => __( 'Open Side Cart Modal / Drawer (Recommended)', 'aurora-commerce' ), 'checkout' => __( 'Go Directly to Checkout Page', 'aurora-commerce' ), 'cart' => __( 'Go to Cart Page', 'aurora-commerce' ) ), 'desc' => __( 'Opens the Side Cart modal (with direct Proceed to Checkout button) or navigates directly on click.', 'aurora-commerce' ) ),
 				'floating_cart_desktop_pos'      => array( 'label' => __( 'Desktop Position', 'aurora-commerce' ), 'type' => 'select', 'options' => array( 'top-right' => __( 'Top Right', 'aurora-commerce' ), 'top-left' => __( 'Top Left', 'aurora-commerce' ), 'middle-right' => __( 'Middle Right', 'aurora-commerce' ), 'middle-left' => __( 'Middle Left', 'aurora-commerce' ), 'bottom-right' => __( 'Bottom Right', 'aurora-commerce' ), 'bottom-left' => __( 'Bottom Left', 'aurora-commerce' ) ) ),
 				'floating_cart_desktop_v_offset' => array( 'label' => __( 'Desktop Vertical Offset (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 0, 'max' => 600, 'desc' => __( 'Distance from Top (for Top positions) or Bottom (for Bottom positions) on Desktop.', 'aurora-commerce' ) ),
 				'floating_cart_desktop_h_offset' => array( 'label' => __( 'Desktop Horizontal Offset (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 0, 'max' => 300, 'desc' => __( 'Distance from Left or Right edge on Desktop.', 'aurora-commerce' ) ),

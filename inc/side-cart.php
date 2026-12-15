@@ -12,22 +12,65 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * One-time migration for 2.1.1 so existing sites using old 'checkout' default switch to modal drawer.
+ *
+ * @return void
+ */
+function aurora_commerce_maybe_migrate_cart_settings() {
+	if ( ! function_exists( 'get_option' ) || ! function_exists( 'update_option' ) ) {
+		return;
+	}
+	$db_ver = (string) get_option( 'aurora_commerce_db_version', '0.0.0' );
+	if ( version_compare( $db_ver, '2.1.1', '<' ) ) {
+		$saved = get_option( 'aurora_commerce_settings', array() );
+		if ( is_array( $saved ) && isset( $saved['floating_cart_click_action'] ) && 'checkout' === $saved['floating_cart_click_action'] ) {
+			$saved['floating_cart_click_action'] = 'drawer';
+			update_option( 'aurora_commerce_settings', $saved );
+		}
+		update_option( 'aurora_commerce_db_version', '2.1.1', false );
+	}
+}
+add_action( 'init', 'aurora_commerce_maybe_migrate_cart_settings', 20 );
+
+/**
+ * Ensure WooCommerce cart object is initialized on frontend and Ajax requests.
+ *
+ * @return void
+ */
+function aurora_commerce_ensure_wc_cart() {
+	if (
+		aurora_commerce_is_woocommerce_active()
+		&& function_exists( 'WC' )
+		&& null === WC()->cart
+		&& function_exists( 'wc_load_cart' )
+		&& ( ! is_admin() || ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) )
+	) {
+		wc_load_cart();
+	}
+}
+
+/**
  * Render the Side Cart inner HTML (used on initial render and Ajax fragments).
  *
  * @return string
  */
 function aurora_commerce_get_side_cart_inner_html() {
-	if ( ! aurora_commerce_is_woocommerce_active() || ! function_exists( 'WC' ) || null === WC()->cart ) {
+	if ( ! aurora_commerce_is_woocommerce_active() ) {
 		return '';
 	}
 
-	$cart          = WC()->cart;
-	$cart_items    = $cart->get_cart();
-	$item_count    = $cart->get_cart_contents_count();
+	aurora_commerce_ensure_wc_cart();
+
+	$cart          = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
+	$cart_items    = $cart ? $cart->get_cart() : array();
+	$item_count    = $cart ? (int) $cart->get_cart_contents_count() : 0;
+	$subtotal      = $cart ? $cart->get_cart_subtotal() : '';
 	$show_view     = (bool) aurora_commerce_get_option( 'side_cart_show_view_cart', true );
 	$show_checkout = (bool) aurora_commerce_get_option( 'side_cart_show_checkout', true );
 	$shipping_note = trim( (string) aurora_commerce_get_option( 'side_cart_shipping_note', '' ) );
 	$shop_url      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+	$checkout_url  = ( function_exists( 'wc_get_checkout_url' ) && wc_get_checkout_url() ) ? wc_get_checkout_url() : home_url( '/checkout/' );
+	$cart_url      = ( function_exists( 'wc_get_cart_url' ) && wc_get_cart_url() ) ? wc_get_cart_url() : home_url( '/cart/' );
 
 	ob_start();
 	?>
@@ -145,7 +188,7 @@ function aurora_commerce_get_side_cart_inner_html() {
 			<div class="ac-side-cart-footer">
 				<div class="ac-side-cart-subtotal-row">
 					<span><?php esc_html_e( 'Subtotal', 'aurora-commerce' ); ?></span>
-					<strong class="ac-side-cart-subtotal"><?php echo wp_kses_post( $cart->get_cart_subtotal() ); ?></strong>
+					<strong class="ac-side-cart-subtotal"><?php echo wp_kses_post( $subtotal ); ?></strong>
 				</div>
 
 				<?php if ( $shipping_note ) : ?>
@@ -153,15 +196,15 @@ function aurora_commerce_get_side_cart_inner_html() {
 				<?php endif; ?>
 
 				<div class="ac-side-cart-actions">
-					<?php if ( $show_view && function_exists( 'wc_get_cart_url' ) ) : ?>
-						<a class="ac-side-cart-btn ac-side-cart-btn-secondary" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-							<?php esc_html_e( 'View Cart', 'aurora-commerce' ); ?>
+					<?php if ( $show_checkout ) : ?>
+						<a class="ac-side-cart-btn ac-side-cart-btn-primary" href="<?php echo esc_url( $checkout_url ); ?>">
+							<?php esc_html_e( 'Proceed to Checkout', 'aurora-commerce' ); ?>
 						</a>
 					<?php endif; ?>
 
-					<?php if ( $show_checkout && function_exists( 'wc_get_checkout_url' ) ) : ?>
-						<a class="ac-side-cart-btn ac-side-cart-btn-primary" href="<?php echo esc_url( wc_get_checkout_url() ); ?>">
-							<?php esc_html_e( 'Proceed to Checkout', 'aurora-commerce' ); ?>
+					<?php if ( $show_view ) : ?>
+						<a class="ac-side-cart-btn ac-side-cart-btn-secondary" href="<?php echo esc_url( $cart_url ); ?>">
+							<?php esc_html_e( 'View Cart', 'aurora-commerce' ); ?>
 						</a>
 					<?php endif; ?>
 				</div>
@@ -180,23 +223,30 @@ function aurora_commerce_get_side_cart_inner_html() {
  * @return string
  */
 function aurora_commerce_get_floating_cart_html() {
-	if ( ! aurora_commerce_is_floating_cart_enabled() || ! function_exists( 'WC' ) || null === WC()->cart ) {
+	aurora_commerce_ensure_wc_cart();
+
+	if ( ! aurora_commerce_is_floating_cart_enabled() ) {
 		return '';
 	}
 
-	$count        = (int) WC()->cart->get_cart_contents_count();
-	$click_action = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_click_action', 'checkout' ) );
+	$count        = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+	$click_action = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_click_action', 'drawer' ) );
+	if ( ! in_array( $click_action, array( 'drawer', 'checkout', 'cart' ), true ) ) {
+		$click_action = 'drawer';
+	}
 	$desktop_pos  = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_desktop_pos', 'top-right' ) );
 	$mobile_pos   = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_mobile_pos', 'bottom-right' ) );
 	$shadow       = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_shadow', 'medium' ) );
 	$hover        = sanitize_key( (string) aurora_commerce_get_option( 'floating_cart_hover', 'lift' ) );
 	$is_empty     = ( $count <= 0 );
+	$checkout_url = ( function_exists( 'wc_get_checkout_url' ) && wc_get_checkout_url() ) ? wc_get_checkout_url() : home_url( '/checkout/' );
+	$cart_url     = ( function_exists( 'wc_get_cart_url' ) && wc_get_cart_url() ) ? wc_get_cart_url() : home_url( '/cart/' );
 
 	$target_url = '';
-	if ( 'checkout' === $click_action && function_exists( 'wc_get_checkout_url' ) ) {
-		$target_url = wc_get_checkout_url();
-	} elseif ( 'cart' === $click_action && function_exists( 'wc_get_cart_url' ) ) {
-		$target_url = wc_get_cart_url();
+	if ( 'checkout' === $click_action ) {
+		$target_url = $checkout_url;
+	} elseif ( 'cart' === $click_action ) {
+		$target_url = $cart_url;
 	}
 
 	$classes = array(
@@ -222,6 +272,7 @@ function aurora_commerce_get_floating_cart_html() {
 		class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
 		data-click-action="<?php echo esc_attr( $click_action ); ?>"
 		data-target-url="<?php echo esc_url( $target_url ); ?>"
+		data-checkout-url="<?php echo esc_url( $checkout_url ); ?>"
 		aria-label="<?php echo esc_attr( $aria_label ); ?>"
 		aria-controls="ac-side-cart-drawer"
 		aria-expanded="false"
@@ -266,7 +317,7 @@ function aurora_commerce_render_side_cart_markup() {
 		echo aurora_commerce_get_floating_cart_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }
-add_action( 'wp_footer', 'aurora_commerce_render_side_cart_markup', 30 );
+add_action( 'wp_footer', 'aurora_commerce_render_side_cart_markup', 5 );
 
 /**
  * Register WooCommerce cart fragments for automatic native Ajax add-to-cart updates.
@@ -279,8 +330,11 @@ function aurora_commerce_cart_fragments( $fragments ) {
 		return $fragments;
 	}
 
-	$fragments['div.ac-side-cart-inner']  = aurora_commerce_get_side_cart_inner_html();
-	$fragments['span.ac-cart-trigger-count'] = '<span class="ac-cart-trigger-count">' . esc_html( (string) WC()->cart->get_cart_contents_count() ) . '</span>';
+	aurora_commerce_ensure_wc_cart();
+	$count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+
+	$fragments['div.ac-side-cart-inner']     = aurora_commerce_get_side_cart_inner_html();
+	$fragments['span.ac-cart-trigger-count'] = '<span class="ac-cart-trigger-count" data-count="' . esc_attr( (string) $count ) . '">' . esc_html( (string) $count ) . '</span>';
 
 	if ( aurora_commerce_is_floating_cart_enabled() ) {
 		$fragments['button#ac-floating-cart'] = aurora_commerce_get_floating_cart_html();
@@ -297,9 +351,12 @@ add_filter( 'woocommerce_add_to_cart_fragments', 'aurora_commerce_cart_fragments
  * @return array<string, mixed>
  */
 function aurora_commerce_build_cart_ajax_response( $message = '' ) {
+	aurora_commerce_ensure_wc_cart();
+	$count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+
 	$fragments = array(
 		'div.ac-side-cart-inner'     => aurora_commerce_get_side_cart_inner_html(),
-		'span.ac-cart-trigger-count' => '<span class="ac-cart-trigger-count">' . esc_html( (string) WC()->cart->get_cart_contents_count() ) . '</span>',
+		'span.ac-cart-trigger-count' => '<span class="ac-cart-trigger-count" data-count="' . esc_attr( (string) $count ) . '">' . esc_html( (string) $count ) . '</span>',
 	);
 	if ( aurora_commerce_is_floating_cart_enabled() ) {
 		$fragments['button#ac-floating-cart'] = aurora_commerce_get_floating_cart_html();
@@ -307,10 +364,31 @@ function aurora_commerce_build_cart_ajax_response( $message = '' ) {
 
 	return array(
 		'fragments' => $fragments,
-		'count'     => ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0,
+		'count'     => $count,
 		'message'   => $message,
 	);
 }
+
+/**
+ * Ajax: Read-only cart fragment refresh for cached pages and drawer opens.
+ *
+ * @return void
+ */
+function aurora_commerce_ajax_refresh_cart() {
+	aurora_commerce_ensure_wc_cart();
+
+	if ( ! aurora_commerce_is_woocommerce_active() || ! function_exists( 'WC' ) || null === WC()->cart ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Cart is unavailable.', 'aurora-commerce' ) ), 400 );
+	}
+
+	if ( ! WC()->cart->is_empty() ) {
+		WC()->cart->calculate_totals();
+	}
+
+	wp_send_json_success( aurora_commerce_build_cart_ajax_response() );
+}
+add_action( 'wp_ajax_aurora_commerce_cart_refresh', 'aurora_commerce_ajax_refresh_cart' );
+add_action( 'wp_ajax_nopriv_aurora_commerce_cart_refresh', 'aurora_commerce_ajax_refresh_cart' );
 
 /**
  * Ajax: Update item quantity in WooCommerce cart.

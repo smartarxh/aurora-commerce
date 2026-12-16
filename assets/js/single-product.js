@@ -126,13 +126,58 @@
 		});
 	}
 
+	// 3. Sticky Single Product Add-to-Cart Bar on Scroll.
+	function initStickyAtcBar() {
+		const bar = document.getElementById('ac-sticky-atc-bar');
+		const mainForm = document.querySelector('.single-product form.cart');
+		if (!bar || !mainForm) {
+			return;
+		}
+
+		function setVisible(visible) {
+			bar.classList.toggle('is-visible', visible);
+			bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+		}
+
+		if ('IntersectionObserver' in window) {
+			const observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+				});
+			}, { threshold: 0 });
+			observer.observe(mainForm);
+		} else {
+			window.addEventListener('scroll', function () {
+				const rect = mainForm.getBoundingClientRect();
+				setVisible(rect.bottom < 0);
+			}, { passive: true });
+		}
+
+		const stickyBtn = bar.querySelector('.ac-sticky-atc-btn');
+		if (stickyBtn) {
+			stickyBtn.addEventListener('click', function () {
+				const mode = stickyBtn.getAttribute('data-mode') || 'scroll';
+				if (mode === 'simple') {
+					const mainAddBtn = mainForm.querySelector('.single_add_to_cart_button');
+					if (mainAddBtn && !mainAddBtn.classList.contains('disabled')) {
+						mainAddBtn.click();
+						return;
+					}
+				}
+				mainForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			});
+		}
+	}
+
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', function () {
 			initVariationSwatches();
 			initQuantityStepper();
+			initStickyAtcBar();
 		});
 	} else {
 		initVariationSwatches();
 		initQuantityStepper();
+		initStickyAtcBar();
 	}
 })();

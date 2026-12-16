@@ -1,6 +1,53 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 2.1.3
-Release Date: 2026-12-15
+Current Version: 2.1.6
+Release Date: 2026-12-17
+
+====================================================================
+Version 2.1.6 — Global WordPress Admin Update Banner & GitHub Branch Sync
+====================================================================
+Upgrades (inc/github-updater.php, inc/theme-settings.php):
+- Enhanced GitHub Auto-Updater:
+  * Checks both GitHub Releases (/releases/latest) AND main branch style.css Version headers automatically so pushing a bumped version to main immediately triggers an update even without creating a release tag.
+  * Injects updates into both pre_set_site_transient_update_themes and site_transient_update_themes for instant Appearance -> Themes and Dashboard -> Updates availability.
+  * Safely extracts nested aurora-commerce/ folders or GitHub archive wrappers during 1-click theme upgrades.
+- Global WordPress Admin Update Banner (admin_notices):
+  * Displays an update banner across all wp-admin pages whenever GitHub has a newer version, featuring 1-click "Update Now", "View on GitHub", and per-user "Dismiss" actions.
+- Added a "Theme Updates (GitHub)" status & 1-click "Check for Updates Now" box inside Theme Settings -> Performance / Advanced.
+
+====================================================================
+Version 2.1.5 — Conversion Power Pack & Community Auto-Updater Release
+====================================================================
+New WooCommerce Conversion Features:
+- Live Ajax Product Search Widget (inc/elementor/widgets/product-search.php + [aurora_product_search]):
+  * Instant search dropdown with product thumbnails, prices, Sale support, AbortController debouncing (280ms), Escape/outside close, and full Elementor Style Tab controls.
+- Free Shipping Progress Bar in Side Cart (inc/side-cart.php, Theme Settings -> Side Cart):
+  * Configurable target threshold, {remaining} amount message, unlocked celebration message, and animated progress fill inside the Side Cart Drawer.
+- Sticky Single Product Add-to-Cart Bar (inc/woocommerce.php, assets/js/single-product.js):
+  * Appears smoothly at the bottom when scrolling past the main product form (triggers instant Ajax Add to Cart on simple products or smooth scroll to options on variable products).
+
+New Agency & Open-Source Community Features:
+- Header & Footer Scripts Manager (Theme Settings -> Modules & Tools):
+  * Safe <head> and </body> code injection fields for Google Analytics, Meta Pixel, Search Console verification, and live chat scripts (zero WPCode/Insert Headers plugin required).
+- 1-Click Maintenance / Coming Soon Mode (Theme Settings -> Modules & Tools):
+  * Serves 503 Maintenance screen (either Built-in Branded Screen with your Logo & Colors or any custom Elementor/Block Page) to visitors while logged-in Editors & Admins browse normally + Admin Bar warning pill.
+- Native GitHub Release Auto-Updater (inc/github-updater.php, Theme Settings -> Performance / Advanced):
+  * Connects WordPress Dashboard -> Updates cleanly to GitHub Releases for 1-click theme updates.
+
+====================================================================
+Version 2.1.4 — Petio-Inspired Boutique Shop, Quick View & Wishlist Redesign
+====================================================================
+Upgrades & New Features (inc/woocommerce.php, inc/wishlist.php, inc/helpers.php, inc/assets.php, assets/js/shop-ux.js, assets/js/wishlist.js, assets/css/woocommerce.css, assets/css/wishlist.css):
+- Boutique Shop Cards & Hover Actions:
+  * Crisp bordered media boxes with smooth secondary gallery image cross-fade on hover.
+  * Vertical circular hover icon stack on the right edge (Ajax Add to Cart / Select Options, Wishlist Heart Toggle, and Quick View Eye) with hover tooltips and Theme Primary Color active/hover styling.
+  * Clean centered product rating, title, and price in Grid mode (redundant bottom button hidden in Grid mode; full pill button + excerpt shown in List mode).
+- Shop Top Toolbar & Grid/List View Toggle:
+  * Aligned toolbar bar with Result Count, persistent Grid/List switcher buttons, and Sort dropdown.
+- Built-In Lightweight Ajax Quick View Modal:
+  * Opens cleanly from any Shop product card without page reload; displays product gallery photo, Sale badge, categories, rating, price, stock status, short description, quantity stepper, Ajax Add to Cart (opens Side Cart drawer), Wishlist toggle, and View Full Product link.
+- Boutique Wishlist Page Redesign:
+  * Defaults to crisp bordered horizontal Table/List rows with List/Grid switcher, Continue Shopping footer link, Add All to Cart, Clear Wishlist, and 100% Colors & Typography admin variable control.
+- Polished Single Product Actions & Centered Tabs while keeping all Theme Settings -> Single Product & Colors & Typography color controls.
 
 ====================================================================
 Version 2.1.3 — Native Wishlist System & Auto /wishlist/ Page (Zero 404)

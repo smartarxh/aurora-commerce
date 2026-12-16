@@ -88,11 +88,14 @@ function aurora_commerce_get_settings_schema() {
 		'custom'  => esc_html__( 'Custom Uploaded Font (WOFF2)', 'aurora-commerce' ),
 	);
 
-	$pages        = function_exists( 'get_pages' ) ? get_pages( array( 'post_status' => 'publish' ) ) : array();
-	$page_choices = array( 0 => esc_html__( '— Theme Default 404 —', 'aurora-commerce' ) );
+	$pages              = function_exists( 'get_pages' ) ? get_pages( array( 'post_status' => 'publish' ) ) : array();
+	$page_choices       = array( 0 => esc_html__( '— Theme Default 404 —', 'aurora-commerce' ) );
+	$maint_page_choices = array( 0 => esc_html__( '— Built-in Branded Maintenance Screen —', 'aurora-commerce' ) );
 	if ( is_array( $pages ) ) {
 		foreach ( $pages as $p ) {
-			$page_choices[ $p->ID ] = $p->post_title ? $p->post_title : sprintf( '#%d', $p->ID );
+			$label                        = $p->post_title ? $p->post_title : sprintf( '#%d', $p->ID );
+			$page_choices[ $p->ID ]       = $label;
+			$maint_page_choices[ $p->ID ] = $label;
 		}
 	}
 
@@ -194,6 +197,7 @@ function aurora_commerce_get_settings_schema() {
 				'wc_sale_countdown'       => array( 'label' => __( 'Native Sale Countdown Timer', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Automatically shows a countdown timer on products that have a scheduled WooCommerce sale end date.', 'aurora-commerce' ) ),
 				'wc_trust_badges_enabled' => array( 'label' => __( 'Show Product Trust Badges', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Displays lightweight trust badges below the Add to Cart button.', 'aurora-commerce' ) ),
 				'wc_trust_badges_text'    => array( 'label' => __( 'Trust Badges Items (separated by |)', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Example: Cash on Delivery | Fast Shipping | Easy 7-Day Returns', 'aurora-commerce' ) ),
+				'wc_sticky_atc_enabled'   => array( 'label' => __( 'Sticky Add-to-Cart Bar (Single Product)', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Shows a floating Add to Cart bar at the bottom when visitors scroll past the main product form.', 'aurora-commerce' ) ),
 			),
 		),
 		'single_product' => array(
@@ -239,8 +243,12 @@ function aurora_commerce_get_settings_schema() {
 				'side_cart_show_checkout'   => array( 'label' => __( 'Show Checkout Button', 'aurora-commerce' ), 'type' => 'checkbox' ),
 				'side_cart_auto_open'       => array( 'label' => __( 'Auto-Open After Add to Cart', 'aurora-commerce' ), 'type' => 'checkbox' ),
 				'side_cart_close_overlay'   => array( 'label' => __( 'Close on Overlay Click', 'aurora-commerce' ), 'type' => 'checkbox' ),
-				'side_cart_shipping_note'   => array( 'label' => __( 'Shipping / Tax Note', 'aurora-commerce' ), 'type' => 'text' ),
-				'side_cart_disabled_pages'  => array( 'label' => __( 'Disable on Page IDs', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Comma-separated page IDs where the side cart should not load.', 'aurora-commerce' ) ),
+				'side_cart_shipping_note'         => array( 'label' => __( 'Shipping / Tax Note', 'aurora-commerce' ), 'type' => 'text' ),
+				'side_cart_disabled_pages'        => array( 'label' => __( 'Disable on Page IDs', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Comma-separated page IDs where the side cart should not load.', 'aurora-commerce' ) ),
+				'side_cart_free_shipping_enabled' => array( 'label' => __( 'Enable Free Shipping Progress Bar', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Displays a dynamic goal bar inside the Side Cart encouraging customers to reach free shipping.', 'aurora-commerce' ) ),
+				'side_cart_free_shipping_amount'  => array( 'label' => __( 'Free Shipping Target Amount', 'aurora-commerce' ), 'type' => 'number', 'min' => 1, 'max' => 100000 ),
+				'side_cart_free_shipping_msg'     => array( 'label' => __( 'Progress Message', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Supports {remaining} placeholder.', 'aurora-commerce' ) ),
+				'side_cart_free_shipping_done'    => array( 'label' => __( 'Unlocked Message', 'aurora-commerce' ), 'type' => 'text' ),
 			),
 		),
 		'floating_cart' => array(
@@ -278,18 +286,26 @@ function aurora_commerce_get_settings_schema() {
 				'cookie_banner_text'       => array( 'label' => __( 'Cookie Banner Message', 'aurora-commerce' ), 'type' => 'text' ),
 				'cookie_banner_btn_text'   => array( 'label' => __( 'Cookie Accept Button Text', 'aurora-commerce' ), 'type' => 'text' ),
 				'cookie_banner_policy_url' => array( 'label' => __( 'Privacy Policy URL (Optional)', 'aurora-commerce' ), 'type' => 'url' ),
+				'maintenance_mode_enabled' => array( 'label' => __( '1-Click Maintenance / Coming Soon Mode', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Shows a 503 Maintenance screen to visitors while logged-in admins/editors can still browse and edit normally.', 'aurora-commerce' ) ),
+				'maintenance_page_id'      => array( 'label' => __( 'Custom Maintenance Page (Optional)', 'aurora-commerce' ), 'type' => 'select', 'options' => $maint_page_choices, 'desc' => __( 'Choose an Elementor or Block page, or use the built-in branded Maintenance screen.', 'aurora-commerce' ) ),
+				'maintenance_title'        => array( 'label' => __( 'Maintenance Heading', 'aurora-commerce' ), 'type' => 'text' ),
+				'maintenance_message'      => array( 'label' => __( 'Maintenance Message', 'aurora-commerce' ), 'type' => 'text' ),
+				'header_scripts'           => array( 'label' => __( 'Header Scripts (<head>)', 'aurora-commerce' ), 'type' => 'raw_code', 'desc' => __( 'Insert Google Analytics, Meta Pixel, or verification tags inside <head>.', 'aurora-commerce' ) ),
+				'footer_scripts'           => array( 'label' => __( 'Footer Scripts (before </body>)', 'aurora-commerce' ), 'type' => 'raw_code', 'desc' => __( 'Insert live chat widgets or tracking pixels before </body>.', 'aurora-commerce' ) ),
 			),
 		),
 		'advanced' => array(
 			'label'  => esc_html__( 'Performance / Advanced', 'aurora-commerce' ),
 			'fields' => array(
-				'smooth_scroll'         => array( 'label' => __( 'Smooth Anchor Scroll (#contact, #services, etc.)', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Smoothly glides to anchor sections instead of jumping abruptly.', 'aurora-commerce' ) ),
-				'smooth_scroll_speed'   => array( 'label' => __( 'Smooth Scroll Speed (ms)', 'aurora-commerce' ), 'type' => 'number', 'min' => 200, 'max' => 1800, 'desc' => __( 'Duration of the smooth scroll glide animation (default: 750ms).', 'aurora-commerce' ) ),
-				'smooth_scroll_offset'  => array( 'label' => __( 'Sticky Header Scroll Offset (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 0, 'max' => 240, 'desc' => __( 'Extra top offset so anchor sections do not land behind sticky headers.', 'aurora-commerce' ) ),
-				'scroll_reveal_enabled' => array( 'label' => __( 'Enable Scroll Reveal Animations', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Smoothly reveals sections and .ac-reveal elements as you scroll (respects reduced motion).', 'aurora-commerce' ) ),
-				'scroll_reveal_style'   => array( 'label' => __( 'Default Scroll Reveal Style', 'aurora-commerce' ), 'type' => 'select', 'options' => array( 'fade-up' => __( 'Fade Up (Smooth)', 'aurora-commerce' ), 'fade-in' => __( 'Fade In (Subtle)', 'aurora-commerce' ), 'slide-left' => __( 'Slide from Left', 'aurora-commerce' ), 'zoom-in' => __( 'Soft Zoom In', 'aurora-commerce' ) ) ),
-				'elementor_sync_tokens' => array( 'label' => __( 'Sync Colors & Fonts with Elementor', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Maps Aurora theme colors and fonts to Elementor global CSS variables.', 'aurora-commerce' ) ),
-				'custom_css'            => array( 'label' => __( 'Additional Custom CSS', 'aurora-commerce' ), 'type' => 'textarea' ),
+				'smooth_scroll'          => array( 'label' => __( 'Smooth Anchor Scroll (#contact, #services, etc.)', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Smoothly glides to anchor sections instead of jumping abruptly.', 'aurora-commerce' ) ),
+				'smooth_scroll_speed'    => array( 'label' => __( 'Smooth Scroll Speed (ms)', 'aurora-commerce' ), 'type' => 'number', 'min' => 200, 'max' => 1800, 'desc' => __( 'Duration of the smooth scroll glide animation (default: 750ms).', 'aurora-commerce' ) ),
+				'smooth_scroll_offset'   => array( 'label' => __( 'Sticky Header Scroll Offset (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 0, 'max' => 240, 'desc' => __( 'Extra top offset so anchor sections do not land behind sticky headers.', 'aurora-commerce' ) ),
+				'scroll_reveal_enabled'  => array( 'label' => __( 'Enable Scroll Reveal Animations', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Smoothly reveals sections and .ac-reveal elements as you scroll (respects reduced motion).', 'aurora-commerce' ) ),
+				'scroll_reveal_style'    => array( 'label' => __( 'Default Scroll Reveal Style', 'aurora-commerce' ), 'type' => 'select', 'options' => array( 'fade-up' => __( 'Fade Up (Smooth)', 'aurora-commerce' ), 'fade-in' => __( 'Fade In (Subtle)', 'aurora-commerce' ), 'slide-left' => __( 'Slide from Left', 'aurora-commerce' ), 'zoom-in' => __( 'Soft Zoom In', 'aurora-commerce' ) ) ),
+				'elementor_sync_tokens'  => array( 'label' => __( 'Sync Colors & Fonts with Elementor', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Maps Aurora theme colors and fonts to Elementor global CSS variables.', 'aurora-commerce' ) ),
+				'github_updater_enabled' => array( 'label' => __( 'Enable GitHub Release Auto-Updater', 'aurora-commerce' ), 'type' => 'checkbox', 'desc' => __( 'Checks your GitHub repository releases for 1-click theme updates in Dashboard -> Updates.', 'aurora-commerce' ) ),
+				'github_repo_slug'       => array( 'label' => __( 'GitHub Repository (owner/repo)', 'aurora-commerce' ), 'type' => 'text', 'desc' => __( 'Example: smartarxh/aurora-commerce', 'aurora-commerce' ) ),
+				'custom_css'             => array( 'label' => __( 'Additional Custom CSS', 'aurora-commerce' ), 'type' => 'textarea' ),
 			),
 		),
 	);
@@ -340,6 +356,9 @@ function aurora_commerce_handle_settings_actions() {
 				$current[ $key ] = array_key_exists( $val, $field['options'] ) || array_key_exists( (int) $val, $field['options'] ) ? $val : $defaults[ $key ];
 			} elseif ( 'media' === $type ) {
 				$current[ $key ] = isset( $input[ $key ] ) ? absint( $input[ $key ] ) : 0;
+			} elseif ( 'raw_code' === $type ) {
+				$raw_code        = isset( $input[ $key ] ) ? (string) $input[ $key ] : '';
+				$current[ $key ] = current_user_can( 'unfiltered_html' ) ? $raw_code : wp_kses_post( $raw_code );
 			} elseif ( 'textarea' === $type ) {
 				$current[ $key ] = isset( $input[ $key ] ) ? wp_strip_all_tags( (string) $input[ $key ] ) : '';
 			} else {
@@ -410,6 +429,7 @@ function aurora_commerce_render_setting_field( $key, $field, $value ) {
 			echo '</select>';
 			break;
 		case 'textarea':
+		case 'raw_code':
 			echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="6" class="large-text code">' . esc_textarea( (string) $value ) . '</textarea>';
 			break;
 		case 'font_file':
@@ -503,6 +523,52 @@ function aurora_commerce_render_settings_page() {
 
 			<?php if ( 'advanced' === $current_tab ) : ?>
 				<div class="ac-tools-grid">
+					<div class="ac-tool-box">
+						<h3><?php esc_html_e( 'Theme Updates (GitHub)', 'aurora-commerce' ); ?></h3>
+						<?php
+						$gh_update  = function_exists( 'aurora_commerce_has_github_update' ) ? aurora_commerce_has_github_update() : null;
+						$theme_slug = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
+						$check_url  = wp_nonce_url(
+							admin_url( 'admin.php?page=aurora-commerce-settings&tab=advanced&ac_check_github_update=1' ),
+							'aurora_commerce_check_update'
+						);
+						?>
+						<p>
+							<?php
+							printf(
+								/* translators: %s: current theme version */
+								esc_html__( 'Installed Version: v%s', 'aurora-commerce' ),
+								esc_html( AURORA_COMMERCE_VERSION )
+							);
+							?>
+						</p>
+						<?php if ( is_array( $gh_update ) && ! empty( $gh_update['version'] ) ) : ?>
+							<p style="color:#1d4ed8;font-weight:600;">
+								<?php
+								printf(
+									/* translators: %s: new GitHub version */
+									esc_html__( 'New GitHub Version Available: v%s', 'aurora-commerce' ),
+									esc_html( $gh_update['version'] )
+								);
+								?>
+							</p>
+							<p>
+								<a href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=upgrade-theme&theme=' . rawurlencode( $theme_slug ) ), 'upgrade-theme_' . $theme_slug ) ); ?>" class="button button-primary">
+									<?php esc_html_e( 'Update Now', 'aurora-commerce' ); ?>
+								</a>
+								<a href="<?php echo esc_url( $check_url ); ?>" class="button button-secondary">
+									<?php esc_html_e( 'Check Again', 'aurora-commerce' ); ?>
+								</a>
+							</p>
+						<?php else : ?>
+							<p>
+								<a href="<?php echo esc_url( $check_url ); ?>" class="button button-secondary">
+									<?php esc_html_e( 'Check for Updates Now', 'aurora-commerce' ); ?>
+								</a>
+							</p>
+						<?php endif; ?>
+					</div>
+
 					<div class="ac-tool-box">
 						<h3><?php esc_html_e( 'Export Settings (JSON)', 'aurora-commerce' ); ?></h3>
 						<textarea rows="5" class="large-text code" readonly><?php echo esc_textarea( wp_json_encode( $settings, JSON_PRETTY_PRINT ) ); ?></textarea>

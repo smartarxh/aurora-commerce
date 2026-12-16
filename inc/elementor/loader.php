@@ -49,6 +49,7 @@ function aurora_commerce_elementor_register_widgets( $widgets_manager ) {
 		'text-marquee.php'      => '\Aurora_Commerce\Elementor\Widget_Text_Marquee',
 		'typing-text.php'       => '\Aurora_Commerce\Elementor\Widget_Typing_Text',
 		'content-accordion.php' => '\Aurora_Commerce\Elementor\Widget_Content_Accordion',
+		'product-search.php'    => '\Aurora_Commerce\Elementor\Widget_Product_Search',
 	);
 
 	foreach ( $widget_files as $file => $class_name ) {

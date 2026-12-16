@@ -95,6 +95,7 @@ function aurora_commerce_get_default_settings() {
 		'wc_sale_countdown'         => false,
 		'wc_trust_badges_enabled'   => false,
 		'wc_trust_badges_text'      => 'Cash on Delivery | Fast Shipping | Easy 7-Day Returns',
+		'wc_sticky_atc_enabled'     => true,
 
 		// Single Product Colors.
 		'sp_heading_color'         => '#0f172a',
@@ -134,8 +135,12 @@ function aurora_commerce_get_default_settings() {
 		'side_cart_show_checkout'   => true,
 		'side_cart_auto_open'       => true,
 		'side_cart_close_overlay'   => true,
-		'side_cart_shipping_note'   => 'Shipping and taxes calculated at checkout.',
-		'side_cart_disabled_pages'  => '',
+		'side_cart_shipping_note'         => 'Shipping and taxes calculated at checkout.',
+		'side_cart_disabled_pages'        => '',
+		'side_cart_free_shipping_enabled' => false,
+		'side_cart_free_shipping_amount'  => 100,
+		'side_cart_free_shipping_msg'     => 'Add {remaining} more to unlock Free Shipping!',
+		'side_cart_free_shipping_done'    => 'Congratulations! You unlocked Free Shipping!',
 
 		// Floating Cart.
 		'floating_cart_enabled'          => true,
@@ -178,6 +183,14 @@ function aurora_commerce_get_default_settings() {
 		'cookie_banner_text'        => 'We use cookies to improve your browsing experience.',
 		'cookie_banner_btn_text'    => 'Accept',
 		'cookie_banner_policy_url'  => '',
+		'maintenance_mode_enabled'  => false,
+		'maintenance_page_id'       => 0,
+		'maintenance_title'         => 'We’ll Be Back Soon',
+		'maintenance_message'       => 'Our website is currently undergoing scheduled maintenance. Please check back shortly.',
+		'header_scripts'            => '',
+		'footer_scripts'            => '',
+		'github_updater_enabled'    => true,
+		'github_repo_slug'          => 'smartarxh/aurora-commerce',
 		'custom_css'                => '',
 	);
 }
@@ -412,6 +425,9 @@ function aurora_commerce_get_icon( $name ) {
 		'search'=> '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
 		'user'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
 		'heart' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+		'eye'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+		'grid'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+		'list'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
 	);
 
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';

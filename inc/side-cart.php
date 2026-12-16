@@ -89,6 +89,29 @@ function aurora_commerce_get_side_cart_inner_html() {
 			</button>
 		</div>
 
+		<?php
+		if ( (bool) aurora_commerce_get_option( 'side_cart_free_shipping_enabled', false ) && ! empty( $cart_items ) && $cart ) :
+			$fs_threshold = max( 1, (float) aurora_commerce_get_option( 'side_cart_free_shipping_amount', 100 ) );
+			$fs_subtotal  = method_exists( $cart, 'get_subtotal' ) ? (float) $cart->get_subtotal() : 0.0;
+			$fs_remaining = max( 0.0, $fs_threshold - $fs_subtotal );
+			$fs_percent   = (int) min( 100, round( ( $fs_subtotal / $fs_threshold ) * 100 ) );
+			$fs_unlocked  = ( $fs_remaining <= 0 );
+			if ( $fs_unlocked ) {
+				$fs_text_html = esc_html( (string) aurora_commerce_get_option( 'side_cart_free_shipping_done', __( 'Congratulations! You unlocked Free Shipping!', 'aurora-commerce' ) ) );
+			} else {
+				$rem_html     = function_exists( 'wc_price' ) ? wc_price( $fs_remaining ) : esc_html( number_format( $fs_remaining, 2 ) );
+				$msg_tpl      = esc_html( (string) aurora_commerce_get_option( 'side_cart_free_shipping_msg', __( 'Add {remaining} more to unlock Free Shipping!', 'aurora-commerce' ) ) );
+				$fs_text_html = str_replace( '{remaining}', $rem_html, $msg_tpl );
+			}
+			?>
+			<div class="ac-free-shipping-bar <?php echo $fs_unlocked ? 'is-unlocked' : ''; ?>" data-progress="<?php echo esc_attr( (string) $fs_percent ); ?>">
+				<p class="ac-fs-text"><?php echo wp_kses_post( $fs_text_html ); ?></p>
+				<div class="ac-fs-track" role="progressbar" aria-valuenow="<?php echo esc_attr( (string) $fs_percent ); ?>" aria-valuemin="0" aria-valuemax="100">
+					<div class="ac-fs-fill" style="width: <?php echo esc_attr( (string) $fs_percent ); ?>%;"></div>
+				</div>
+			</div>
+		<?php endif; ?>
+
 		<div class="ac-side-cart-notice" role="status" aria-live="polite" hidden></div>
 
 		<?php if ( empty( $cart_items ) ) : ?>

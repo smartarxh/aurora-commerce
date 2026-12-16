@@ -279,6 +279,26 @@ function aurora_commerce_get_wishlist_markup( $ids = null ) {
 
 		<?php if ( $count > 0 ) : ?>
 			<div class="ac-wishlist-header-actions">
+				<div class="ac-wl-view-switcher" role="group" aria-label="<?php esc_attr_e( 'Wishlist layout', 'aurora-commerce' ); ?>">
+					<button
+						type="button"
+						class="ac-wl-view-btn is-active"
+						data-ac-wl-view="list"
+						aria-label="<?php esc_attr_e( 'List view', 'aurora-commerce' ); ?>"
+						aria-pressed="true"
+					>
+						<?php echo aurora_commerce_get_icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+					<button
+						type="button"
+						class="ac-wl-view-btn"
+						data-ac-wl-view="grid"
+						aria-label="<?php esc_attr_e( 'Grid view', 'aurora-commerce' ); ?>"
+						aria-pressed="false"
+					>
+						<?php echo aurora_commerce_get_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+				</div>
 				<?php if ( $has_simple ) : ?>
 					<button type="button" class="ac-wishlist-btn ac-wishlist-btn-primary ac-wishlist-add-all-btn">
 						<?php esc_html_e( 'Add All to Cart', 'aurora-commerce' ); ?>
@@ -309,7 +329,7 @@ function aurora_commerce_get_wishlist_markup( $ids = null ) {
 			</a>
 		</div>
 	<?php else : ?>
-		<div class="ac-wishlist-grid">
+		<div class="ac-wishlist-items ac-wl-view-list">
 			<?php
 			foreach ( $products as $product ) :
 				$pid         = $product->get_id();
@@ -323,6 +343,16 @@ function aurora_commerce_get_wishlist_markup( $ids = null ) {
 				$cat_names   = function_exists( 'wc_get_product_category_list' ) ? wp_strip_all_tags( (string) wc_get_product_category_list( $pid, ', ' ) ) : '';
 				?>
 				<article class="ac-wishlist-card" data-product-id="<?php echo esc_attr( (string) $pid ); ?>">
+					<button
+						type="button"
+						class="ac-wishlist-remove-card"
+						data-product-id="<?php echo esc_attr( (string) $pid ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Remove %s from wishlist', 'aurora-commerce' ), $name ) ); ?>"
+						title="<?php esc_attr_e( 'Remove from wishlist', 'aurora-commerce' ); ?>"
+					>
+						<?php echo aurora_commerce_get_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+
 					<div class="ac-wishlist-media">
 						<a href="<?php echo esc_url( $permalink ); ?>" class="ac-wishlist-thumb">
 							<?php echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -331,16 +361,6 @@ function aurora_commerce_get_wishlist_markup( $ids = null ) {
 						<?php if ( $is_on_sale ) : ?>
 							<span class="ac-wishlist-sale-badge"><?php esc_html_e( 'Sale', 'aurora-commerce' ); ?></span>
 						<?php endif; ?>
-
-						<button
-							type="button"
-							class="ac-wishlist-remove-card"
-							data-product-id="<?php echo esc_attr( (string) $pid ); ?>"
-							aria-label="<?php echo esc_attr( sprintf( __( 'Remove %s from wishlist', 'aurora-commerce' ), $name ) ); ?>"
-							title="<?php esc_attr_e( 'Remove from wishlist', 'aurora-commerce' ); ?>"
-						>
-							<?php echo aurora_commerce_get_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</button>
 					</div>
 
 					<div class="ac-wishlist-card-body">
@@ -359,26 +379,32 @@ function aurora_commerce_get_wishlist_markup( $ids = null ) {
 						<div class="ac-wishlist-stock <?php echo $in_stock ? 'is-in-stock' : 'is-out-of-stock'; ?>">
 							<?php echo $in_stock ? esc_html__( 'In Stock', 'aurora-commerce' ) : esc_html__( 'Out of Stock', 'aurora-commerce' ); ?>
 						</div>
+					</div>
 
-						<div class="ac-wishlist-card-actions">
-							<?php if ( $is_simple ) : ?>
-								<button
-									type="button"
-									class="ac-wishlist-btn ac-wishlist-btn-primary ac-wishlist-atc-btn"
-									data-product-id="<?php echo esc_attr( (string) $pid ); ?>"
-									data-product-url="<?php echo esc_url( $permalink ); ?>"
-								>
-									<?php esc_html_e( 'Add to Cart', 'aurora-commerce' ); ?>
-								</button>
-							<?php else : ?>
-								<a href="<?php echo esc_url( $permalink ); ?>" class="ac-wishlist-btn ac-wishlist-btn-outline">
-									<?php echo $in_stock ? esc_html__( 'Select Options', 'aurora-commerce' ) : esc_html__( 'View Product', 'aurora-commerce' ); ?>
-								</a>
-							<?php endif; ?>
-						</div>
+					<div class="ac-wishlist-card-actions">
+						<?php if ( $is_simple ) : ?>
+							<button
+								type="button"
+								class="ac-wishlist-btn ac-wishlist-btn-primary ac-wishlist-atc-btn"
+								data-product-id="<?php echo esc_attr( (string) $pid ); ?>"
+								data-product-url="<?php echo esc_url( $permalink ); ?>"
+							>
+								<?php esc_html_e( 'Add to Cart', 'aurora-commerce' ); ?>
+							</button>
+						<?php else : ?>
+							<a href="<?php echo esc_url( $permalink ); ?>" class="ac-wishlist-btn ac-wishlist-btn-outline">
+								<?php echo $in_stock ? esc_html__( 'Select Options', 'aurora-commerce' ) : esc_html__( 'View Product', 'aurora-commerce' ); ?>
+							</a>
+						<?php endif; ?>
 					</div>
 				</article>
 			<?php endforeach; ?>
+		</div>
+
+		<div class="ac-wishlist-footer-bar">
+			<a href="<?php echo esc_url( $shop_url ); ?>" class="ac-wishlist-continue-link">
+				<?php esc_html_e( '← Continue Shopping', 'aurora-commerce' ); ?>
+			</a>
 		</div>
 	<?php endif; ?>
 	<?php
@@ -396,7 +422,8 @@ function aurora_commerce_render_wishlist_shortcode() {
 add_shortcode( 'aurora_wishlist', 'aurora_commerce_render_wishlist_shortcode' );
 
 /**
- * Register Shop card & Single Product wishlist heart buttons when WooCommerce enhancements are active.
+ * Register Single Product wishlist button when WooCommerce enhancements are active.
+ * (Shop loop cards render their unified Wishlist heart button in inc/woocommerce.php.)
  *
  * @return void
  */
@@ -405,36 +432,9 @@ function aurora_commerce_init_wishlist_hooks() {
 		return;
 	}
 
-	add_action( 'woocommerce_before_shop_loop_item_title', 'aurora_commerce_render_loop_wishlist_btn', 15 );
 	add_action( 'woocommerce_after_add_to_cart_button', 'aurora_commerce_render_single_wishlist_btn', 20 );
 }
 add_action( 'init', 'aurora_commerce_init_wishlist_hooks', 20 );
-
-/**
- * Render floating circular heart toggle on shop product cards.
- *
- * @return void
- */
-function aurora_commerce_render_loop_wishlist_btn() {
-	global $product;
-	if ( ! $product || ! is_object( $product ) ) {
-		return;
-	}
-	$pid       = absint( $product->get_id() );
-	$saved_ids = aurora_commerce_get_wishlist_ids();
-	$is_active = in_array( $pid, $saved_ids, true );
-	?>
-	<button
-		type="button"
-		class="ac-wishlist-toggle ac-wishlist-loop-btn <?php echo $is_active ? 'is-active' : ''; ?>"
-		data-product-id="<?php echo esc_attr( (string) $pid ); ?>"
-		aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
-		aria-label="<?php echo $is_active ? esc_attr__( 'Remove from wishlist', 'aurora-commerce' ) : esc_attr__( 'Save to wishlist', 'aurora-commerce' ); ?>"
-	>
-		<?php echo aurora_commerce_get_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-	</button>
-	<?php
-}
 
 /**
  * Render Save to Wishlist button next to Add to Cart on single product pages.

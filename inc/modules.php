@@ -257,3 +257,166 @@ function aurora_commerce_render_cookie_banner() {
 	<?php
 }
 add_action( 'wp_footer', 'aurora_commerce_render_cookie_banner', 40 );
+
+/* =========================================================================
+ * 4. Header & Footer Scripts Manager
+ * ========================================================================= */
+
+/**
+ * Output custom scripts inside <head>.
+ *
+ * @return void
+ */
+function aurora_commerce_output_header_scripts() {
+	if ( is_admin() ) {
+		return;
+	}
+	$code = (string) aurora_commerce_get_option( 'header_scripts', '' );
+	if ( '' !== trim( $code ) ) {
+		echo "\n" . $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+add_action( 'wp_head', 'aurora_commerce_output_header_scripts', 99 );
+
+/**
+ * Output custom scripts right before </body>.
+ *
+ * @return void
+ */
+function aurora_commerce_output_footer_scripts() {
+	if ( is_admin() ) {
+		return;
+	}
+	$code = (string) aurora_commerce_get_option( 'footer_scripts', '' );
+	if ( '' !== trim( $code ) ) {
+		echo "\n" . $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+add_action( 'wp_footer', 'aurora_commerce_output_footer_scripts', 99 );
+
+/* =========================================================================
+ * 5. 1-Click Maintenance / Coming Soon Mode
+ * ========================================================================= */
+
+/**
+ * Render 503 Maintenance screen for non-privileged visitors when enabled.
+ *
+ * @return void
+ */
+function aurora_commerce_maintenance_mode_redirect() {
+	if ( ! (bool) aurora_commerce_get_option( 'maintenance_mode_enabled', false ) ) {
+		return;
+	}
+	if (
+		is_admin()
+		|| ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() )
+		|| ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() )
+		|| ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+		|| ( defined( 'WP_CLI' ) && WP_CLI )
+		|| ( function_exists( 'current_user_can' ) && current_user_can( 'edit_pages' ) )
+	) {
+		return;
+	}
+
+	if ( isset( $_SERVER['REQUEST_URI'] ) && false !== strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), 'wp-login.php' ) ) {
+		return;
+	}
+
+	if ( function_exists( 'status_header' ) ) {
+		status_header( 503 );
+	}
+	if ( ! headers_sent() ) {
+		header( 'Retry-After: 3600' );
+	}
+	if ( function_exists( 'nocache_headers' ) ) {
+		nocache_headers();
+	}
+
+	$page_id = absint( aurora_commerce_get_option( 'maintenance_page_id', 0 ) );
+	if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
+		$maint_post = get_post( $page_id );
+		if ( $maint_post ) {
+			global $post;
+			$post = $maint_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			setup_postdata( $post );
+			get_header();
+			echo '<main id="primary-content" class="ac-site-main ac-maintenance-page"><div class="ac-container">';
+			echo apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '</div></main>';
+			get_footer();
+			wp_reset_postdata();
+			exit;
+		}
+	}
+
+	$primary   = sanitize_hex_color( (string) aurora_commerce_get_option( 'color_primary', '#1d4ed8' ) ) ?: '#1d4ed8';
+	$secondary = sanitize_hex_color( (string) aurora_commerce_get_option( 'color_secondary', '#0f172a' ) ) ?: '#0f172a';
+	$heading   = sanitize_hex_color( (string) aurora_commerce_get_option( 'color_heading', '#0f172a' ) ) ?: '#0f172a';
+	$body_clr  = sanitize_hex_color( (string) aurora_commerce_get_option( 'color_body_text', '#334155' ) ) ?: '#334155';
+	$title     = trim( (string) aurora_commerce_get_option( 'maintenance_title', __( 'We’ll Be Back Soon', 'aurora-commerce' ) ) );
+	$message   = trim( (string) aurora_commerce_get_option( 'maintenance_message', __( 'Our website is currently undergoing scheduled maintenance. Please check back shortly.', 'aurora-commerce' ) ) );
+
+	$logo_id = absint( aurora_commerce_get_option( 'custom_logo_id', 0 ) );
+	if ( ! $logo_id && function_exists( 'get_theme_mod' ) ) {
+		$logo_id = absint( get_theme_mod( 'custom_logo', 0 ) );
+	}
+	$logo_url = $logo_id ? wp_get_attachment_image_url( $logo_id, 'medium' ) : '';
+	?>
+	<!doctype html>
+	<html <?php language_attributes(); ?>>
+	<head>
+		<meta charset="<?php bloginfo( 'charset' ); ?>">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="noindex, nofollow">
+		<title><?php echo esc_html( get_bloginfo( 'name' ) . ' — ' . $title ); ?></title>
+		<style>
+			*,*::before,*::after{box-sizing:border-box}
+			body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:<?php echo esc_attr( $body_clr ); ?>}
+			.ac-maint-card{max-width:560px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:clamp(32px,5vw,52px) 32px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.08)}
+			.ac-maint-logo{max-height:56px;width:auto;margin-bottom:24px}
+			.ac-maint-badge{display:inline-block;padding:5px 14px;border-radius:999px;background:<?php echo esc_attr( $primary ); ?>1a;color:<?php echo esc_attr( $primary ); ?>;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+			.ac-maint-title{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;color:<?php echo esc_attr( $heading ); ?>}
+			.ac-maint-msg{margin:0 0 24px;font-size:1rem;line-height:1.65}
+			.ac-maint-site{font-size:.85rem;font-weight:600;color:<?php echo esc_attr( $secondary ); ?>;opacity:.7}
+		</style>
+	</head>
+	<body>
+		<main class="ac-maint-card">
+			<?php if ( $logo_url ) : ?>
+				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="ac-maint-logo">
+			<?php endif; ?>
+			<div><span class="ac-maint-badge"><?php esc_html_e( 'Maintenance Mode', 'aurora-commerce' ); ?></span></div>
+			<h1 class="ac-maint-title"><?php echo esc_html( $title ); ?></h1>
+			<p class="ac-maint-msg"><?php echo esc_html( $message ); ?></p>
+			<div class="ac-maint-site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></div>
+		</main>
+	</body>
+	</html>
+	<?php
+	exit;
+}
+add_action( 'template_redirect', 'aurora_commerce_maintenance_mode_redirect', 0 );
+
+/**
+ * Show an Admin Bar warning badge while Maintenance Mode is active.
+ *
+ * @param WP_Admin_Bar $wp_admin_bar WordPress Admin Bar instance.
+ * @return void
+ */
+function aurora_commerce_maintenance_admin_bar( $wp_admin_bar ) {
+	if ( ! (bool) aurora_commerce_get_option( 'maintenance_mode_enabled', false ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'manage_options' ) || ! is_object( $wp_admin_bar ) ) {
+		return;
+	}
+
+	$wp_admin_bar->add_node(
+		array(
+			'id'    => 'ac-maintenance-active',
+			'title' => '<span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;">' . esc_html__( 'Maintenance Mode ON', 'aurora-commerce' ) . '</span>',
+			'href'  => admin_url( 'admin.php?page=aurora-commerce-settings&tab=modules' ),
+		)
+	);
+}
+add_action( 'admin_bar_menu', 'aurora_commerce_maintenance_admin_bar', 100 );

@@ -392,4 +392,83 @@
 			}
 		}
 	});
+
+	// Aurora Live Ajax Product Search (.ac-ajax-search).
+	const searchBoxes = document.querySelectorAll('.ac-ajax-search');
+	if (searchBoxes.length && config.ajaxUrl) {
+		searchBoxes.forEach(function (box) {
+			const input = box.querySelector('.ac-ajax-search-input');
+			const resultsEl = box.querySelector('.ac-ajax-search-results');
+			const limit = parseInt(box.getAttribute('data-limit') || '6', 10) || 6;
+			if (!input || !resultsEl) {
+				return;
+			}
+
+			let timer = null;
+			let activeController = null;
+
+			function hideResults() {
+				resultsEl.setAttribute('hidden', 'hidden');
+			}
+
+			input.addEventListener('input', function () {
+				const q = input.value.trim();
+				window.clearTimeout(timer);
+				if (q.length < 2) {
+					hideResults();
+					resultsEl.innerHTML = '';
+					return;
+				}
+
+				timer = window.setTimeout(function () {
+					if (activeController && typeof activeController.abort === 'function') {
+						activeController.abort();
+					}
+					activeController = typeof AbortController === 'function' ? new AbortController() : null;
+
+					const formData = new FormData();
+					formData.append('action', 'aurora_commerce_product_search');
+					formData.append('q', q);
+					formData.append('limit', String(limit));
+
+					fetch(config.ajaxUrl, {
+						method: 'POST',
+						credentials: 'same-origin',
+						body: formData,
+						signal: activeController ? activeController.signal : undefined,
+					})
+						.then(function (res) {
+							return res.json();
+						})
+						.then(function (json) {
+							if (json && json.success && json.data && typeof json.data.html === 'string' && json.data.html) {
+								resultsEl.innerHTML = json.data.html;
+								resultsEl.removeAttribute('hidden');
+							} else {
+								hideResults();
+							}
+						})
+						.catch(function () {});
+				}, 280);
+			});
+
+			input.addEventListener('focus', function () {
+				if (resultsEl.innerHTML.trim() !== '' && input.value.trim().length >= 2) {
+					resultsEl.removeAttribute('hidden');
+				}
+			});
+
+			document.addEventListener('click', function (ev) {
+				if (!box.contains(ev.target)) {
+					hideResults();
+				}
+			});
+
+			document.addEventListener('keydown', function (ev) {
+				if (ev.key === 'Escape') {
+					hideResults();
+				}
+			});
+		});
+	}
 })();

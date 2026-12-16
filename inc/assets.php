@@ -36,6 +36,7 @@ function aurora_commerce_enqueue_assets() {
 		'aurora-commerce-navigation',
 		'auroraCommerceNav',
 		array(
+			'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 			'breakpoint'    => (int) aurora_commerce_get_option( 'header_mobile_breakpoint', 960 ),
 			'smoothScroll'  => (bool) aurora_commerce_get_option( 'smooth_scroll', true ),
 			'scrollSpeed'   => max( 200, min( 1800, absint( aurora_commerce_get_option( 'smooth_scroll_speed', 750 ) ) ) ),
@@ -69,6 +70,28 @@ function aurora_commerce_enqueue_assets() {
 				true
 			);
 		}
+
+		wp_enqueue_script(
+			'aurora-commerce-shop-ux',
+			AURORA_COMMERCE_URI . '/assets/js/shop-ux.js',
+			array(),
+			AURORA_COMMERCE_VERSION,
+			true
+		);
+
+		wp_localize_script(
+			'aurora-commerce-shop-ux',
+			'auroraCommerceShop',
+			array(
+				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+				'cartNonce' => wp_create_nonce( 'aurora_commerce_cart_nonce' ),
+				'i18n'      => array(
+					'loading' => esc_html__( 'Loading product…', 'aurora-commerce' ),
+					'error'   => esc_html__( 'Unable to load product preview.', 'aurora-commerce' ),
+					'added'   => esc_html__( 'Added to cart.', 'aurora-commerce' ),
+				),
+			)
+		);
 	}
 
 	// Load Side Cart & Floating Cart assets only when enabled on the current page.

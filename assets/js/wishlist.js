@@ -95,6 +95,9 @@
 			const isActive = !!activeSet[pid];
 			btn.classList.toggle('is-active', isActive);
 			btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+			if (btn.hasAttribute('data-tooltip')) {
+				btn.setAttribute('data-tooltip', isActive ? (i18n.savedLabel || 'Saved in Wishlist') : (i18n.saveLabel || 'Add to Wishlist'));
+			}
 
 			const labelEl = btn.querySelector('.ac-wishlist-single-label');
 			if (labelEl) {
@@ -253,6 +256,17 @@
 			return;
 		}
 
+		const wlViewBtn = target.closest('.ac-wl-view-btn[data-ac-wl-view]');
+		if (wlViewBtn) {
+			event.preventDefault();
+			const view = wlViewBtn.getAttribute('data-ac-wl-view') === 'grid' ? 'grid' : 'list';
+			try {
+				window.localStorage.setItem('ac_wl_view', view);
+			} catch (e) {}
+			applyWishlistView(view);
+			return;
+		}
+
 		const clearBtn = target.closest('.ac-wishlist-clear-btn');
 		if (clearBtn) {
 			event.preventDefault();
@@ -307,9 +321,28 @@
 		}
 	});
 
+	function applyWishlistView(view) {
+		const normalized = view === 'grid' ? 'grid' : 'list';
+		document.querySelectorAll('.ac-wishlist-items').forEach(function (wrap) {
+			wrap.classList.toggle('ac-wl-view-grid', normalized === 'grid');
+			wrap.classList.toggle('ac-wl-view-list', normalized !== 'grid');
+		});
+		document.querySelectorAll('.ac-wl-view-btn[data-ac-wl-view]').forEach(function (btn) {
+			const isActive = btn.getAttribute('data-ac-wl-view') === normalized;
+			btn.classList.toggle('is-active', isActive);
+			btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+		});
+	}
+
 	function initWishlist() {
 		const ids = saveWishlistIds(getWishlistIds());
 		updateAllUI(ids);
+
+		let savedView = 'list';
+		try {
+			savedView = window.localStorage.getItem('ac_wl_view') || 'list';
+		} catch (e) {}
+		applyWishlistView(savedView);
 
 		// Sync cached /wishlist/ page if localStorage holds different items than rendered HTML.
 		const root = document.querySelector('[data-ac-wishlist-root="1"]');
@@ -318,7 +351,9 @@
 				return parseInt(el.getAttribute('data-product-id'), 10);
 			});
 			if (JSON.stringify(renderedIds) !== JSON.stringify(ids)) {
-				renderWishlistPage(ids);
+				renderWishlistPage(ids).then(function () {
+					applyWishlistView(savedView);
+				});
 			}
 		}
 	}

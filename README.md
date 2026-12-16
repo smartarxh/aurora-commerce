@@ -2,7 +2,7 @@
 
 ![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b?logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)
-![Version](https://img.shields.io/badge/Version-2.1.6-1d4ed8)
+![Version](https://img.shields.io/badge/Version-2.1.7-1d4ed8)
 ![License](https://img.shields.io/badge/License-GPLv2%2B-16a34a)
 ![Zero Dependencies](https://img.shields.io/badge/Required%20Plugins-None-0f172a)
 

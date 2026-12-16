@@ -10,11 +10,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Conditionally enqueue only the selected Google Fonts for Headings & Body.
+ *
+ * @return void
+ */
+function aurora_commerce_enqueue_google_fonts() {
+	if ( ! function_exists( 'aurora_commerce_get_google_font_catalog' ) ) {
+		return;
+	}
+
+	$catalog = aurora_commerce_get_google_font_catalog();
+	$keys    = array(
+		(string) aurora_commerce_get_option( 'font_family_global', 'system' ),
+		(string) aurora_commerce_get_option( 'font_family_heading', 'inherit' ),
+		(string) aurora_commerce_get_option( 'font_family_body', 'inherit' ),
+	);
+
+	$families = array();
+	foreach ( $keys as $key ) {
+		if ( 'serif' === $key ) {
+			$key = 'playfair-display';
+		}
+		if ( isset( $catalog[ $key ]['google'] ) ) {
+			$families[ $key ] = $catalog[ $key ]['google'];
+		}
+	}
+
+	if ( empty( $families ) ) {
+		return;
+	}
+
+	$url = 'https://fonts.googleapis.com/css2?family=' . implode( '&family=', array_values( $families ) ) . '&display=swap';
+	wp_enqueue_style(
+		'aurora-commerce-google-fonts',
+		esc_url_raw( $url ),
+		array(),
+		AURORA_COMMERCE_VERSION
+	);
+}
+
+/**
  * Enqueue frontend stylesheets and scripts only where needed.
  *
  * @return void
  */
 function aurora_commerce_enqueue_assets() {
+	aurora_commerce_enqueue_google_fonts();
+
 	wp_enqueue_style(
 		'aurora-commerce-main',
 		AURORA_COMMERCE_URI . '/assets/css/main.css',

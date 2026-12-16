@@ -1,6 +1,20 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 2.1.6
+Current Version: 2.1.7
 Release Date: 2026-12-17
+
+====================================================================
+Version 2.1.7 — 4 Universal Page Kits, Separate Heading/Body Fonts & Button Colors
+====================================================================
+New Starter Kits (templates/starter-kits/):
+- Added 4 Universal, brand-adaptable Elementor Free page templates with clean Lorem Ipsum copy, icon boxes, cards, and responsive containers (100% controlled globally via Theme Settings -> Colors & Typography):
+  * Universal — About Us (universal-about.json)
+  * Universal — Services (universal-services.json)
+  * Universal — Our Work (universal-our-work.json)
+  * Universal — Contact Us (universal-contact.json)
+Typography & Global Button Upgrades (inc/helpers.php, inc/theme-settings.php, inc/dynamic-css.php, inc/assets.php, assets/css/main.css):
+- Expanded Heading & Body Font selectors in Colors & Typography with 14 curated Google Fonts: Cormorant Garamond, Inter, Poppins, Plus Jakarta Sans, Montserrat, DM Sans, Outfit, Manrope, Open Sans, Roboto, Lato, Playfair Display, Lora, and Merriweather (loaded dynamically on demand — zero external requests when unused).
+- Added Global Button Color controls in Colors & Typography: Button Background, Button Text, Button Hover Background, and Button Hover Text (--ac-btn-bg, --ac-btn-text, --ac-btn-hover-bg, --ac-btn-hover-text).
+- Added .ac-uni-* Universal Template utility CSS classes so all 4 Universal pages update typography, colors, icon boxes, cards, and buttons automatically from Theme Settings.
 
 ====================================================================
 Version 2.1.6 — Global WordPress Admin Update Banner & GitHub Branch Sync

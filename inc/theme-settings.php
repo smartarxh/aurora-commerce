@@ -80,13 +80,16 @@ function aurora_commerce_get_settings_schema() {
 	}
 
 	$font_choices = array(
-		'system'  => esc_html__( 'System UI (Fastest)', 'aurora-commerce' ),
-		'inter'   => esc_html__( 'Inter / Sans', 'aurora-commerce' ),
-		'georgia' => esc_html__( 'Georgia / Classic Serif', 'aurora-commerce' ),
-		'serif'   => esc_html__( 'Editorial Serif', 'aurora-commerce' ),
-		'mono'    => esc_html__( 'Monospace', 'aurora-commerce' ),
-		'custom'  => esc_html__( 'Custom Uploaded Font (WOFF2)', 'aurora-commerce' ),
+		'system' => esc_html__( 'System UI (Fastest)', 'aurora-commerce' ),
 	);
+	if ( function_exists( 'aurora_commerce_get_google_font_catalog' ) ) {
+		foreach ( aurora_commerce_get_google_font_catalog() as $f_key => $f_meta ) {
+			$font_choices[ $f_key ] = $f_meta['label'];
+		}
+	}
+	$font_choices['georgia'] = esc_html__( 'Georgia (Classic Web Safe Serif)', 'aurora-commerce' );
+	$font_choices['mono']    = esc_html__( 'Monospace', 'aurora-commerce' );
+	$font_choices['custom']  = esc_html__( 'Custom Uploaded Font (WOFF2)', 'aurora-commerce' );
 
 	$pages              = function_exists( 'get_pages' ) ? get_pages( array( 'post_status' => 'publish' ) ) : array();
 	$page_choices       = array( 0 => esc_html__( '— Theme Default 404 —', 'aurora-commerce' ) );
@@ -156,10 +159,14 @@ function aurora_commerce_get_settings_schema() {
 				'color_body_text'     => array( 'label' => __( 'Body Text Color', 'aurora-commerce' ), 'type' => 'color' ),
 				'color_heading'       => array( 'label' => __( 'Heading Color', 'aurora-commerce' ), 'type' => 'color' ),
 				'color_background'    => array( 'label' => __( 'Background Color', 'aurora-commerce' ), 'type' => 'color' ),
-				'color_link'          => array( 'label' => __( 'Link Color', 'aurora-commerce' ), 'type' => 'color' ),
-				'font_family_global'  => array( 'label' => __( 'Global Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => $font_choices ),
-				'font_family_heading' => array( 'label' => __( 'Heading Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => array_merge( array( 'inherit' => __( 'Inherit Global', 'aurora-commerce' ) ), $font_choices ) ),
-				'font_family_body'    => array( 'label' => __( 'Body Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => array_merge( array( 'inherit' => __( 'Inherit Global', 'aurora-commerce' ) ), $font_choices ) ),
+				'color_link'           => array( 'label' => __( 'Link Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'color_btn_bg'         => array( 'label' => __( 'Button Background Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'color_btn_text'       => array( 'label' => __( 'Button Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'color_btn_hover_bg'   => array( 'label' => __( 'Button Hover Background Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'color_btn_hover_text' => array( 'label' => __( 'Button Hover Text Color', 'aurora-commerce' ), 'type' => 'color' ),
+				'font_family_global'   => array( 'label' => __( 'Global Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => $font_choices ),
+				'font_family_heading'  => array( 'label' => __( 'Heading Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => array_merge( array( 'inherit' => __( 'Inherit Global', 'aurora-commerce' ) ), $font_choices ), 'desc' => __( 'Applied to H1–H6 headings and Universal Templates.', 'aurora-commerce' ) ),
+				'font_family_body'     => array( 'label' => __( 'Body Font Family', 'aurora-commerce' ), 'type' => 'select', 'options' => array_merge( array( 'inherit' => __( 'Inherit Global', 'aurora-commerce' ) ), $font_choices ), 'desc' => __( 'Applied to body paragraphs and general text.', 'aurora-commerce' ) ),
 				'font_size_body'      => array( 'label' => __( 'Body Font Size (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 12, 'max' => 24 ),
 				'line_height_body'    => array( 'label' => __( 'Body Line Height', 'aurora-commerce' ), 'type' => 'number', 'step' => '0.05', 'min' => 1.1, 'max' => 2.2 ),
 				'font_size_h1'        => array( 'label' => __( 'H1 Font Size (px)', 'aurora-commerce' ), 'type' => 'number', 'min' => 24, 'max' => 72 ),

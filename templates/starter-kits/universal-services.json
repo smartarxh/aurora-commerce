@@ -1,0 +1,692 @@
+{
+  "title": "Universal — Services",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "templates/template-full-width.php"
+  },
+  "content": [
+    {
+      "id": "usrv0001",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "16", "row": "16", "unit": "px" },
+        "padding": { "unit": "px", "top": "88", "right": "24", "bottom": "80", "left": "24", "isLinked": false },
+        "css_classes": "ac-uni-hero"
+      },
+      "elements": [
+        {
+          "id": "usrv0002",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "OUR SERVICES",
+            "header_size": "p",
+            "align": "center",
+            "_css_classes": "ac-uni-kicker"
+          }
+        },
+        {
+          "id": "usrv0003",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Tailored Solutions Built for Modern Growth",
+            "header_size": "h1",
+            "align": "center",
+            "typography_typography": "custom",
+            "typography_font_size": { "unit": "px", "size": 46 },
+            "typography_font_size_tablet": { "unit": "px", "size": 36 },
+            "typography_font_size_mobile": { "unit": "px", "size": 30 },
+            "typography_font_weight": "700",
+            "typography_line_height": { "unit": "em", "size": 1.15 },
+            "_css_classes": "ac-uni-heading"
+          }
+        },
+        {
+          "id": "usrv0004",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "align": "center",
+            "editor": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, pulvinar facilisis justo mollis, auctor consequat urna. Morbi a bibendum metus.</p>",
+            "_css_classes": "ac-uni-body"
+          }
+        },
+        {
+          "id": "usrv0005",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_justify_content": "center",
+            "flex_wrap": "wrap",
+            "flex_gap": { "column": "14", "row": "12", "unit": "px" },
+            "padding": { "unit": "px", "top": "10", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+          },
+          "elements": [
+            {
+              "id": "usrv0006",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Request a Quote",
+                "link": { "url": "/contact/" },
+                "button_type": "default",
+                "text_padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false },
+                "_css_classes": "ac-uni-btn"
+              }
+            },
+            {
+              "id": "usrv0007",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Explore Our Work",
+                "link": { "url": "/our-work/" },
+                "button_type": "default",
+                "text_padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false },
+                "_css_classes": "ac-uni-btn-outline"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usrv0008",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_gap": { "column": "24", "row": "24", "unit": "px" },
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "usrv0009",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0010",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-compass", "library": "fa-solid" },
+                "title_text": "Strategy & Consulting",
+                "description_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0011",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0012",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-palette", "library": "fa-solid" },
+                "title_text": "Brand & Visual Design",
+                "description_text": "Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0013",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0014",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-laptop-code", "library": "fa-solid" },
+                "title_text": "Web Development",
+                "description_text": "Maecenas sed diam eget risus varius blandit sit amet non magna. Donec id elit non mi porta gravida.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0015",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0016",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-chart-line", "library": "fa-solid" },
+                "title_text": "Growth & Analytics",
+                "description_text": "Curabitur blandit tempus porttitor. Vestibulum id ligula porta felis euismod semper in scelerisque.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0017",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0018",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-shopping-bag", "library": "fa-solid" },
+                "title_text": "Commerce Optimization",
+                "description_text": "Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0019",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 31 },
+            "width_tablet": { "unit": "%", "size": 48 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "padding": { "unit": "px", "top": "32", "right": "26", "bottom": "32", "left": "26", "isLinked": false },
+            "css_classes": "ac-uni-card"
+          },
+          "elements": [
+            {
+              "id": "usrv0020",
+              "elType": "widget",
+              "widgetType": "icon-box",
+              "settings": {
+                "selected_icon": { "value": "fas fa-life-ring", "library": "fa-solid" },
+                "title_text": "Ongoing Support",
+                "description_text": "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Integer posuere erat a ante.",
+                "icon_size": { "unit": "px", "size": 26 },
+                "position": "top",
+                "_css_classes": "ac-uni-icon-box"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usrv0021",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "row",
+        "flex_wrap": "wrap",
+        "flex_align_items": "center",
+        "flex_gap": { "column": "48", "row": "32", "unit": "px" },
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false },
+        "css_classes": "ac-uni-surface"
+      },
+      "elements": [
+        {
+          "id": "usrv0022",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 48 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 },
+            "flex_gap": { "column": "14", "row": "14", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "usrv0023",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "FEATURED PACKAGE",
+                "header_size": "p",
+                "_css_classes": "ac-uni-kicker"
+              }
+            },
+            {
+              "id": "usrv0024",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "End-to-End Execution With Clear Milestones",
+                "header_size": "h2",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 36 },
+                "typography_font_size_mobile": { "unit": "px", "size": 28 },
+                "typography_font_weight": "700",
+                "_css_classes": "ac-uni-heading"
+              }
+            },
+            {
+              "id": "usrv0025",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla non metus auctor fringilla.</p>",
+                "_css_classes": "ac-uni-body"
+              }
+            },
+            {
+              "id": "usrv0026",
+              "elType": "widget",
+              "widgetType": "icon-list",
+              "settings": {
+                "icon_list": [
+                  { "text": "Dedicated project discovery & planning", "selected_icon": { "value": "fas fa-check", "library": "fa-solid" }, "_id": "usrv_l1" },
+                  { "text": "Responsive multi-device implementation", "selected_icon": { "value": "fas fa-check", "library": "fa-solid" }, "_id": "usrv_l2" },
+                  { "text": "Transparent weekly progress reporting", "selected_icon": { "value": "fas fa-check", "library": "fa-solid" }, "_id": "usrv_l3" }
+                ],
+                "space_between": { "unit": "px", "size": 10 },
+                "_css_classes": "ac-uni-icon-list"
+              }
+            },
+            {
+              "id": "usrv0027",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Schedule a Consultation",
+                "link": { "url": "/contact/" },
+                "button_type": "default",
+                "text_padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false },
+                "_css_classes": "ac-uni-btn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0028",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "width": { "unit": "%", "size": 46 },
+            "width_tablet": { "unit": "%", "size": 100 },
+            "width_mobile": { "unit": "%", "size": 100 }
+          },
+          "elements": [
+            {
+              "id": "usrv0029",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+                  "id": ""
+                },
+                "image_border_radius": { "unit": "px", "top": "16", "right": "16", "bottom": "16", "left": "16", "isLinked": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usrv0030",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_gap": { "column": "36", "row": "36", "unit": "px" },
+        "padding": { "unit": "px", "top": "84", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "usrv0031",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_align_items": "center",
+            "flex_gap": { "column": "12", "row": "12", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "usrv0032",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "HOW WE WORK",
+                "header_size": "p",
+                "align": "center",
+                "_css_classes": "ac-uni-kicker"
+              }
+            },
+            {
+              "id": "usrv0033",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Our Simple 4-Step Delivery Process",
+                "header_size": "h2",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 36 },
+                "typography_font_size_mobile": { "unit": "px", "size": 28 },
+                "typography_font_weight": "700",
+                "_css_classes": "ac-uni-heading"
+              }
+            }
+          ]
+        },
+        {
+          "id": "usrv0034",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "flex_gap": { "column": "20", "row": "20", "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "usrv0035",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 23 },
+                "width_tablet": { "unit": "%", "size": 48 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "padding": { "unit": "px", "top": "26", "right": "22", "bottom": "26", "left": "22", "isLinked": false },
+                "css_classes": "ac-uni-card"
+              },
+              "elements": [
+                {
+                  "id": "usrv0036",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "01", "header_size": "p", "_css_classes": "ac-uni-stat-num" }
+                },
+                {
+                  "id": "usrv0037",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "Discovery", "header_size": "h4", "_css_classes": "ac-uni-heading" }
+                },
+                {
+                  "id": "usrv0038",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>", "_css_classes": "ac-uni-body" }
+                }
+              ]
+            },
+            {
+              "id": "usrv0039",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 23 },
+                "width_tablet": { "unit": "%", "size": 48 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "padding": { "unit": "px", "top": "26", "right": "22", "bottom": "26", "left": "22", "isLinked": false },
+                "css_classes": "ac-uni-card"
+              },
+              "elements": [
+                {
+                  "id": "usrv0040",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "02", "header_size": "p", "_css_classes": "ac-uni-stat-num" }
+                },
+                {
+                  "id": "usrv0041",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "Design & Plan", "header_size": "h4", "_css_classes": "ac-uni-heading" }
+                },
+                {
+                  "id": "usrv0042",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>", "_css_classes": "ac-uni-body" }
+                }
+              ]
+            },
+            {
+              "id": "usrv0043",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 23 },
+                "width_tablet": { "unit": "%", "size": 48 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "padding": { "unit": "px", "top": "26", "right": "22", "bottom": "26", "left": "22", "isLinked": false },
+                "css_classes": "ac-uni-card"
+              },
+              "elements": [
+                {
+                  "id": "usrv0044",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "03", "header_size": "p", "_css_classes": "ac-uni-stat-num" }
+                },
+                {
+                  "id": "usrv0045",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "Build & Test", "header_size": "h4", "_css_classes": "ac-uni-heading" }
+                },
+                {
+                  "id": "usrv0046",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Duis aute irure dolor in reprehenderit in voluptate velit.</p>", "_css_classes": "ac-uni-body" }
+                }
+              ]
+            },
+            {
+              "id": "usrv0047",
+              "elType": "container",
+              "settings": {
+                "content_width": "full",
+                "width": { "unit": "%", "size": 23 },
+                "width_tablet": { "unit": "%", "size": 48 },
+                "width_mobile": { "unit": "%", "size": 100 },
+                "padding": { "unit": "px", "top": "26", "right": "22", "bottom": "26", "left": "22", "isLinked": false },
+                "css_classes": "ac-uni-card"
+              },
+              "elements": [
+                {
+                  "id": "usrv0048",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "04", "header_size": "p", "_css_classes": "ac-uni-stat-num" }
+                },
+                {
+                  "id": "usrv0049",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": { "title": "Launch & Grow", "header_size": "h4", "_css_classes": "ac-uni-heading" }
+                },
+                {
+                  "id": "usrv0050",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": { "editor": "<p>Excepteur sint occaecat cupidatat non proident sunt in culpa.</p>", "_css_classes": "ac-uni-body" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usrv0051",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "flex_gap": { "column": "24", "row": "24", "unit": "px" },
+        "padding": { "unit": "px", "top": "72", "right": "24", "bottom": "72", "left": "24", "isLinked": false },
+        "css_classes": "ac-uni-surface"
+      },
+      "elements": [
+        {
+          "id": "usrv0052",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Frequently Asked Questions",
+            "header_size": "h2",
+            "align": "center",
+            "typography_typography": "custom",
+            "typography_font_size": { "unit": "px", "size": 34 },
+            "typography_font_weight": "700",
+            "_css_classes": "ac-uni-heading"
+          }
+        },
+        {
+          "id": "usrv0053",
+          "elType": "widget",
+          "widgetType": "accordion",
+          "settings": {
+            "tabs": [
+              {
+                "_id": "usrv_f1",
+                "tab_title": "How long does a typical project take?",
+                "tab_content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+              },
+              {
+                "_id": "usrv_f2",
+                "tab_title": "Can we customize services based on our goals?",
+                "tab_content": "<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"
+              },
+              {
+                "_id": "usrv_f3",
+                "tab_title": "What support do you provide after launch?",
+                "tab_content": "<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>"
+              },
+              {
+                "_id": "usrv_f4",
+                "tab_title": "How do we get started with a proposal?",
+                "tab_content": "<p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "usrv0054",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "padding": { "unit": "px", "top": "40", "right": "24", "bottom": "84", "left": "24", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "usrv0055",
+          "elType": "container",
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "column",
+            "flex_align_items": "center",
+            "flex_gap": { "column": "16", "row": "16", "unit": "px" },
+            "padding": { "unit": "px", "top": "64", "right": "32", "bottom": "64", "left": "32", "isLinked": false },
+            "css_classes": "ac-uni-cta-banner"
+          },
+          "elements": [
+            {
+              "id": "usrv0056",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Start Your Next Project With Confidence",
+                "header_size": "h2",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 36 },
+                "typography_font_size_mobile": { "unit": "px", "size": 28 },
+                "typography_font_weight": "700",
+                "_css_classes": "ac-uni-heading"
+              }
+            },
+            {
+              "id": "usrv0057",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "align": "center",
+            "editor": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reach out to discuss your timeline and goals.</p>",
+                "_css_classes": "ac-uni-body"
+              }
+            },
+            {
+              "id": "usrv0058",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Book a Discovery Call",
+                "link": { "url": "/contact/" },
+                "button_type": "default",
+                "text_padding": { "unit": "px", "top": "15", "right": "32", "bottom": "15", "left": "32", "isLinked": false },
+                "_css_classes": "ac-uni-btn"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,10 @@
 	--ac-color-heading: #0f172a;
 	--ac-color-bg: #ffffff;
 	--ac-color-link: #1d4ed8;
+	--ac-btn-bg: #1d4ed8;
+	--ac-btn-text: #ffffff;
+	--ac-btn-hover-bg: #0f172a;
+	--ac-btn-hover-text: #ffffff;
 	--ac-color-border: #e2e8f0;
 	--ac-color-surface: #f8fafc;
 
@@ -153,14 +157,14 @@ input[type="button"] {
 
 .ac-btn-primary,
 input[type="submit"] {
-	background-color: var(--ac-color-primary);
-	color: #ffffff;
+	background-color: var(--ac-btn-bg, var(--ac-color-primary));
+	color: var(--ac-btn-text, #ffffff);
 }
 
 .ac-btn-style-outline .ac-btn-primary {
 	background-color: transparent;
-	border-color: var(--ac-color-primary);
-	color: var(--ac-color-primary);
+	border-color: var(--ac-btn-bg, var(--ac-color-primary));
+	color: var(--ac-btn-bg, var(--ac-color-primary));
 }
 
 .ac-btn-style-pill .ac-btn,
@@ -171,7 +175,9 @@ input[type="submit"] {
 
 .ac-btn-primary:hover,
 input[type="submit"]:hover {
-	opacity: 0.92;
+	background-color: var(--ac-btn-hover-bg, var(--ac-color-secondary));
+	color: var(--ac-btn-hover-text, #ffffff);
+	opacity: 1;
 }
 
 /* Header */
@@ -1504,4 +1510,167 @@ body.ac-nav-drawer-open {
 	text-align: center;
 	font-size: 0.9rem;
 	color: var(--ac-color-body, #334155);
+}
+
+/* =========================================================================
+ * Universal Starter Templates Utility Classes (100% Theme Settings Controlled)
+ * ========================================================================= */
+.ac-uni-hero {
+	background-color: color-mix(in srgb, var(--ac-color-primary, #1d4ed8) 5%, var(--ac-color-bg, #ffffff));
+}
+
+.ac-uni-surface {
+	background-color: var(--ac-color-surface, #f8fafc);
+}
+
+.ac-uni-cta-banner {
+	background-color: var(--ac-color-secondary, #0f172a);
+	color: #ffffff;
+	border-radius: calc(var(--ac-radius, 8px) + 6px);
+}
+
+.ac-uni-kicker .elementor-heading-title {
+	display: inline-block;
+	padding: 5px 14px;
+	border-radius: 999px;
+	background-color: color-mix(in srgb, var(--ac-color-primary, #1d4ed8) 12%, transparent);
+	color: var(--ac-color-primary, #1d4ed8) !important;
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.ac-uni-heading .elementor-heading-title {
+	font-family: var(--ac-font-heading, var(--ac-font-global)) !important;
+	color: var(--ac-color-heading, #0f172a) !important;
+}
+
+.ac-uni-cta-banner .ac-uni-heading .elementor-heading-title {
+	color: #ffffff !important;
+}
+
+.ac-uni-cta-banner .ac-uni-kicker .elementor-heading-title {
+	background-color: rgba(255, 255, 255, 0.14);
+	color: #ffffff !important;
+}
+
+.ac-uni-body,
+.ac-uni-body p {
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	color: var(--ac-color-body, #334155) !important;
+}
+
+.ac-uni-cta-banner .ac-uni-body,
+.ac-uni-cta-banner .ac-uni-body p {
+	color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ac-uni-card {
+	background-color: var(--ac-color-bg, #ffffff);
+	border: 1px solid var(--ac-color-border, #e2e8f0);
+	border-radius: calc(var(--ac-radius, 8px) + 4px);
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ac-uni-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+	border-color: color-mix(in srgb, var(--ac-color-primary, #1d4ed8) 38%, var(--ac-color-border, #e2e8f0));
+}
+
+.ac-uni-icon-box .elementor-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 15px;
+	border-radius: calc(var(--ac-radius, 8px) + 4px);
+	background-color: color-mix(in srgb, var(--ac-color-primary, #1d4ed8) 12%, transparent);
+	color: var(--ac-color-primary, #1d4ed8) !important;
+	fill: var(--ac-color-primary, #1d4ed8) !important;
+}
+
+.ac-uni-icon-box .elementor-icon svg {
+	fill: var(--ac-color-primary, #1d4ed8) !important;
+}
+
+.ac-uni-icon-box .elementor-icon-box-title {
+	font-family: var(--ac-font-heading, var(--ac-font-global)) !important;
+	color: var(--ac-color-heading, #0f172a) !important;
+}
+
+.ac-uni-icon-box .elementor-icon-box-description {
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	color: var(--ac-color-body, #334155) !important;
+	line-height: var(--ac-line-height-body, 1.6);
+}
+
+.ac-uni-stat-num .elementor-heading-title {
+	font-family: var(--ac-font-heading, var(--ac-font-global)) !important;
+	color: var(--ac-color-primary, #1d4ed8) !important;
+}
+
+.ac-uni-btn .elementor-button {
+	background-color: var(--ac-btn-bg, var(--ac-color-primary, #1d4ed8)) !important;
+	color: var(--ac-btn-text, #ffffff) !important;
+	border-radius: var(--ac-radius, 8px) !important;
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	font-weight: 600;
+	border: 1.5px solid var(--ac-btn-bg, var(--ac-color-primary, #1d4ed8)) !important;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ac-uni-btn .elementor-button:hover {
+	background-color: var(--ac-btn-hover-bg, var(--ac-color-secondary, #0f172a)) !important;
+	border-color: var(--ac-btn-hover-bg, var(--ac-color-secondary, #0f172a)) !important;
+	color: var(--ac-btn-hover-text, #ffffff) !important;
+	transform: translateY(-1px);
+}
+
+.ac-uni-btn-outline .elementor-button {
+	background-color: transparent !important;
+	color: var(--ac-btn-bg, var(--ac-color-primary, #1d4ed8)) !important;
+	border: 1.5px solid var(--ac-btn-bg, var(--ac-color-primary, #1d4ed8)) !important;
+	border-radius: var(--ac-radius, 8px) !important;
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	font-weight: 600;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ac-uni-btn-outline .elementor-button:hover {
+	background-color: var(--ac-btn-bg, var(--ac-color-primary, #1d4ed8)) !important;
+	color: var(--ac-btn-text, #ffffff) !important;
+}
+
+.ac-uni-cta-banner .ac-uni-btn-outline .elementor-button {
+	color: #ffffff !important;
+	border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.ac-uni-cta-banner .ac-uni-btn-outline .elementor-button:hover {
+	background-color: #ffffff !important;
+	color: var(--ac-color-secondary, #0f172a) !important;
+	border-color: #ffffff !important;
+}
+
+.ac-uni-portfolio-card img {
+	border-radius: var(--ac-radius, 8px);
+	transition: transform 0.35s ease;
+}
+
+.ac-uni-portfolio-card:hover img {
+	transform: scale(1.03);
+}
+
+.ac-uni-icon-list .elementor-icon-list-icon i,
+.ac-uni-icon-list .elementor-icon-list-icon svg {
+	color: var(--ac-color-primary, #1d4ed8) !important;
+	fill: var(--ac-color-primary, #1d4ed8) !important;
+}
+
+.ac-uni-icon-list .elementor-icon-list-text {
+	font-family: var(--ac-font-body, var(--ac-font-global)) !important;
+	color: var(--ac-color-body, #334155) !important;
 }

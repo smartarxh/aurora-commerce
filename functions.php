@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AURORA_COMMERCE_VERSION', '2.1.6' );
+define( 'AURORA_COMMERCE_VERSION', '2.1.7' );
 define( 'AURORA_COMMERCE_DIR', get_template_directory() );
 define( 'AURORA_COMMERCE_URI', get_template_directory_uri() );
 

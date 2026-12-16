@@ -63,6 +63,10 @@ function aurora_commerce_get_default_settings() {
 		'color_heading'             => '#0f172a',
 		'color_background'          => '#ffffff',
 		'color_link'                => '#1d4ed8',
+		'color_btn_bg'              => '#1d4ed8',
+		'color_btn_text'            => '#ffffff',
+		'color_btn_hover_bg'        => '#0f172a',
+		'color_btn_hover_text'      => '#ffffff',
 		'font_family_global'        => 'system',
 		'font_family_heading'       => 'inherit',
 		'font_family_body'          => 'inherit',
@@ -383,18 +387,105 @@ function aurora_commerce_is_transparent_header() {
 }
 
 /**
+ * Catalog of popular Google Fonts supported directly in Colors & Typography.
+ *
+ * @return array<string, array<string, string>>
+ */
+function aurora_commerce_get_google_font_catalog() {
+	return array(
+		'inter' => array(
+			'label'  => __( 'Inter (Clean Modern Sans)', 'aurora-commerce' ),
+			'stack'  => '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Inter:wght@400;500;600;700;800',
+		),
+		'cormorant-garamond' => array(
+			'label'  => __( 'Cormorant Garamond (Luxury Serif)', 'aurora-commerce' ),
+			'stack'  => '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+			'google' => 'Cormorant+Garamond:wght@400;500;600;700',
+		),
+		'poppins' => array(
+			'label'  => __( 'Poppins (Geometric Sans)', 'aurora-commerce' ),
+			'stack'  => '"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Poppins:wght@400;500;600;700',
+		),
+		'plus-jakarta-sans' => array(
+			'label'  => __( 'Plus Jakarta Sans (Agency Sans)', 'aurora-commerce' ),
+			'stack'  => '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Plus+Jakarta+Sans:wght@400;500;600;700;800',
+		),
+		'montserrat' => array(
+			'label'  => __( 'Montserrat (Modern Bold Sans)', 'aurora-commerce' ),
+			'stack'  => '"Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Montserrat:wght@400;500;600;700;800',
+		),
+		'dm-sans' => array(
+			'label'  => __( 'DM Sans (Minimal Sans)', 'aurora-commerce' ),
+			'stack'  => '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'DM+Sans:wght@400;500;700',
+		),
+		'outfit' => array(
+			'label'  => __( 'Outfit (Modern Tech Sans)', 'aurora-commerce' ),
+			'stack'  => '"Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Outfit:wght@400;500;600;700',
+		),
+		'manrope' => array(
+			'label'  => __( 'Manrope (Startup Sans)', 'aurora-commerce' ),
+			'stack'  => '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Manrope:wght@400;500;600;700;800',
+		),
+		'open-sans' => array(
+			'label'  => __( 'Open Sans (Classic Sans)', 'aurora-commerce' ),
+			'stack'  => '"Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Open+Sans:wght@400;500;600;700',
+		),
+		'roboto' => array(
+			'label'  => __( 'Roboto (Standard Sans)', 'aurora-commerce' ),
+			'stack'  => '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Roboto:wght@400;500;700',
+		),
+		'lato' => array(
+			'label'  => __( 'Lato (Corporate Sans)', 'aurora-commerce' ),
+			'stack'  => '"Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+			'google' => 'Lato:wght@400;700',
+		),
+		'playfair-display' => array(
+			'label'  => __( 'Playfair Display (Editorial Serif)', 'aurora-commerce' ),
+			'stack'  => '"Playfair Display", Georgia, "Times New Roman", serif',
+			'google' => 'Playfair+Display:wght@400;500;600;700',
+		),
+		'lora' => array(
+			'label'  => __( 'Lora (Elegant Serif)', 'aurora-commerce' ),
+			'stack'  => '"Lora", Georgia, "Times New Roman", serif',
+			'google' => 'Lora:wght@400;500;600;700',
+		),
+		'merriweather' => array(
+			'label'  => __( 'Merriweather (Book Serif)', 'aurora-commerce' ),
+			'stack'  => '"Merriweather", Georgia, "Times New Roman", serif',
+			'google' => 'Merriweather:wght@400;700',
+		),
+	);
+}
+
+/**
  * Map font key to CSS font-family stack.
  *
  * @param string $font_key Font setting key.
  * @return string
  */
 function aurora_commerce_get_font_stack( $font_key ) {
+	if ( 'serif' === $font_key ) {
+		$font_key = 'playfair-display';
+	}
+
+	$catalog = aurora_commerce_get_google_font_catalog();
+	if ( isset( $catalog[ $font_key ]['stack'] ) ) {
+		return $catalog[ $font_key ]['stack'];
+	}
+
 	$stacks = array(
 		'inherit'  => 'inherit',
 		'system'   => '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif',
-		'inter'    => '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
 		'georgia'  => 'Georgia, Cambria, "Times New Roman", Times, serif',
-		'serif'    => '"Playfair Display", Georgia, "Times New Roman", serif',
 		'mono'     => 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
 	);
 

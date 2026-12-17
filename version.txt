@@ -1,6 +1,16 @@
 Aurora Commerce - Version History & Feature List
-Current Version: 2.1.7
+Current Version: 2.1.8
 Release Date: 2026-12-17
+
+====================================================================
+Version 2.1.8 — Update Banner Auto-Clear Fix & Support Developer Banner
+====================================================================
+Fixes (inc/github-updater.php):
+- Fixed stale GitHub Update Banner bug after updating Aurora Commerce from Appearance -> Themes, Dashboard -> Updates, or the Admin Banner:
+  * Added aurora_commerce_get_installed_version() reading live disk style.css headers (immune to PHP OPcache holding an old functions.php constant).
+  * Added upgrader_process_complete hook (aurora_commerce_on_theme_upgraded) to invalidate OPcache, purge GitHub/WP update transients, record the upgraded version, and display a clean one-time "Updated successfully!" confirmation instead of the old update notice.
+New Feature (inc/modules.php, inc/theme-settings.php, assets/images/support-usdt-qr.png):
+- Added friendly periodic/random "Support Developer — Buy Me a Coffee" admin notice with 7-day "Maybe Later" snooze, permanent "Dismiss", and an expandable Binance USDT (Tron TRC20) QR + 1-click Copy Address panel (also accessible anytime under Theme Settings -> Performance / Advanced).
 
 ====================================================================
 Version 2.1.7 — 4 Universal Page Kits, Separate Heading/Body Fonts & Button Colors

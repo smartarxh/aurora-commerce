@@ -3,8 +3,8 @@
  * GitHub Release & Branch Auto-Updater + Global Admin Update Banner for Aurora Commerce.
  *
  * Automatically checks GitHub Releases and main branch style.css for newer versions,
- * integrates directly with WordPress native 1-click Theme Updates, and displays a
- * clear admin banner across all WordPress dashboard screens when an update is ready.
+ * integrates directly with WordPress native 1-click Theme Updates, displays a banner
+ * when an update is available, and clears all update notices immediately after upgrading.
  *
  * @package Aurora_Commerce
  */
@@ -24,6 +24,34 @@ function aurora_commerce_parse_style_css_version( $css_text ) {
 		return sanitize_text_field( trim( $matches[1] ) );
 	}
 	return '';
+}
+
+/**
+ * Return the live installed version by reading style.css on disk (immune to PHP OPcache).
+ *
+ * @return string
+ */
+function aurora_commerce_get_installed_version() {
+	$const_ver = defined( 'AURORA_COMMERCE_VERSION' ) ? (string) AURORA_COMMERCE_VERSION : '0.0.0';
+	$style_css = AURORA_COMMERCE_DIR . '/style.css';
+	$disk_ver  = '';
+
+	if ( file_exists( $style_css ) ) {
+		if ( function_exists( 'get_file_data' ) ) {
+			$headers  = get_file_data( $style_css, array( 'Version' => 'Version' ) );
+			$disk_ver = ! empty( $headers['Version'] ) ? sanitize_text_field( trim( (string) $headers['Version'] ) ) : '';
+		}
+		if ( '' === $disk_ver ) {
+			$raw      = @file_get_contents( $style_css, false, null, 0, 2048 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$disk_ver = aurora_commerce_parse_style_css_version( (string) $raw );
+		}
+	}
+
+	if ( $disk_ver && version_compare( $disk_ver, $const_ver, '>' ) ) {
+		return $disk_ver;
+	}
+
+	return $disk_ver ? $disk_ver : $const_ver;
 }
 
 /**
@@ -92,9 +120,10 @@ function aurora_commerce_get_github_release_info( $force = false ) {
 		return null;
 	}
 
-	$headers = array(
+	$installed = aurora_commerce_get_installed_version();
+	$headers   = array(
 		'Accept'     => 'application/vnd.github+json',
-		'User-Agent' => 'Aurora-Commerce-WordPress-Theme/' . AURORA_COMMERCE_VERSION,
+		'User-Agent' => 'Aurora-Commerce-WordPress-Theme/' . $installed,
 	);
 
 	$best = null;
@@ -152,7 +181,7 @@ function aurora_commerce_get_github_release_info( $force = false ) {
 			array(
 				'timeout' => 5,
 				'headers' => array(
-					'User-Agent' => 'Aurora-Commerce-WordPress-Theme/' . AURORA_COMMERCE_VERSION,
+					'User-Agent' => 'Aurora-Commerce-WordPress-Theme/' . $installed,
 				),
 			)
 		);
@@ -191,14 +220,20 @@ function aurora_commerce_has_github_update() {
 	if ( ! is_array( $release ) || empty( $release['version'] ) || empty( $release['package'] ) ) {
 		return null;
 	}
-	if ( version_compare( $release['version'], AURORA_COMMERCE_VERSION, '>' ) ) {
-		return $release;
+
+	$installed     = aurora_commerce_get_installed_version();
+	$last_upgraded = function_exists( 'get_option' ) ? (string) get_option( 'aurora_commerce_last_upgraded_gh_ver', '' ) : '';
+	$effective_ver = ( $last_upgraded && version_compare( $last_upgraded, $installed, '>' ) ) ? $last_upgraded : $installed;
+
+	if ( version_compare( $release['version'], $effective_ver, '<=' ) ) {
+		return null;
 	}
-	return null;
+
+	return $release;
 }
 
 /**
- * Inject GitHub update info into WordPress update_themes transient.
+ * Inject GitHub update info into WordPress update_themes transient (or remove stale entry when updated).
  *
  * @param object|false $transient WordPress theme update transient.
  * @return object|false
@@ -208,12 +243,16 @@ function aurora_commerce_check_github_updates( $transient ) {
 		return $transient;
 	}
 
-	$release = aurora_commerce_has_github_update();
+	$theme_slug = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
+	$release    = aurora_commerce_has_github_update();
+
 	if ( ! is_array( $release ) ) {
+		if ( isset( $transient->response ) && is_array( $transient->response ) ) {
+			unset( $transient->response[ $theme_slug ], $transient->response['aurora-commerce'] );
+		}
 		return $transient;
 	}
 
-	$theme_slug = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
 	if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
 		$transient->response = array();
 	}
@@ -281,6 +320,64 @@ function aurora_commerce_github_fix_folder_name( $source, $remote_source, $upgra
 add_filter( 'upgrader_source_selection', 'aurora_commerce_github_fix_folder_name', 10, 4 );
 
 /**
+ * Clear stale GitHub update banner immediately after Aurora Commerce is upgraded from any WordPress screen.
+ *
+ * @param WP_Upgrader          $upgrader Upgrader instance.
+ * @param array<string, mixed> $options  Upgrade options.
+ * @return void
+ */
+function aurora_commerce_on_theme_upgraded( $upgrader, $options ) {
+	if ( ! is_array( $options ) || empty( $options['type'] ) || 'theme' !== $options['type'] ) {
+		return;
+	}
+	if ( empty( $options['action'] ) || ! in_array( $options['action'], array( 'update', 'install' ), true ) ) {
+		return;
+	}
+
+	$theme_slug = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
+	$matched    = false;
+
+	if ( ! empty( $options['themes'] ) && is_array( $options['themes'] ) ) {
+		$matched = in_array( $theme_slug, $options['themes'], true ) || in_array( 'aurora-commerce', $options['themes'], true );
+	} elseif ( ! empty( $options['theme'] ) ) {
+		$matched = ( $theme_slug === $options['theme'] || 'aurora-commerce' === $options['theme'] );
+	}
+
+	if ( ! $matched ) {
+		return;
+	}
+
+	$cached_rel = aurora_commerce_get_github_release_info( false );
+
+	if ( function_exists( 'opcache_invalidate' ) ) {
+		@opcache_invalidate( AURORA_COMMERCE_DIR . '/functions.php', true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		@opcache_invalidate( AURORA_COMMERCE_DIR . '/inc/github-updater.php', true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	}
+
+	aurora_commerce_clear_github_update_cache();
+
+	if ( function_exists( 'delete_site_transient' ) ) {
+		delete_site_transient( 'update_themes' );
+	}
+	if ( function_exists( 'wp_clean_themes_cache' ) ) {
+		wp_clean_themes_cache( true );
+	}
+
+	$new_disk_ver = aurora_commerce_get_installed_version();
+	$recorded_ver = ( is_array( $cached_rel ) && ! empty( $cached_rel['version'] ) && version_compare( $cached_rel['version'], $new_disk_ver, '>' ) )
+		? $cached_rel['version']
+		: $new_disk_ver;
+
+	if ( function_exists( 'update_option' ) ) {
+		update_option( 'aurora_commerce_last_upgraded_gh_ver', sanitize_text_field( $recorded_ver ), false );
+	}
+	if ( function_exists( 'set_transient' ) ) {
+		set_transient( 'aurora_commerce_just_updated_notice', sanitize_text_field( $new_disk_ver ), 60 );
+	}
+}
+add_action( 'upgrader_process_complete', 'aurora_commerce_on_theme_upgraded', 10, 2 );
+
+/**
  * Show a prominent Global Admin Update Banner across all wp-admin pages when GitHub has a newer version.
  *
  * @return void
@@ -290,10 +387,41 @@ function aurora_commerce_render_update_banner() {
 		return;
 	}
 
+	global $pagenow;
+	if ( isset( $pagenow ) && 'update.php' === $pagenow ) {
+		return;
+	}
+
 	// Don't interrupt active theme upgrade screen.
 	if ( isset( $_GET['action'] ) && 'upgrade-theme' === sanitize_key( wp_unslash( (string) $_GET['action'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}
+
+	// Show clean confirmation once right after upgrade, never the old update banner.
+	if ( function_exists( 'get_transient' ) ) {
+		$just_updated_ver = get_transient( 'aurora_commerce_just_updated_notice' );
+		if ( is_string( $just_updated_ver ) && '' !== $just_updated_ver ) {
+			if ( function_exists( 'delete_transient' ) ) {
+				delete_transient( 'aurora_commerce_just_updated_notice' );
+			}
+			?>
+			<div class="notice notice-success is-dismissible">
+				<p>
+					<?php
+					printf(
+						/* translators: %s: updated theme version */
+						esc_html__( 'Aurora Commerce has been updated successfully to v%s!', 'aurora-commerce' ),
+						esc_html( $just_updated_ver )
+					);
+					?>
+				</p>
+			</div>
+			<?php
+			return;
+		}
+	}
+
+	$installed_ver = aurora_commerce_get_installed_version();
 
 	if ( isset( $_GET['ac_update_checked'] ) && ! aurora_commerce_has_github_update() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
@@ -303,7 +431,7 @@ function aurora_commerce_render_update_banner() {
 				printf(
 					/* translators: %s: current theme version */
 					esc_html__( 'Aurora Commerce v%s is up to date with GitHub.', 'aurora-commerce' ),
-					esc_html( AURORA_COMMERCE_VERSION )
+					esc_html( $installed_ver )
 				);
 				?>
 			</p>
@@ -355,7 +483,7 @@ function aurora_commerce_render_update_banner() {
 				printf(
 					/* translators: 1: current version, 2: new version */
 					esc_html__( 'You are currently running v%1$s. A new version (v%2$s) is available on GitHub.', 'aurora-commerce' ),
-					esc_html( AURORA_COMMERCE_VERSION ),
+					esc_html( $installed_ver ),
 					esc_html( $release['version'] )
 				);
 				?>
@@ -392,6 +520,12 @@ function aurora_commerce_handle_updater_actions() {
 			return;
 		}
 		check_admin_referer( 'aurora_commerce_check_update' );
+
+		$installed     = aurora_commerce_get_installed_version();
+		$last_upgraded = function_exists( 'get_option' ) ? (string) get_option( 'aurora_commerce_last_upgraded_gh_ver', '' ) : '';
+		if ( $last_upgraded && version_compare( $installed, $last_upgraded, '<' ) && function_exists( 'delete_option' ) ) {
+			delete_option( 'aurora_commerce_last_upgraded_gh_ver' );
+		}
 
 		aurora_commerce_clear_github_update_cache();
 		if ( function_exists( 'delete_site_transient' ) ) {

@@ -533,9 +533,10 @@ function aurora_commerce_render_settings_page() {
 					<div class="ac-tool-box">
 						<h3><?php esc_html_e( 'Theme Updates (GitHub)', 'aurora-commerce' ); ?></h3>
 						<?php
-						$gh_update  = function_exists( 'aurora_commerce_has_github_update' ) ? aurora_commerce_has_github_update() : null;
-						$theme_slug = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
-						$check_url  = wp_nonce_url(
+						$gh_update     = function_exists( 'aurora_commerce_has_github_update' ) ? aurora_commerce_has_github_update() : null;
+						$installed_ver = function_exists( 'aurora_commerce_get_installed_version' ) ? aurora_commerce_get_installed_version() : AURORA_COMMERCE_VERSION;
+						$theme_slug    = function_exists( 'get_template' ) ? get_template() : 'aurora-commerce';
+						$check_url     = wp_nonce_url(
 							admin_url( 'admin.php?page=aurora-commerce-settings&tab=advanced&ac_check_github_update=1' ),
 							'aurora_commerce_check_update'
 						);
@@ -545,7 +546,7 @@ function aurora_commerce_render_settings_page() {
 							printf(
 								/* translators: %s: current theme version */
 								esc_html__( 'Installed Version: v%s', 'aurora-commerce' ),
-								esc_html( AURORA_COMMERCE_VERSION )
+								esc_html( $installed_ver )
 							);
 							?>
 						</p>
@@ -575,6 +576,25 @@ function aurora_commerce_render_settings_page() {
 							</p>
 						<?php endif; ?>
 					</div>
+
+					<?php if ( function_exists( 'aurora_commerce_get_support_info' ) ) : $support = aurora_commerce_get_support_info(); ?>
+					<div class="ac-tool-box">
+						<h3><?php esc_html_e( '☕ Support Developer (Buy Me a Coffee)', 'aurora-commerce' ); ?></h3>
+						<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+							<img src="<?php echo esc_url( $support['qr_url'] ); ?>" alt="<?php esc_attr_e( 'USDT TRC20 QR Code', 'aurora-commerce' ); ?>" style="width:92px;height:92px;border:1px solid #cbd5e1;border-radius:8px;padding:4px;background:#fff;">
+							<div style="flex:1;min-width:180px;">
+								<p style="margin:0 0 6px;font-weight:600;"><?php echo esc_html( $support['network'] ); ?></p>
+								<code style="display:inline-block;padding:5px 8px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:8px;word-break:break-all;"><?php echo esc_html( $support['address'] ); ?></code>
+								<div>
+									<button type="button" class="button button-secondary ac-support-copy-btn" data-address="<?php echo esc_attr( $support['address'] ); ?>">
+										<?php esc_html_e( 'Copy Address', 'aurora-commerce' ); ?>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<?php if ( function_exists( 'aurora_commerce_print_support_script' ) ) { aurora_commerce_print_support_script(); } ?>
+					<?php endif; ?>
 
 					<div class="ac-tool-box">
 						<h3><?php esc_html_e( 'Export Settings (JSON)', 'aurora-commerce' ); ?></h3>

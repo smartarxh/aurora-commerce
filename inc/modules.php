@@ -420,3 +420,173 @@ function aurora_commerce_maintenance_admin_bar( $wp_admin_bar ) {
 	);
 }
 add_action( 'admin_bar_menu', 'aurora_commerce_maintenance_admin_bar', 100 );
+
+/* =========================================================================
+ * 6. Support Developer (Buy Me a Coffee — Binance USDT TRC20)
+ * ========================================================================= */
+
+/**
+ * Return Binance USDT (TRC20) donation details for Aurora Commerce developer support.
+ *
+ * @return array<string, string>
+ */
+function aurora_commerce_get_support_info() {
+	return array(
+		'network' => 'TRX — Tron (TRC20)',
+		'address' => 'TVsYT3CmnzsBoVtFYHe8PbKMv7JWkAXhFX',
+		'qr_url'  => AURORA_COMMERCE_URI . '/assets/images/support-usdt-qr.png',
+	);
+}
+
+/**
+ * Handle snooze / dismiss actions on the Support Developer admin banner.
+ *
+ * @return void
+ */
+function aurora_commerce_handle_support_banner_actions() {
+	if ( ! is_admin() || ! isset( $_GET['ac_support_banner_action'] ) ) {
+		return;
+	}
+	if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	check_admin_referer( 'aurora_commerce_support_action' );
+
+	$action = sanitize_key( wp_unslash( (string) $_GET['ac_support_banner_action'] ) );
+	$uid    = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
+
+	if ( $uid && function_exists( 'update_user_meta' ) ) {
+		if ( 'snooze' === $action ) {
+			update_user_meta( $uid, '_ac_support_banner_snooze', time() + ( 7 * DAY_IN_SECONDS ) );
+		} elseif ( 'dismiss' === $action ) {
+			update_user_meta( $uid, '_ac_support_banner_dismissed', '1' );
+		}
+	}
+
+	wp_safe_redirect( remove_query_arg( array( 'ac_support_banner_action', '_wpnonce' ) ) );
+	exit;
+}
+add_action( 'admin_init', 'aurora_commerce_handle_support_banner_actions' );
+
+/**
+ * Render friendly periodic / random "Support Developer — Buy Me a Coffee" admin notice + QR modal.
+ *
+ * @return void
+ */
+function aurora_commerce_render_support_banner() {
+	if ( ! is_admin() || ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	global $pagenow;
+	if ( isset( $pagenow ) && 'update.php' === $pagenow ) {
+		return;
+	}
+
+	// Don't stack with GitHub update notice.
+	if ( function_exists( 'aurora_commerce_has_github_update' ) && aurora_commerce_has_github_update() ) {
+		return;
+	}
+
+	$uid = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
+	if ( $uid && function_exists( 'get_user_meta' ) ) {
+		if ( '1' === (string) get_user_meta( $uid, '_ac_support_banner_dismissed', true ) ) {
+			return;
+		}
+		$snooze_until = (int) get_user_meta( $uid, '_ac_support_banner_snooze', true );
+		if ( $snooze_until > time() ) {
+			return;
+		}
+	}
+
+	$is_aurora_screen = isset( $_GET['page'] ) && false !== strpos( sanitize_key( wp_unslash( (string) $_GET['page'] ) ), 'aurora-commerce' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$random_hit       = function_exists( 'wp_rand' ) ? ( 1 === wp_rand( 1, 4 ) ) : true;
+	if ( ! $is_aurora_screen && ! $random_hit ) {
+		return;
+	}
+
+	$support     = aurora_commerce_get_support_info();
+	$snooze_url  = wp_nonce_url( add_query_arg( 'ac_support_banner_action', 'snooze' ), 'aurora_commerce_support_action' );
+	$dismiss_url = wp_nonce_url( add_query_arg( 'ac_support_banner_action', 'dismiss' ), 'aurora_commerce_support_action' );
+	?>
+	<div class="notice notice-info ac-support-banner" style="border-left:4px solid #f59e0b;padding:14px 18px;">
+		<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+			<div>
+				<strong style="font-size:14px;color:#0f172a;">
+					<?php esc_html_e( '☕ Enjoying Aurora Commerce? Support the Developer (Buy Me a Coffee)', 'aurora-commerce' ); ?>
+				</strong>
+				<p style="margin:4px 0 0;color:#334155;">
+					<?php esc_html_e( 'Aurora Commerce is 100% free & open-source — built to save you paid plugins. If it helps your business, consider buying the developer a coffee via Binance USDT (TRC20)!', 'aurora-commerce' ); ?>
+				</p>
+			</div>
+			<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+				<button type="button" class="button button-primary ac-support-toggle-btn" data-target="ac-support-qr-panel" style="background:#f59e0b;border-color:#d97706;color:#0f172a;font-weight:700;">
+					<?php esc_html_e( 'Buy Me a Coffee (USDT QR & Address)', 'aurora-commerce' ); ?>
+				</button>
+				<a href="<?php echo esc_url( $snooze_url ); ?>" class="button button-secondary">
+					<?php esc_html_e( 'Maybe Later (7 Days)', 'aurora-commerce' ); ?>
+				</a>
+				<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button-link" style="color:#64748b;margin-left:4px;">
+					<?php esc_html_e( 'Dismiss', 'aurora-commerce' ); ?>
+				</a>
+			</div>
+		</div>
+
+		<div id="ac-support-qr-panel" hidden style="margin-top:14px;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;">
+			<img src="<?php echo esc_url( $support['qr_url'] ); ?>" alt="<?php esc_attr_e( 'Binance USDT TRC20 QR Code', 'aurora-commerce' ); ?>" style="width:148px;height:148px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;padding:6px;">
+			<div style="min-width:240px;flex:1;">
+				<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:4px;">
+					<?php echo esc_html__( 'Deposit USDT to Binance • Network: ', 'aurora-commerce' ) . esc_html( $support['network'] ); ?>
+				</div>
+				<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;">
+					<code style="font-size:13px;padding:7px 10px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;user-select:all;"><?php echo esc_html( $support['address'] ); ?></code>
+					<button type="button" class="button button-secondary ac-support-copy-btn" data-address="<?php echo esc_attr( $support['address'] ); ?>">
+						<?php esc_html_e( 'Copy Address', 'aurora-commerce' ); ?>
+					</button>
+				</div>
+				<p style="margin:4px 0 0;font-size:12px;color:#64748b;">
+					<?php esc_html_e( 'Please send USDT on the Tron (TRC20) network only. Thank you for supporting open-source!', 'aurora-commerce' ); ?>
+				</p>
+			</div>
+		</div>
+	</div>
+	<?php
+	aurora_commerce_print_support_script();
+}
+add_action( 'admin_notices', 'aurora_commerce_render_support_banner', 20 );
+
+/**
+ * Output idempotent inline JS for toggling the Support QR panel and copying the USDT address.
+ *
+ * @return void
+ */
+function aurora_commerce_print_support_script() {
+	?>
+	<script>
+	(function(){
+		if(window.__acSupportBound)return;
+		window.__acSupportBound=true;
+		document.addEventListener('click',function(e){
+			var toggle=e.target.closest('.ac-support-toggle-btn');
+			if(toggle){
+				var panel=document.getElementById(toggle.getAttribute('data-target'));
+				if(panel){
+					if(panel.hasAttribute('hidden')){panel.removeAttribute('hidden');panel.style.display='flex';}
+					else{panel.setAttribute('hidden','hidden');panel.style.display='none';}
+				}
+				return;
+			}
+			var copyBtn=e.target.closest('.ac-support-copy-btn');
+			if(copyBtn){
+				var addr=copyBtn.getAttribute('data-address')||'';
+				if(!addr)return;
+				var done=function(){var orig=copyBtn.textContent;copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent=orig;},1800);};
+				if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done);}
+				else{var ta=document.createElement('textarea');ta.value=addr;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done();}
+			}
+		});
+	})();
+	</script>
+	<?php
+}
